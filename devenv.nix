@@ -5,6 +5,11 @@
 }: let
   system = pkgs.stdenv.system;
 
+  pythonPackages = with pkgs.python312Packages; [
+    fastapi
+    fastapi-cli
+  ];
+
   androidSdk = inputs.android-nixpkgs.sdk.${system} (sdkPkgs: let
     systemImage =
       if builtins.match "aarch64.*" system != null
@@ -22,13 +27,15 @@
       systemImage
     ]);
 in {
-  packages = with pkgs; [
-    # Android development dependencies
-    watchman
+  packages = with pkgs;
+    [
+      # Android development dependencies
+      watchman
 
-    # Language servers
-    nil
-  ];
+      # Language servers
+      nil
+    ]
+    ++ pythonPackages;
 
   languages = {
     python.enable = true;
@@ -53,6 +60,7 @@ in {
   processes = {
     emulator.exec = "emulator -avd phone -skin 720x1280";
     react-native.exec = "cd ./frontend && bunx react-native start";
+    fast-api.exec = "cd ./backend && fastapi dev main.py";
   };
 
   enterShell = ''
