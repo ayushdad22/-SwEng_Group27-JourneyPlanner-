@@ -1,13 +1,62 @@
-{ pkgs, lib, config, inputs, ... }:
-
 {
-  packages = with pkgs; [ nil ];
+  pkgs,
+  inputs,
+  ...
+}: let
+  system = pkgs.stdenv.system;
 
-  languages.python.enable = true;
+  androidSdk = inputs.android-nixpkgs.sdk.${system} (sdkPkgs: let
+    systemImage =
+      if builtins.match "aarch64.*" system != null
+      then sdkPkgs.system-images-android-31-google-apis-arm64-v8a
+      else if builtins.match "x86_64.*" system != null
+      then sdkPkgs.system-images-android-34-google-apis-x86-64
+      else throw "Missing Image for processor architecture: ${system}";
+  in
+    with sdkPkgs; [
+      cmdline-tools-latest
+      build-tools-34-0-0
+      platform-tools
+      platforms-android-34
+      emulator
+      systemImage
+    ]);
+in {
+  packages = with pkgs; [
+    # Android development dependencies
+    watchman
 
-  languages.javascript = {
-    enable = true;
-    bun.enable = true;
+    # Language servers
+    nil
+  ];
+
+  languages = {
+    python.enable = true;
+
+    javascript = {
+      enable = true;
+      bun.enable = true;
+      npm.enable = true;
+    };
+
+    typescript.enable = true;
   };
-  languages.typescript.enable = true;
+
+  # Create the initial AVD that's needed by the emulator
+  scripts.create-avd.exec =
+    if builtins.match "aarch64.*" system != null
+    then "avdmanager create avd --force --name phone --package 'system-images;android-34;google_apis;aarch64'"
+    else if builtins.match "x86_64.*" system != null
+    then "avdmanager create avd --force --name phone --package 'system-images;android-34;google_apis;x86_64'"
+    else throw "Unsupported architecture: ${system}";
+
+  processes = {
+    emulator.exec = "emulator -avd phone -skin 720x1280";
+    react-native.exec = "cd ./frontend && bunx react-native start";
+  };
+
+  enterShell = ''
+    export PATH="${androidSdk}/bin:$PATH"
+    ${(builtins.readFile "${androidSdk}/nix-support/setup-hook")}
+  '';
 }
