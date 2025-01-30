@@ -26,6 +26,9 @@
       systemImage
     ]);
 
+  # Produce an android virtual device for the current system
+  mkAvd = systemName: "echo no | avdmanager -s create avd --force --name phone --package 'system-images;android-35;google_apis;${systemName}'";
+
   # Install node packages
   nodePackages = with pkgs.nodePackages; [
     prettier
@@ -39,12 +42,9 @@
     aapt
 
     # Language servers
-    nil
     typescript-language-server
   ];
 in {
-  env.GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/share/android-sdk/build-tools/35.0.0/aapt2";
-
   # Load packages
   packages = systemPackages ++ nodePackages;
 
@@ -62,12 +62,12 @@ in {
 
   # Pre commit hooks for code quality
   pre-commit.hooks = {
-    # run unit tests on python code before committing
+    # run unit tests on javascript code before committing
     bun-test = {
       enable = true;
       name = "Javascript Unit Tests";
       entry = ''
-        sh -c "bun test ./src && git add ."
+        sh -c "cd frontend/ &> /dev/null; bun test ./src && git add ."
       '';
       pass_filenames = false;
     };
@@ -77,35 +77,33 @@ in {
       enable = true;
       name = "Javascript Code Format";
       entry = ''
-        sh -c 'prettier $DEVENV_ROOT/src && git add .'
-      '';
-      pass_filenames = false;
-    };
-
-    # format nix code
-    alejandra = {
-      enable = true;
-      name = "Nix Code Format";
-      entry = ''
-        sh -c "alejandra . && git add ."
+        sh -c 'cd frontend/ &> /dev/null; prettier ./src && git add .'
       '';
       pass_filenames = false;
     };
   };
 
-  # Create the initial AVD that's needed by the emulator
-  scripts.create-avd.exec =
-    if builtins.match "aarch64.*" system != null
-    then "echo no | avdmanager -s create avd --force --name phone --package 'system-images;android-35;google_apis;aarch64'"
-    else if builtins.match "x86_64.*" system != null
-    then "echo no | avdmanager -s create avd --force --name phone --package 'system-images;android-35;google_apis;x86_64'"
-    else throw "Unsupported architecture: ${system}";
-
   # Start emulator and react native build watch
   processes = {
-    react-native = {
-      exec = "bunx react-native start";
+    # Start emulator first
+    emulator = {
+      exec = "create-avd; emulator @phone -no-snapshot-load";
       process-compose = {
+        readiness_probe = {
+          exec.command = "adb shell dumpsys window | grep Launcher";
+          initial_delay_seconds = 20;
+          period_seconds = 10;
+          timeout_seconds = 5;
+          success_threshold = 1;
+          failure_threshold = 10;
+        };
+      };
+    };
+    # Once emulator has reached home screen begin react native compilation server
+    react-native-dev = {
+      exec = "cd frontend &> /dev/null; bunx react-native start";
+      process-compose = {
+        depends_on.emulator.condition = "process_healthy";
         readiness_probe = {
           http_get = {
             host = "127.0.0.1";
@@ -113,7 +111,7 @@ in {
             path = "/";
             port = "8081";
           };
-          initial_delay_seconds = 5;
+          initial_delay_seconds = 1;
           period_seconds = 10;
           timeout_seconds = 5;
           success_threshold = 1;
@@ -121,24 +119,31 @@ in {
         };
       };
     };
-    app-emulator = {
-      exec = "bunx react-native run-android";
+    # Once compilation server is online install the app on the emulator
+    react-native-app = {
+      exec = "cd frontend/ &> /dev/null; cd android && ./gradlew app:installDebug -PreadtNativeDevServerPort=8081";
       process-compose = {
-        depends_on.react-native.condition = "process_healthy";
+        depends_on.react-native-dev.condition = "process_healthy";
       };
     };
   };
 
-  # Auto load avd on shell start
+  # Create the initial AVD that's needed by the emulator
+  scripts.create-avd.exec =
+    if builtins.match "aarch64.*" system != null
+    then mkAvd "aarch64"
+    else if builtins.match "x86_64.*" system != null
+    then mkAvd "x86_64"
+    else throw "Unsupported architecture: ${system}";
+
+  # Statically link aapt2
+  env.GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/share/android-sdk/build-tools/35.0.0/aapt2";
+
+  # Auto include sdk in path
   enterShell =
     # Bash
     ''
       export PATH="${androidSdk}/bin:$PATH"
       ${(builtins.readFile "${androidSdk}/nix-support/setup-hook")}
-
-      echo "Creating emulator avd..."
-      create-avd
-
-      echo "Successfully autocreated avd"
     '';
 }

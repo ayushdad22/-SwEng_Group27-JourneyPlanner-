@@ -17,11 +17,8 @@
     pygtfs
   ];
 
-  # Install system packages - ie required programs or a c compiler, etc
+  # Install system packages - ie required programs or openssl, etc
   systemPackages = with pkgs; [
-    # Nix language server
-    nil
-
     # Code formatters
     alejandra
     black
@@ -33,7 +30,7 @@ in {
   languages.python.enable = true;
 
   processes = {
-    fast-api.exec = "fastapi dev src/main.py";
+    fast-api.exec = "cd backend/ &> /dev/null; fastapi dev src/main.py";
   };
 
   # Create a postgres database
@@ -56,7 +53,7 @@ in {
       enable = true;
       name = "Python Unit Tests";
       entry = ''
-        sh -c "pytest . && git add ."
+        sh -c "cd backend/ &> /dev/null; pytest ./src && git add ."
       '';
       pass_filenames = false;
     };
@@ -66,23 +63,14 @@ in {
       enable = true;
       name = "Python Code Format";
       entry = ''
-        sh -c "black . && git add ."
-      '';
-      pass_filenames = false;
-    };
-
-    # format nix code
-    alejandra = {
-      enable = true;
-      name = "Nix Code Format";
-      entry = ''
-        sh -c "alejandra . && git add ."
+        sh -c "cd backend/ &> /dev/null; black ./src && git add ."
       '';
       pass_filenames = false;
     };
   };
 
   enterTest = ''
+    cd backend/ &> /dev/null;
     pytest
   '';
 }
