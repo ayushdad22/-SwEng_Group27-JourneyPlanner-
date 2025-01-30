@@ -77,7 +77,7 @@ in {
       enable = true;
       name = "Javascript Code Format";
       entry = ''
-        sh -c "prettier ./src && git add ."
+        sh -c 'prettier $DEVENV_ROOT/src && git add .'
       '';
       pass_filenames = false;
     };
