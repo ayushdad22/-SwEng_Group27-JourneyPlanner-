@@ -63,6 +63,18 @@ in {
     fast-api.exec = "cd ./backend && fastapi dev main.py";
   };
 
+  services.postgres = {
+    enable = true;
+    initialDatabases = [
+      {
+        name = "transport-app";
+        user = "team-27";
+        pass = "development123";
+      }
+    ];
+    listen_addresses = "127.0.0.1";
+  };
+
   enterShell = ''
     export PATH="${androidSdk}/bin:$PATH"
     ${(builtins.readFile "${androidSdk}/nix-support/setup-hook")}
