@@ -9,10 +9,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1738095566,
+        "lastModified": 1738181949,
         "owner": "tadfisher",
         "repo": "android-nixpkgs",
-        "rev": "4ecd045bbb252749b7ebcb9127ea484f52bd2f72",
+        "rev": "25acd552e70680bdda6d846b15ae04e22ff88dbc",
         "type": "github"
       },
       "original": {
