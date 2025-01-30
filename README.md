@@ -13,6 +13,8 @@ This has many advantages for local development over something like docker, as it
 
 To get started, see the [devenv setup guide](https://devenv.sh/getting-started/) for your system.
 
+> Note that in WSL you should also make sure you have the [VGU Drivers](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps) installed in order to see the emulator
+
 ### Running the app
 Once you have devenv installed, run the full app stack with:
 ```
