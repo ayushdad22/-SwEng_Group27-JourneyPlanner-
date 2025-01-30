@@ -146,6 +146,7 @@ in {
       export PATH="${androidSdk}/bin:$PATH"
       ${(builtins.readFile "${androidSdk}/nix-support/setup-hook")}
 
+      cd frontend/ &> /dev/null;
       bun install
     '';
 }
