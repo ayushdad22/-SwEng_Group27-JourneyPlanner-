@@ -85,10 +85,14 @@ in {
 
   # Start emulator and react native build watch
   processes = {
+    bun-install = {
+      exec = "cd frontend &> /dev/null; bun install";
+    };
     # Start emulator first
     emulator = {
       exec = "create-avd; emulator @phone -no-snapshot-load";
       process-compose = {
+        depends_on.bun-install.condition = "process_completed";
         readiness_probe = {
           exec.command = "adb shell dumpsys window | grep Launcher";
           initial_delay_seconds = 20;
