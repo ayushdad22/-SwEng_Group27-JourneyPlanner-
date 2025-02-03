@@ -5,13 +5,19 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
+    "web": "vite",
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest"
   },
   "dependencies": {
-    "react": "18.3.1",
-    "react-native": "0.77.0"
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-native": "0.77.0",
+    "react-native-web": "^0.19.13",
+    "vite": "^6.0.11"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -33,6 +39,7 @@
     "react-test-renderer": "18.3.1",
     "typescript": "5.0.4"
   },
+  "type": "commonjs",
   "engines": {
     "node": ">=18"
   }
