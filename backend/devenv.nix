@@ -7,11 +7,11 @@
     fastapi
     fastapi-cli
 
-    # Python LSP
-    jedi-language-server
-
     # Unit testing framework
     pytest
+
+    # Redis sdk
+    redis
 
     # Real time transport api
     pygtfs
@@ -33,18 +33,8 @@ in {
     fast-api.exec = "cd backend/ &> /dev/null; fastapi dev src/main.py";
   };
 
-  # Create a postgres database
-  services.postgres = {
-    enable = true;
-    initialDatabases = [
-      {
-        name = "transportapp";
-        user = "team27";
-        pass = "development123";
-      }
-    ];
-    listen_addresses = "127.0.0.1";
-  };
+  # Create a redis cache
+  services.redis.enable = true;
 
   # Pre commit hooks for code quality
   pre-commit.hooks = {
