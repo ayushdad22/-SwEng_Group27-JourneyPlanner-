@@ -7,6 +7,10 @@
     fastapi
     fastapi-cli
 
+    # App configuration
+    pydantic-settings
+    python-dotenv
+
     # Unit testing framework
     pytest
 
@@ -14,7 +18,10 @@
     redis
 
     # Real time transport api
-    pygtfs
+    gtfs-realtime-bindings
+
+    # Http Requests
+    requests
   ];
 
   # Install system packages - ie required programs or openssl, etc
@@ -29,11 +36,24 @@ in {
 
   languages.python.enable = true;
 
-  scripts."run-in-backend" = {
-    exec = ''
-      cd backend/ &> /dev/null; exec "$@"
-    '';
-    description = "Runs a passed command in the backend directory regardless if it is ran in the root or not";
+  scripts = {
+    "run-in-backend" = {
+      exec = ''
+        cd backend/ &> /dev/null; exec "$@"
+      '';
+      description = "Runs a passed command in the backend directory regardless if it is ran in the root or not";
+    };
+    "generate-env-template" = {
+      exec = ''
+        echo "Creating new .env file template. Make sure to fill in the values yourself from the #api-keys channel on discord"
+
+        run-in-backend cat <<EOF > .env
+        TFI_GTFSR_API_KEY=
+        TFI_GTFSR_URL=https://api.nationaltransport.ie/gtfsr/v2/gtfsr
+        EOF
+      '';
+      description = "Initializes a new .env file template with stubs for all the required keys";
+    };
   };
 
   processes = {
@@ -61,4 +81,8 @@ in {
       pass_filenames = false;
     };
   };
+
+  enterShell = ''
+    run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m you do not currently have a .env file in the backend folder, this is required to run the backend server properly. Try creating one with 'generate-env-template'.\n\n"
+  '';
 }

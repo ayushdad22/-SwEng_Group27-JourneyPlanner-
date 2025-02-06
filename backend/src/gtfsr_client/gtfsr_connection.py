@@ -1,11 +1,24 @@
+from typing import Annotated
+from fastapi import Depends
 from google.transit import gtfs_realtime_pb2
 import requests
-from backend.src.settings import get_settings
+
+from ..router import api
+from ..config import Settings, get_settings
 
 
-feed = gtfs_realtime_pb2.FeedMessage()
-response = requests.get(get_settings())
-feed.ParseFromString(response.content)
-for entity in feed.entity:
-    if entity.HasField("trip_update"):
-        print(entity.trip_update)
+@api.get("/feed")
+async def get_trip_update_feed(
+    settings: Annotated[Settings, Depends(get_settings)],
+):
+    feed = gtfs_realtime_pb2.FeedMessage()
+
+    url = settings.TFI_GTFSR_URL
+
+    headers = {"Authorization": settings.TFI_GTFSR_API_KEY.get_secret_value()}
+
+    response = requests.get(url, headers=headers)
+
+    feed.ParseFromString(response.content)
+
+    return {"entities": feed.entity}
