@@ -29,8 +29,15 @@ in {
 
   languages.python.enable = true;
 
+  scripts."run-in-backend" = {
+    exec = ''
+      cd backend/ &> /dev/null; exec "$@"
+    '';
+    description = "Runs a passed command in the backend directory regardless if it is ran in the root or not";
+  };
+
   processes = {
-    fast-api.exec = "cd backend/ &> /dev/null; fastapi dev src/main.py";
+    backend.exec = "run-in-backend fastapi dev src/main.py";
   };
 
   # Create a redis cache
@@ -38,29 +45,20 @@ in {
 
   # Pre commit hooks for code quality
   pre-commit.hooks = {
-    # run unit tests on python code before committing
-    pytest = {
+    # run unit tests on backend code before committing
+    test-backend = {
       enable = true;
-      name = "Python Unit Tests";
-      entry = ''
-        sh -c "cd backend/ &> /dev/null; pytest ./src && git add ."
-      '';
+      name = "Backend Unit Tests";
+      entry = "run-in-backend pytest";
       pass_filenames = false;
     };
 
-    # format python code
-    black = {
+    # format backend code
+    format-backend = {
       enable = true;
-      name = "Python Code Format";
-      entry = ''
-        sh -c "cd backend/ &> /dev/null; black ./src && git add ."
-      '';
+      name = "Backend Code Format";
+      entry = ''sh -c "run-in-backend black './src' && git add ."'';
       pass_filenames = false;
     };
   };
-
-  enterTest = ''
-    cd backend/ &> /dev/null;
-    pytest
-  '';
 }
