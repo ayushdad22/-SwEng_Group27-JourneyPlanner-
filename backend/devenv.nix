@@ -1,4 +1,28 @@
 {pkgs, ...}: let
+  # For now the google transit package does not include python type stubs
+  # Here, we just download it directly from the pull request which will introduce them
+  google-transit = pkgs.python3Packages.buildPythonPackage {
+    pname = "google-transit";
+    version = "1.0.0";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "sloria";
+      repo = "gtfs-realtime-bindings";
+      rev = "644f3b96a1a5685afa0e922eaa112d02a7a2fd65";
+      sha256 = "sha256-wLsgPe+jwQ+jLI986b5vk4nSrKnEGwIDP+wql4v3BZg=";
+    };
+
+    postUnpack = ''
+      ${pkgs.protobuf}/bin/protoc --python_out=$sourceRoot/python/google/transit --proto_path=$sourceRoot gtfs-realtime.proto
+
+      mv $sourceRoot/python $sourceRoot-tmp
+      sourceRoot=$sourceRoot-tmp
+    '';
+
+    doCheck = false;
+    pythonImportsCheck = ["google.transit"];
+  };
+
   # Find avalible python packages on
   # https://search.nixos.org/packages?query=python312Packages
   pythonPackages = with pkgs.python312Packages; [
@@ -17,7 +41,8 @@
     redis
 
     # Real time transport api
-    gtfs-realtime-bindings
+    google-transit
+    protobuf
 
     # Http Requests
     requests
@@ -47,7 +72,7 @@ in {
         echo "Creating new .env file template. Make sure to fill in the values yourself from the #api-keys channel on discord"
 
         run-in-backend cat <<EOF > .env
-        TFI_GTFSR_SUBSCRIPTION_KEY=
+        TFI_GTFSR_API_KEY=
         TFI_GTFSR_URL=https://api.nationaltransport.ie/gtfsr/v2/gtfsr
         EOF
       '';
