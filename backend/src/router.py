@@ -4,15 +4,3 @@ from fastapi import APIRouter
 api = APIRouter(
     prefix="/api",
 )
-
-
-@api.get("/hello-world")
-async def hello_world():
-    """
-    # Hello World Endpoint
-
-    Responds simply with "Hello World" to
-    see if the server functions correctly
-    """
-
-    return {"message": "Hello World"}
