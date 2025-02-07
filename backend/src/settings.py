@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     This allows us to store secrets like our API keys without putting them on gitlab
     """
 
-    TFI_GTFSR_API_KEY: SecretStr
+    TFI_GTFSR_SUBSCRIPTION_KEY: SecretStr
     TFI_GTFSR_URL: str
 
     model_config = SettingsConfigDict(env_file=".env")
