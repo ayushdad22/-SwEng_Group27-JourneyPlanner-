@@ -1,11 +1,17 @@
 from functools import lru_cache
 from google.transit import gtfs_realtime_pb2 as rt
-import requests
+import httpx
+from pydantic_core import Some
+import hashlib
+import asyncio
+from .redis_connection import redis_connection as redis
 
 from ..settings import Settings, get_settings
 
 VEHICLE_PATH = "/Vehicles"
 TRIP_PATH = "/TripUpdates"
+
+TFI_CACHE_EXPIRY_TIME = 30 * 60
 
 
 class GTFSRClientError(Exception):
@@ -33,7 +39,7 @@ class GTFSRClient:
     settings: Settings
     headers: dict[str, str]
 
-    def make_gtfsr_request(self, query: str) -> rt.FeedMessage:
+    async def make_gtfsr_request(self, query: str) -> rt.FeedMessage:
         """
         # General GTFSR API Request
 
@@ -41,9 +47,9 @@ class GTFSRClient:
 
         See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=gtfsr-v2) for more information.
         """
-        return self.__api_request("?" + query)
+        return await self.__api_request("?" + query)
 
-    def get_vehicles(self, query: str) -> rt.FeedMessage:
+    async def get_vehicles(self, query: str) -> rt.FeedMessage:
         """
         # GTFSR Vehicles Request
 
@@ -51,9 +57,9 @@ class GTFSRClient:
 
         See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=vehicles) for more information
         """
-        return self.__api_request("/Vehicles?" + query)
+        return await self.__api_request("/Vehicles?" + query)
 
-    def get_trip_updates(self, query: str) -> rt.FeedMessage:
+    async def get_trip_updates(self, query: str) -> rt.FeedMessage:
         """
         # GTFSR Trip Updates Request
 
@@ -61,9 +67,9 @@ class GTFSRClient:
 
         See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=trips) for more information
         """
-        return self.__api_request("/TripUpdates?" + query)
+        return await self.__api_request("/TripUpdates?" + query)
 
-    def __api_request(self, append: str) -> rt.FeedMessage:
+    async def __api_request(self, append: str) -> rt.FeedMessage:
         """
         # API Request helper method
 
@@ -75,16 +81,44 @@ class GTFSRClient:
 
         url = self.settings.TFI_GTFSR_URL + append
 
-        response = requests.get(url, headers=self.headers)
-        if response.status_code != 200:
-            raise GTFSRClientError("Could not connect to the TFI GTFSR API")
+        api_data = self.__retrieve_and_cache_data(url)
 
         try:
-            _ = feed.ParseFromString(response.content)
+            _ = feed.ParseFromString((await api_data).encode("utf-8"))
         except Exception as e:
             raise GTFSRClientError(e)
 
         return feed
+
+    async def __retrieve_and_cache_data(self, url: str) -> str:
+        """
+        # Data retrival method
+
+        Attempts to access data in the cache, if that is not possible, it goes through the regular TFI API and adds that data to the cache.
+
+        Responses are stored under a hash of the url used to make the request for `TFI_CACHE_EXPIRY_TIME`, at which point they are destroyed and the cache will be replaced on the next request
+        """
+        hashedURL = hashlib.sha256(url.encode()).hexdigest()
+
+        api_data = await redis.get(hashedURL)
+        # Cache hit, we can use the one in redis
+        if api_data is Some:
+            return api_data
+
+        # Cache miss, go get it from the main source
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, headers=self.headers)
+            if response.status_code != 200:
+                raise GTFSRClientError("Could not connect to the TFI GTFSR API")
+
+            api_data = response.content.decode("utf-8")
+
+            # Go set update the cache asynchronously
+            _ = asyncio.create_task(
+                redis.set(hashedURL, api_data, ex=TFI_CACHE_EXPIRY_TIME)
+            )
+
+        return api_data
 
     def __init__(self):
         self.settings = get_settings()

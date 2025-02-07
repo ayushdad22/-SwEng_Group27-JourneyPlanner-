@@ -27,7 +27,6 @@
   # https://search.nixos.org/packages?query=python312Packages
   pythonPackages = with pkgs.python312Packages; [
     # Web server tools
-    httpx
     fastapi
     fastapi-cli
 
@@ -44,8 +43,8 @@
     google-transit
     protobuf
 
-    # Http Requests
-    requests
+    # HTTP Requests
+    httpx
   ];
 
   # Install system packages - ie required programs or openssl, etc

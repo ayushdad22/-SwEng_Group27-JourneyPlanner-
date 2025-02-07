@@ -1,3 +1,3 @@
-from redis import Redis
+from redis.asyncio import Redis
 
-client = Redis(host="localhost", port=6379, decode_responses=True)
+redis_connection = Redis(host="localhost", port=6379, decode_responses=True)
