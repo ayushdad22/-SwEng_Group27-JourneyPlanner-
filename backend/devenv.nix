@@ -9,7 +9,6 @@
 
     # App configuration
     pydantic-settings
-    python-dotenv
 
     # Unit testing framework
     pytest
