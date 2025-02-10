@@ -72,7 +72,7 @@ in {
 
         run-in-backend cat <<EOF > .env
         TFI_GTFSR_API_KEY=
-        TFI_GTFSR_URL=https://api.nationaltransport.ie/gtfsr/v2/gtfsr
+        TFI_GTFSR_URL=https://api.nationaltransport.ie/gtfsr/v2
         EOF
       '';
       description = "Initializes a new .env file template with stubs for all the required keys";

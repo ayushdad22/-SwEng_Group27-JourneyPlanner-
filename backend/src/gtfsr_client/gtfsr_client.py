@@ -2,7 +2,6 @@ import base64
 from functools import lru_cache
 from google.transit import gtfs_realtime_pb2 as rt
 import httpx
-from pydantic_core import Some
 import hashlib
 import asyncio
 from .redis_connection import redis_connection as redis
@@ -80,7 +79,7 @@ class GTFSRClient:
         """
         return await self.__api_request("/TripUpdates")
 
-    async def __api_request(self, append: str = "") -> rt.FeedMessage:
+    async def __api_request(self, append: str = "/gtfsr") -> rt.FeedMessage:
         """
         # API Request helper method
 
@@ -115,7 +114,7 @@ class GTFSRClient:
 
         api_data = await redis.get(hashedURL)
         # Cache hit, we can use the one in redis
-        if api_data is Some:
+        if api_data is not None:
             return base64.b64decode(api_data)
 
         # Cache miss, go get it from the main source

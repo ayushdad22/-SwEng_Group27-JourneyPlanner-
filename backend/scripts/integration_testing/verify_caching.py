@@ -27,7 +27,7 @@ if connection_test.status_code != 200:
     )
 
 # Make two sequential, identical requests in order to verify the first is cached
-cachable_url = TEST_URL + "/api/trips"
+cachable_url = TEST_URL + "/api/gtfsr"
 
 uncached_request_time = time_request_function(lambda: httpx.get(cachable_url))
 
