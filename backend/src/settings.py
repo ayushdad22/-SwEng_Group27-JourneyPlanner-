@@ -3,29 +3,19 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+@lru_cache
 class Settings(BaseSettings):
     """
     # Settings Class
 
-    Stores the settings for the backend loaded from key-value pairs from `./.env` by default
+    Stores the settings for the backend loaded from key-value pairs from `./.env` by default.
 
-    This allows us to store secrets like our API keys without putting them on gitlab
+    This allows us to store secrets like our API keys without putting them on gitlab.
+
+    This is implemented as a Singleton so calling `Settings()` repeatedly is not expensive
     """
 
     TFI_GTFSR_SUBSCRIPTION_KEY: SecretStr
     TFI_GTFSR_URL: str
 
     model_config = SettingsConfigDict(env_file=".env")
-
-
-@lru_cache
-def get_settings() -> Settings:
-    """
-    # Settings Getter
-
-    This function loads the `Settings` class once with the default configuration, and holds onto those values for later on.
-
-    If you want to access the settings you should through this function as it is far cheaper
-    """
-
-    return Settings()

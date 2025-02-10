@@ -6,7 +6,7 @@ import hashlib
 import asyncio
 from .redis_connection import redis_connection as redis
 
-from ..settings import Settings, get_settings
+from ..settings import Settings
 
 VEHICLE_PATH = "/Vehicles"
 TRIP_PATH = "/TripUpdates"
@@ -36,7 +36,6 @@ class GTFSRClient:
     This class is implemented as a singleton so any calls to `GTFSRClient()` will produce the same instance
     """
 
-    settings: Settings
     headers: dict[str, str]
 
     async def make_gtfsr_request(self, query: str) -> rt.FeedMessage:
@@ -79,7 +78,7 @@ class GTFSRClient:
         """
         feed = rt.FeedMessage()
 
-        url = self.settings.TFI_GTFSR_URL + append
+        url = Settings().TFI_GTFSR_URL + append
 
         api_data = self.__retrieve_and_cache_data(url)
 
@@ -121,8 +120,7 @@ class GTFSRClient:
         return api_data
 
     def __init__(self):
-        self.settings = get_settings()
         self.headers = {
-            "x-api-key": self.settings.TFI_GTFSR_SUBSCRIPTION_KEY.get_secret_value(),
-            "subscription-key": self.settings.TFI_GTFSR_SUBSCRIPTION_KEY.get_secret_value(),
+            "x-api-key": Settings().TFI_GTFSR_SUBSCRIPTION_KEY.get_secret_value(),
+            "subscription-key": Settings().TFI_GTFSR_SUBSCRIPTION_KEY.get_secret_value(),
         }
