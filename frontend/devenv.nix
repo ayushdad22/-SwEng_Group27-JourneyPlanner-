@@ -53,7 +53,7 @@ in {
     frontend-format = {
       enable = true;
       name = "Frontend Code Format";
-      entry = ''sh -c "run-in-frontend prettier './' && git add ."'';
+      entry = ''sh -c "run-in-frontend prettier './app' && git add ."'';
       pass_filenames = false;
     };
   };
