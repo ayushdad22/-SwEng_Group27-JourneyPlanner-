@@ -3,15 +3,14 @@
   nodePackages = with pkgs.nodePackages; [
     prettier
   ];
-
-  # Install system packages
-  systemPackages = with pkgs; [
-    # React native development dependencies
-    watchman
-  ];
 in {
   # Load packages
-  packages = systemPackages ++ nodePackages;
+  packages = nodePackages;
+
+  android = {
+    enable = true;
+    reactNative.enable = true;
+  };
 
   scripts."run-in-frontend" = {
     exec = ''

@@ -1,8 +1,5 @@
 inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
-  android-nixpkgs:  
-    url: github:tadfisher/android-nixpkgs/stable
-    inputs:
-      nixpkgs:
-        follows: 'nixpkgs'
+
+allowUnfree: true
