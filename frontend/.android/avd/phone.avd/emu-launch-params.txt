@@ -1,0 +1,5 @@
+/home/luke/College/csu22013-software-engineering-project-1/frontend
+/nix/store/i76s8ppx4xr291a460nryz77w92ng8pf-android-sdk-emulator-34.1.9/libexec/android-sdk/emulator/emulator
+2
+/nix/store/3bhlykx0dp1rbd5z04sk40f3lapwalp4-androidsdk/libexec/android-sdk/emulator/emulator
+@phone
