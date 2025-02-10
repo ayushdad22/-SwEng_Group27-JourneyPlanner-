@@ -34,7 +34,7 @@ async def get_gtfsr():
 
     See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=gtfsr-v2) for more information
     """
-    feed = await GTFSRClient().make_gtfsr_request(query)
+    feed = await GTFSRClient().make_gtfsr_request()
 
     json = MessageToJson(feed)
 
@@ -43,13 +43,13 @@ async def get_gtfsr():
 
 # TODO: replace with actual endpoint
 @api.get("/vehicles")
-async def get_vehicles(query: str):
+async def get_vehicles():
     """
     # GTFSR Vehicles Endpoint
 
     See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=vehicles) for more information
     """
-    vehicles = await GTFSRClient().get_vehicles(query)
+    vehicles = await GTFSRClient().get_vehicles()
 
     json = MessageToJson(vehicles)
 
@@ -58,13 +58,13 @@ async def get_vehicles(query: str):
 
 # TODO: replace with actual endpoint
 @api.get("/trips")
-async def get_trips(query: str):
+async def get_trips():
     """
     # GTFSR Trips Endpoint
 
     See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=trips) for more information
     """
-    trips = await GTFSRClient().get_trip_updates(query)
+    trips = await GTFSRClient().get_trip_updates()
 
     json = MessageToJson(trips)
 
