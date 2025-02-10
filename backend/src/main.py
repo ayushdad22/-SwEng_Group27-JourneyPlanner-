@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi import Response
 from google.protobuf.json_format import MessageToJson
 from .gtfsr_client.gtfsr_client import GTFSRClient
@@ -14,21 +14,21 @@ app = FastAPI()
 
 
 # TODO: replace with actual endpoint
-@api.get("/hello-world")
-async def hello_world():
+@api.get("/health-check")
+async def health_check():
     """
-    # Hello World Endpoint
+    # Health Check Endpoint
 
-    Responds simply with "Hello World" to
+    Responds simply with '200' to
     see if the server functions correctly
     """
 
-    return {"message": "Hello World"}
+    return status.HTTP_200_OK
 
 
 # TODO: replace with actual endpoint
 @api.get("/gtfsr")
-async def get_gtfsr(query: str):
+async def get_gtfsr():
     """
     # General GTFSR Endpoint
 

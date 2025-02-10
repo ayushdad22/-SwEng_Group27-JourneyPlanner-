@@ -5,7 +5,6 @@ from .main import app
 client = TestClient(app)
 
 
-def test_read_hello_world():
-    response = client.get("/api/hello-world")
+def test_read_health_check():
+    response = client.get("/api/health-check")
     assert response.status_code == 200
-    assert response.json() == {"message": "Hello World"}
