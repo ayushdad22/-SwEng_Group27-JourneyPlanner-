@@ -1,56 +1,74 @@
-from fastapi import FastAPI, Response, status
+from fastapi import FastAPI, status
+from fastapi import Response
+from google.protobuf.json_format import MessageToJson
+from .gtfsr_client.gtfsr_client import GTFSRClient
+from .router import api
 
-from .redis_client import client
 
 app = FastAPI()
 
 
-# NOTE: we will keep all of our api routes in the /api namespace so that we can serve the frontend as a web app properly
-@app.get("/api/hello-world")
-async def hello_world():
-    """
-    # Hello World Endpoint
+# TODO: these endpoints are temporary ones put in place to allow testing the cache
+# The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
+# Once someone is working on it you'll want to expand from here using the api exposed by `GTFSRClient`
 
-    Responds simply with "Hello World" to
+
+# TODO: replace with actual endpoint
+@api.get("/health-check")
+async def health_check():
+    """
+    # Health Check Endpoint
+
+    Responds simply with '200' to
     see if the server functions correctly
     """
 
-    return {"message": "Hello World"}
+    return status.HTTP_200_OK
 
 
-@app.post("/api/redis-set")
-async def redis_set(input: str, response: Response):
+# TODO: replace with actual endpoint
+@api.get("/gtfsr")
+async def get_gtfsr():
     """
-    # Redis Set Endpoint
+    # General GTFSR Endpoint
 
-    Set the value of key "test" in redis to `input`
+    See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=gtfsr-v2) for more information
     """
+    feed = await GTFSRClient().make_gtfsr_request()
 
-    res = client.set("test", input)
+    json = MessageToJson(feed)
 
-    if res is False:
-        response.status_code = status.HTTP_400_BAD_REQUEST
-        return
-
-    if res is None:
-        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
-        return
-
-    return {"message": "Set data successfully"}
+    return Response(content=json, media_type="application/json")
 
 
-@app.get("/api/redis-get")
-async def redis_get(response: Response):
+# TODO: replace with actual endpoint
+@api.get("/vehicles")
+async def get_vehicles():
     """
-    # Redis Get Endpoint
+    # GTFSR Vehicles Endpoint
 
-    Read the value of the key "test" in redis
+    See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=vehicles) for more information
     """
+    vehicles = await GTFSRClient().get_vehicles()
 
-    res = client.get("test")
+    json = MessageToJson(vehicles)
 
-    if res is None:
-        response.status_code = status.HTTP_404_NOT_FOUND
-        return
+    return Response(content=json, media_type="application/json")
 
-    return {"message": "Redis data: " + res}
+
+# TODO: replace with actual endpoint
+@api.get("/trips")
+async def get_trips():
+    """
+    # GTFSR Trips Endpoint
+
+    See [here](https://developer.nationaltransport.ie/api-details#api=gtfsr&operation=trips) for more information
+    """
+    trips = await GTFSRClient().get_trip_updates()
+
+    json = MessageToJson(trips)
+
+    return Response(content=json, media_type="application/json")
+
+
+app.include_router(api)

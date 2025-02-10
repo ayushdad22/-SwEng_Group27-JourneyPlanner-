@@ -13,6 +13,13 @@ in {
   # Load packages
   packages = systemPackages ++ nodePackages;
 
+  scripts."run-in-frontend" = {
+    exec = ''
+      cd frontend/ &> /dev/null; exec "$@"
+    '';
+    description = "Runs a passed command in the frontend directory regardless if it is ran in the root or not";
+  };
+
   # Install js and ts
   languages = {
     javascript = {
@@ -27,37 +34,26 @@ in {
 
   # Pre commit hooks for code quality
   pre-commit.hooks = {
-    # Run unit tests on javascript code before committing
-    bun-test = {
+    # Run unit tests on frontend code before committing
+    frontend-test = {
       enable = true;
-      name = "Javascript Unit Tests";
-      entry = ''
-        sh -c "cd frontend/ &> /dev/null; bun test ./src && git add ."
-      '';
+      name = "Frontend Unit Tests";
+      entry = "run-in-frontend bun test ./src";
       pass_filenames = false;
     };
 
     # Format javascript code
-    prettier = {
+    frontend-format = {
       enable = true;
-      name = "Javascript Code Format";
-      entry = ''
-        sh -c 'cd frontend/ &> /dev/null; prettier ./src && git add .'
-      '';
+      name = "Frontend Code Format";
+      entry = ''sh -c "run-in-frontend prettier './src' && git add ."'';
       pass_filenames = false;
     };
   };
 
-  # Start emulator and react native build watch
-  processes = {
-    bun-install = {
-      exec = "cd frontend &> /dev/null; bun install";
-    };
-    vite = {
-      exec = "cd frontend &> /dev/null; vite";
-      process-compose = {
-        depends_on.bun-install.condition = "process_completed";
-      };
-    };
-  };
+  # Start dev server
+  processes.frontend.exec = "run-in-frontend vite";
+
+  # Reload js deps on shell enter
+  enterShell = "run-in-frontend bun install";
 }

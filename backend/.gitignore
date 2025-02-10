@@ -11,3 +11,6 @@ devenv.local.nix
 # python files
 __pycache__
 .pytest_cache
+
+# secrets
+.env
