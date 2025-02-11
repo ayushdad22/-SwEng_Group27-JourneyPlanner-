@@ -1,24 +1,27 @@
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import { BoxOfRoutes, boxOfRoutesProps, Route } from "@/components/timetable/BoxOfRoutes";
+import { BoxOfRoutes, Route } from "@/components/timetable/BoxOfRoutes";
 
 import { Button, Input, Separator } from 'tamagui'
 
 import React, { useState } from "react";
-import { IconSymbol } from "@/components/ui/IconSymbol";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { TimetableDisplay } from "@/components/timetable/TimetableDisplay";
+import { SafeAreaView } from "react-native-safe-area-context";
 
+
+import {Appearance} from 'react-native';
 
 export default function TimeTable() {
     const [route, setRoute] = useState(null);
 
-
     let color = useColorScheme();
     color = color == 'light' ? 'light' : 'dark';
     return (
+
+        <SafeAreaView className="flex-1 bg-white">
         <>
             {route ?
                 <TimetableDisplay route={route} setRoute={setRoute} />
@@ -39,6 +42,7 @@ export default function TimeTable() {
 
             }
         </>
+      </SafeAreaView>
     );
 }
 
