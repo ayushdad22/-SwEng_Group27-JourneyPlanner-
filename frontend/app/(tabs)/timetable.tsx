@@ -17,7 +17,7 @@ export default function TimeTable() {
 
 
     let color = useColorScheme();
-    color = color == 'dark' ? 'light' : 'dark';
+    color = color == 'light' ? 'light' : 'dark';
     return (
         <>
             {route ?
