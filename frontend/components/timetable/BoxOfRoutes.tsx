@@ -16,7 +16,7 @@ export function BoxOfRoutes({ routes, title, setRoute }: boxOfRoutesProps) {
 function routeDisplay({ route, setRoute }: { route: Route, setRoute: Function }) {
   return (
     <TouchableOpacity onPress={() => setRoute(route)}>
-      <ThemedView className="flex-row gap-2 p-2" style={{ minHeight: 32, backgroundColor: '#555', borderRadius: 8 }} key={route.name}>
+      <ThemedView className="flex-row gap-2 p-2" style={{ minHeight: 32, backgroundColor: '#ccc', borderRadius: 8 }} key={route.name}>
         <ThemedText style={{ minWidth: 40 }}>{route.name}</ThemedText >
         <Separator vertical={true}></Separator>
         <ThemedText style={{ flexShrink: 1 }}>{route.start} &gt;&gt; {route.end}</ThemedText >
