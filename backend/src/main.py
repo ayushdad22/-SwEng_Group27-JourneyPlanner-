@@ -74,5 +74,55 @@ async def get_trips():
     return Response(content=json_trips, media_type="application/json")
 
 
+# Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
+# TODO: Optimise it with cache instead of calling GTFSR each time
+@api.get("/stops/{stop_id}")
+async def get_stop(stop_id: str):
+    # Fetch trip updates from GTFSRClient
+    trips = await GTFSRClient().get_trip_updates()
+    json_data = MessageToJson(trips)
+
+    # Parse the JSON data
+    data = json.loads(json_data)
+
+    # Collect trip updates for the specific stop
+    stop_updates = []
+    for entity in data.get("entity", []):
+        if "tripUpdate" in entity:
+            trip_update = entity["tripUpdate"]
+            stop_time_updates = trip_update.get("stopTimeUpdate", [])
+
+            # Check if the stop_id is in this trip's stop_time_updates
+            for stop_time_update in stop_time_updates:
+                if stop_time_update.get("stopId") == stop_id:
+                    stop_updates.append(
+                        {
+                            "trip_id": trip_update["trip"].get("tripId", "UNKNOWN"),
+                            "route_id": trip_update["trip"].get("routeId", "UNKNOWN"),
+                            "start_time": trip_update["trip"].get(
+                                "startTime", "UNKNOWN"
+                            ),
+                            "arrival_delay": stop_time_update.get("arrival", {}).get(
+                                "delay", 0
+                            ),
+                            "departure_delay": stop_time_update.get(
+                                "departure", {}
+                            ).get("delay", 0),
+                            "schedule_relationship": stop_time_update.get(
+                                "scheduleRelationship", "UNKNOWN"
+                            ),
+                        }
+                    )
+
+    if not stop_updates:
+        return {
+            "stop_id": stop_id,
+            "updates": [],
+            "message": "No updates found for this stop.",
+        }
+
+    return {"stop_id": stop_id, "updates": stop_updates}
+
+
 # Include the GTFSR router.
 app.include_router(api)
