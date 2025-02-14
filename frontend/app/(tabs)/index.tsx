@@ -1,8 +1,8 @@
 import React from 'react';
-import HomeScreen from './HomeScreen';
+import MapScreen from './MapScreen';
 
 const App: React.FC = () => {
-  return <HomeScreen />;
+  return <MapScreen />;
 };
 
 export default App;
