@@ -3,6 +3,7 @@ import { ThemedView } from "../ThemedView";
 import { ThemedText } from "../ThemedText";
 import { Button, Card, Separator } from "tamagui";
 import { TouchableOpacity, View } from "react-native";
+import { useColorScheme } from "@/hooks/useColorScheme.web";
 export function BoxOfRoutes({ routes, title, setRoute }: boxOfRoutesProps) {
   return (
     <ThemedView className="flex-col gap-2">
@@ -14,9 +15,11 @@ export function BoxOfRoutes({ routes, title, setRoute }: boxOfRoutesProps) {
 }
 
 function routeDisplay({ route, setRoute }: { route: Route, setRoute: Function }) {
+  let color = useColorScheme();
+  color = color == 'light' ? 'light' : 'dark';
   return (
     <TouchableOpacity onPress={() => setRoute(route)}>
-      <ThemedView className="flex-row gap-2 p-2" style={{ minHeight: 32, backgroundColor: '#ccc', borderRadius: 8 }} key={route.name}>
+      <ThemedView className="flex-row gap-2 p-2" style={{ minHeight: 32, backgroundColor: color == 'light' ? '#ccc' : '#555', borderRadius: 8 }} key={route.name}>
         <ThemedText style={{ minWidth: 40 }}>{route.name}</ThemedText >
         <Separator vertical={true}></Separator>
         <ThemedText style={{ flexShrink: 1 }}>{route.start} &gt;&gt; {route.end}</ThemedText >

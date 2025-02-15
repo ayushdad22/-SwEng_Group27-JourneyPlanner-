@@ -21,7 +21,7 @@ export default function TimeTable() {
     color = color == 'light' ? 'light' : 'dark';
     return (
 
-        <SafeAreaView className="flex-1 bg-white">
+        <SafeAreaView className="flex-1">
         <>
             {route ?
                 <TimetableDisplay route={route} setRoute={setRoute} />
@@ -30,7 +30,7 @@ export default function TimeTable() {
                     <ThemedView className="flex">
                         <ThemedView className="flex-row gap-2">
                             <Input className="grow" placeholder="Search for a route, stop or location"></Input>
-                            <Button onPress={() => alert('This should bring up a map with all the stops for you to select one.')}><MaterialCommunityIcons name="map" onPress={() => alert('This should show you a map where you could tap a bus stop or train station.')} size={28} color={'white'} /></Button>
+                            <Button onPress={() => alert('This should bring up a map with all the stops for you to select one.')}><MaterialCommunityIcons name="map" onPress={() => alert('This should show you a map where you could tap a bus stop or train station.')} size={28} color={color} /></Button>
                         </ThemedView>
                         <Separator className="mt-2"></Separator>
                     </ThemedView>
