@@ -32,5 +32,5 @@ You can start developing by editing the files inside the **app** directory. This
 
 Produce a production build with:
 
-- `nix build .#web` -> Builds the production version of the html webpage to the `./result` directory symlink
+- `devenv build` -> Builds the production version of the html webpage and returns the nix store path to the build
 

@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   packages = with pkgs; [
     nil
+    deploy-rs
   ];
 
   # Pre commit hooks for code quality

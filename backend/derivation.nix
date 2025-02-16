@@ -1,8 +1,8 @@
 {
-  pkgs,
-  name,
-  version,
-  frontend,
+  pkgs ? import <nixpkgs>,
+  site ? import ../frontend/webDerivation.nix {inherit pkgs;},
+  name ? "backend",
+  version ? "1.0.0",
   ...
 }: let
   pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
@@ -29,7 +29,8 @@ in
     installPhase = ''
       makeWrapper "${pkgs.fastapi-cli}/bin/fastapi" $out/bin/${name} \
         --add-flags "run src/main.py" \
-        --set FRONTEND_SITE_DIR "${frontend}/site" \
-        --prefix PATH : ${pkgs.lib.makeBinPath pythonPackages}
+        --set FRONTEND_SITE_DIR "${site}/site" \
+        --set PYTHONPATH "${pythonPackages}/${pythonPackages.sitePackages}" \
+        --prefix PATH : "${pythonPackages}/bin"
     '';
   }

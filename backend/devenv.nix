@@ -1,23 +1,18 @@
-{
-  pkgs,
-  frontend,
-  ...
-}: let
-  system = pkgs.system;
-
+{pkgs, ...}: let
+  site = import ../frontend/webDerivation.nix {inherit pkgs;};
   pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
-
+in {
   # Install system packages - ie required programs or openssl, etc
-  systemPackages = with pkgs; [
+  packages = with pkgs; [
     # Code formatters
     alejandra
     black
   ];
-in {
-  # Add packages to the environment
-  packages = pythonPackages ++ systemPackages;
 
-  env.FRONTEND_SITE_DIR = "${frontend.packages.${system}.web}/site";
+  env = {
+    PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
+    FRONTEND_SITE_DIR = "${site}/site";
+  };
 
   languages.python.enable = true;
 
@@ -42,7 +37,7 @@ in {
   };
 
   processes = {
-    backend.exec = "run-in-backend fastapi dev src/main.py";
+    backend.exec = "run-in-backend ${pkgs.fastapi-cli} dev src/main.py";
   };
 
   # Create a redis cache
@@ -54,7 +49,7 @@ in {
     test-backend = {
       enable = true;
       name = "Backend Unit Tests";
-      entry = "run-in-backend pytest";
+      entry = "run-in-backend ${pkgs.python312Packages.pytest}/bin/pytest";
       pass_filenames = false;
     };
 
@@ -70,4 +65,8 @@ in {
   enterShell = ''
     run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m you do not currently have a .env file in the backend folder, this is required to run the backend server properly. Try creating one with 'generate-env-template'.\n\n"
   '';
+
+  outputs = {
+    production = import ./derivation.nix {inherit pkgs;};
+  };
 }

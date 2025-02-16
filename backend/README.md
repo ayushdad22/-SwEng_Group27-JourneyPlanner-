@@ -19,9 +19,7 @@ Search for python packages [here](https://search.nixos.org/packages?query=python
 
 Produce a production build with:
 
-- `nix build .` -> Creates the output binary file in `./result`
+- `devenv build` -> Creates the output binary package and returns the nix store
 
-Run the production server with:
-
-- `nix run .` -> Starts up the production server from the binary
+You can run that binary with `cd <returned path>/bin` and then opening the binary file at that location
 

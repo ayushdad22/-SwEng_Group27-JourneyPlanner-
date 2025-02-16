@@ -1,7 +1,7 @@
 {
-  pkgs,
-  name,
-  version,
+  pkgs ? import <nixpkgs>,
+  name ? "frontend",
+  version ? "1.0.0",
   ...
 }:
 pkgs.buildNpmPackage {
