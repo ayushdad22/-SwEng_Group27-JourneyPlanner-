@@ -1,61 +1,18 @@
 {pkgs, ...}: let
-  # For now the google transit package does not include python type stubs
-  # Here, we just download it directly from the pull request which will introduce them
-  google-transit = pkgs.python3Packages.buildPythonPackage {
-    pname = "google-transit";
-    version = "1.0.0";
-
-    src = pkgs.fetchFromGitHub {
-      owner = "sloria";
-      repo = "gtfs-realtime-bindings";
-      rev = "644f3b96a1a5685afa0e922eaa112d02a7a2fd65";
-      sha256 = "sha256-wLsgPe+jwQ+jLI986b5vk4nSrKnEGwIDP+wql4v3BZg=";
-    };
-
-    postUnpack = ''
-      ${pkgs.protobuf}/bin/protoc --python_out=$sourceRoot/python/google/transit --proto_path=$sourceRoot gtfs-realtime.proto
-
-      mv $sourceRoot/python $sourceRoot-tmp
-      sourceRoot=$sourceRoot-tmp
-    '';
-
-    doCheck = false;
-    pythonImportsCheck = ["google.transit"];
-  };
-
-  # Find avalible python packages on
-  # https://search.nixos.org/packages?query=python312Packages
-  pythonPackages = with pkgs.python312Packages; [
-    # Web server tools
-    fastapi
-    fastapi-cli
-
-    # App configuration
-    pydantic-settings
-
-    # Unit testing framework
-    pytest
-
-    # Redis sdk
-    redis
-
-    # Real time transport api
-    google-transit
-    protobuf
-
-    # HTTP Requests
-    httpx
-  ];
-
+  site = import ../frontend/webDerivation.nix {inherit pkgs;};
+  pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
+in {
   # Install system packages - ie required programs or openssl, etc
-  systemPackages = with pkgs; [
+  packages = with pkgs; [
     # Code formatters
     alejandra
     black
   ];
-in {
-  # Add packages to the environment
-  packages = pythonPackages ++ systemPackages;
+
+  env = {
+    PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
+    FRONTEND_SITE_DIR = "${site}/site";
+  };
 
   languages.python.enable = true;
 
@@ -80,7 +37,7 @@ in {
   };
 
   processes = {
-    backend.exec = "run-in-backend fastapi dev src/main.py";
+    backend.exec = "run-in-backend ${pkgs.fastapi-cli} dev src/main.py";
   };
 
   # Create a redis cache
@@ -92,7 +49,7 @@ in {
     test-backend = {
       enable = true;
       name = "Backend Unit Tests";
-      entry = "run-in-backend pytest";
+      entry = "run-in-backend ${pkgs.python312Packages.pytest}/bin/pytest";
       pass_filenames = false;
     };
 
@@ -108,4 +65,8 @@ in {
   enterShell = ''
     run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m you do not currently have a .env file in the backend folder, this is required to run the backend server properly. Try creating one with 'generate-env-template'.\n\n"
   '';
+
+  outputs = {
+    production = import ./derivation.nix {inherit pkgs;};
+  };
 }
