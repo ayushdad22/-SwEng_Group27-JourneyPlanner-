@@ -1,23 +1,18 @@
-{
-  pkgs,
-  frontend,
-  ...
-}: let
-  system = pkgs.system;
-
+{pkgs, ...}: let
+  site = import ../frontend/webDerivation.nix {inherit pkgs;};
   pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
-
-  # System packages—programs and tools required on your system.
-  systemPackages = with pkgs; [
+in {
+  # Install system packages - ie required programs or openssl, etc
+  packages = with pkgs; [
+    # Code formatters
     alejandra
     black
   ];
-in {
-  # Create an environment with both Python and system packages
-  packages = pythonPackages ++ systemPackages;
 
-  # Enable Python language support
-  env.FRONTEND_SITE_DIR = "${frontend.packages.${system}.web}/site";
+  env = {
+    PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
+    FRONTEND_SITE_DIR = "${site}/site";
+  };
 
   languages.python.enable = true;
 
@@ -44,7 +39,7 @@ in {
 
   # Define a process to run the backend server
   processes = {
-    backend.exec = "run-in-backend fastapi dev src/main.py";
+    backend.exec = "run-in-backend ${pkgs.fastapi-cli} dev src/main.py";
   };
 
   # Enable a Redis service (if needed for caching, etc.)
@@ -55,7 +50,7 @@ in {
     test-backend = {
       enable = true;
       name = "Backend Unit Tests";
-      entry = "run-in-backend pytest";
+      entry = "run-in-backend ${pkgs.python312Packages.pytest}/bin/pytest";
       pass_filenames = false;
     };
 
@@ -71,4 +66,8 @@ in {
   enterShell = ''
     run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m You do not currently have a .env file in the backend folder. Create one using 'generate-env-template'.\n\n"
   '';
+
+  outputs = {
+    production = import ./derivation.nix {inherit pkgs;};
+  };
 }

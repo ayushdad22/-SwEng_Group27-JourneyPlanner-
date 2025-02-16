@@ -25,24 +25,26 @@
 in
   # Find avalible python packages on
   # https://search.nixos.org/packages?query=python312Packages
-  with pkgs.python312Packages; [
-    # Web server tools
-    fastapi
-    fastapi-cli
+  pkgs.python3.withPackages
+  (ps:
+    with ps; [
+      # Web server tools
+      fastapi
+      fastapi-cli
 
-    # App configuration
-    pydantic-settings
+      # App configuration
+      pydantic-settings
 
-    # Unit testing framework
-    pytest
+      # Unit testing framework
+      pytest
 
-    # Redis sdk
-    redis
+      # Redis sdk
+      redis
 
-    # Real time transport api
-    google-transit
-    protobuf
+      # Real time transport api
+      google-transit
+      protobuf
 
-    # HTTP Requests
-    httpx
-  ]
+      # HTTP Requests
+      httpx
+    ])
