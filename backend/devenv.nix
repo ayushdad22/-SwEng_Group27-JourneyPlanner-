@@ -14,6 +14,7 @@ in {
     FRONTEND_SITE_DIR = "${site}/site";
   };
 
+  # Enable Python language support
   languages.python.enable = true;
 
   # Example scripts (adjust or remove as needed)

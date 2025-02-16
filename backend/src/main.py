@@ -3,6 +3,9 @@ from fastapi.responses import JSONResponse
 from redis import Redis
 from networkx.readwrite import json_graph
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
+from redis import Redis
+from networkx.readwrite import json_graph
 from google.protobuf.json_format import MessageToJson
 
 from .settings import Settings
@@ -32,6 +35,7 @@ app = FastAPI()
 
 
 api = APIRouter()
+
 # TODO: these endpoints are temporary ones put in place to allow testing the cache
 # The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
 # Once someone is working on it you'll want to expand from here using the api exposed by `GTFSRClient`
