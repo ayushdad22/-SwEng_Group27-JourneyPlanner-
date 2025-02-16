@@ -62,5 +62,5 @@ in {
   processes.frontend.exec = "run-in-frontend bun run web";
 
   # Reload js deps on shell enter
-  enterShell = "run-in-frontend bun install";
+  enterShell = "run-in-frontend npm install";
 }
