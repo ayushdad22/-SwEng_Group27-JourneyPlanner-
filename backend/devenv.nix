@@ -1,4 +1,10 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  frontend,
+  ...
+}: let
+  system = pkgs.system;
+
   # For now the google transit package does not include python type stubs
   # Here, we just download it directly from the pull request which will introduce them
   google-transit = pkgs.python3Packages.buildPythonPackage {
@@ -56,6 +62,8 @@
 in {
   # Add packages to the environment
   packages = pythonPackages ++ systemPackages;
+
+  env.FRONTEND_SITE_DIR = "${frontend.packages.${system}.web}/site";
 
   languages.python.enable = true;
 

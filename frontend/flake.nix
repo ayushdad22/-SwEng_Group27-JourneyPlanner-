@@ -8,7 +8,6 @@
   };
 
   outputs = {
-    self,
     nixpkgs,
     flake-utils,
     ...
@@ -20,7 +19,7 @@
       version = "1.0.0";
 
       webDerivation = import ./web-derivation.nix {
-        inherit pkgs name version self;
+        inherit pkgs name version;
       };
     in {
       # Expose the web build of the frontend

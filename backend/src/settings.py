@@ -15,7 +15,11 @@ class Settings(BaseSettings):
     This is implemented as a Singleton so calling `Settings()` repeatedly is not expensive
     """
 
+    # TFI Configuration
     TFI_GTFSR_SUBSCRIPTION_KEY: SecretStr
     TFI_GTFSR_URL: str
+
+    # Special environment variable we will set through nix instead of .env
+    FRONTEND_SITE_DIR: str
 
     model_config = SettingsConfigDict(env_file=".env")

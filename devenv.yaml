@@ -1,6 +1,9 @@
 inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
+  frontend:
+    url: ./frontend
+    flake: true
 
 allowUnfree: true
 
