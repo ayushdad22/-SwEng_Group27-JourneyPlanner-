@@ -1,5 +1,4 @@
 {
-  self,
   pkgs,
   name,
   version,
@@ -9,10 +8,10 @@ pkgs.buildNpmPackage {
   name = name;
   version = version;
 
-  src = self;
+  src = ./.;
 
   npmDeps = pkgs.importNpmLock {
-    npmRoot = self;
+    npmRoot = ./.;
   };
 
   npmConfigHook = pkgs.importNpmLock.npmConfigHook;
