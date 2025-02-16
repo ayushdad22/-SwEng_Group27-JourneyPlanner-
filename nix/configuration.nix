@@ -38,7 +38,7 @@ in {
     enable = true;
     description = "Realtime Transport App Server";
     serviceConfig = {
-      ExecStart = "${backend}/bin/backend";
+      ExecStart = "${pkgs.dotenvy}/bin/dotenvy -f /root/.env ${backend}/bin/backend";
       WorkingDirectory = "${backend}/bin";
       Restart = "on-failure";
     };
