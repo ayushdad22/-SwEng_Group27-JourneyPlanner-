@@ -1,6 +1,5 @@
 {pkgs, ...}: let
-  # For now the google transit package does not include python type stubs
-  # Here, we just download it directly from the pull request which will introduce them
+  # Custom google-transit package built from a GitHub pull request (with type stubs)
   google-transit = pkgs.python3Packages.buildPythonPackage {
     pname = "google-transit";
     version = "1.0.0";
@@ -23,23 +22,25 @@
     pythonImportsCheck = ["google.transit"];
   };
 
-  # Find avalible python packages on
-  # https://search.nixos.org/packages?query=python312Packages
+  # List of Python packages to include in our environment.
   pythonPackages = with pkgs.python312Packages; [
     # Web server tools
     fastapi
     fastapi-cli
 
+    networkx
+
+    geopy
     # App configuration
     pydantic-settings
 
     # Unit testing framework
     pytest
 
-    # Redis sdk
+    # Redis SDK
     redis
 
-    # Real time transport api
+    # Real time transport API (custom build)
     google-transit
     protobuf
 
@@ -47,28 +48,29 @@
     httpx
   ];
 
-  # Install system packages - ie required programs or openssl, etc
+  # System packages—programs and tools required on your system.
   systemPackages = with pkgs; [
-    # Code formatters
     alejandra
     black
   ];
 in {
-  # Add packages to the environment
+  # Create an environment with both Python and system packages
   packages = pythonPackages ++ systemPackages;
 
+  # Enable Python language support
   languages.python.enable = true;
 
+  # Example scripts (adjust or remove as needed)
   scripts = {
     "run-in-backend" = {
       exec = ''
         cd backend/ &> /dev/null; exec "$@"
       '';
-      description = "Runs a passed command in the backend directory regardless if it is ran in the root or not";
+      description = "Runs a passed command in the backend directory regardless of the current location";
     };
     "generate-env-template" = {
       exec = ''
-        echo "Creating new .env file template. Make sure to fill in the values yourself from the #api-keys channel on discord"
+        echo "Creating new .env file template. Make sure to fill in the values from your API-keys channel."
 
         run-in-backend cat <<EOF > .env
         TFI_GTFSR_API_KEY=
@@ -79,16 +81,16 @@ in {
     };
   };
 
+  # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend fastapi dev src/main.py";
   };
 
-  # Create a redis cache
+  # Enable a Redis service (if needed for caching, etc.)
   services.redis.enable = true;
 
-  # Pre commit hooks for code quality
+  # Pre-commit hooks for code quality (optional)
   pre-commit.hooks = {
-    # run unit tests on backend code before committing
     test-backend = {
       enable = true;
       name = "Backend Unit Tests";
@@ -96,7 +98,6 @@ in {
       pass_filenames = false;
     };
 
-    # format backend code
     format-backend = {
       enable = true;
       name = "Backend Code Format";
@@ -105,7 +106,8 @@ in {
     };
   };
 
+  # When entering the shell, show a notice if a .env file is missing in the backend folder
   enterShell = ''
-    run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m you do not currently have a .env file in the backend folder, this is required to run the backend server properly. Try creating one with 'generate-env-template'.\n\n"
+    run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m You do not currently have a .env file in the backend folder. Create one using 'generate-env-template'.\n\n"
   '';
 }
