@@ -5,55 +5,7 @@
 }: let
   system = pkgs.system;
 
-  # For now the google transit package does not include python type stubs
-  # Here, we just download it directly from the pull request which will introduce them
-  google-transit = pkgs.python3Packages.buildPythonPackage {
-    pname = "google-transit";
-    version = "1.0.0";
-
-    src = pkgs.fetchFromGitHub {
-      owner = "sloria";
-      repo = "gtfs-realtime-bindings";
-      rev = "644f3b96a1a5685afa0e922eaa112d02a7a2fd65";
-      sha256 = "sha256-wLsgPe+jwQ+jLI986b5vk4nSrKnEGwIDP+wql4v3BZg=";
-    };
-
-    postUnpack = ''
-      ${pkgs.protobuf}/bin/protoc --python_out=$sourceRoot/python/google/transit --proto_path=$sourceRoot gtfs-realtime.proto
-
-      mv $sourceRoot/python $sourceRoot-tmp
-      sourceRoot=$sourceRoot-tmp
-    '';
-
-    doCheck = false;
-    pythonImportsCheck = ["google.transit"];
-  };
-
-  # List of Python packages to include in our environment.
-  pythonPackages = with pkgs.python312Packages; [
-    # Web server tools
-    fastapi
-    fastapi-cli
-
-    networkx
-
-    geopy
-    # App configuration
-    pydantic-settings
-
-    # Unit testing framework
-    pytest
-
-    # Redis SDK
-    redis
-
-    # Real time transport API (custom build)
-    google-transit
-    protobuf
-
-    # HTTP Requests
-    httpx
-  ];
+  pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
 
   # System packages—programs and tools required on your system.
   systemPackages = with pkgs; [
