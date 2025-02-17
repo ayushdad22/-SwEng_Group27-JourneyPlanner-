@@ -62,5 +62,14 @@ in {
   processes.frontend.exec = "run-in-frontend bun run web";
 
   # Reload js deps on shell enter
-  enterShell = "run-in-frontend bun install";
+  enterShell = ''
+    echo "Checking npm package install..."
+    run-in-frontend bun install
+    echo "Producing lockfile..."
+    run-in-frontend npm install --package-lock-only
+  '';
+
+  outputs = {
+    production.web = import ./webDerivation.nix {inherit pkgs;};
+  };
 }

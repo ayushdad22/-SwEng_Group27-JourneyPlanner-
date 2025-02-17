@@ -11,3 +11,7 @@ devenv.local.nix
 # python files
 __pycache__
 .pytest_cache
+
+*.pem
+
+local.properties
