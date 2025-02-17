@@ -39,7 +39,7 @@ in {
 
   # Define a process to run the backend server
   processes = {
-    backend.exec = "run-in-backend ${pkgs.fastapi-cli} dev src/main.py";
+    backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
   };
 
   # Enable a Redis service (if needed for caching, etc.)
