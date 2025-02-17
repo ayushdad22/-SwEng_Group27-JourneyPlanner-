@@ -11,9 +11,6 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { TimetableDisplay } from "@/components/timetable/TimetableDisplay";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-
-import {Appearance} from 'react-native';
-
 export default function TimeTable() {
     const [route, setRoute] = useState(null);
 
