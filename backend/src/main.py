@@ -11,22 +11,22 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
-# app.add_middleware(
-#     CORSMiddleware,
-#     allow_origins=["http://localhost:8081"],
-#     allow_credentials=True,
-#     allow_methods=["GET", "POST"],
-#     allow_headers=["Content-Type", "Authorization"],
-# )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8081"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
+)
 
-# redis_connection = Redis(host="localhost", port=6379, decode_responses=True)
-# cache_manager = OSMGraphCache(redis_connection)
-# cache_manager.start_refresh_thread()
+redis_connection = Redis(host="localhost", port=6379, decode_responses=True)
+cache_manager = OSMGraphCache(redis_connection)
+cache_manager.start_refresh_thread()
 
 
-# @app.get("/find_path")
-# def find_path(start_lat: float, start_lon: float, goal_lat: float, goal_lon: float):
-#     return cache_manager.find_path(start_lat, start_lon, goal_lat, goal_lon)
+@app.get("/find_path")
+def find_path(start_lat: float, start_lon: float, goal_lat: float, goal_lon: float):
+    return cache_manager.find_path(start_lat, start_lon, goal_lat, goal_lon)
 
 
 api = APIRouter()
