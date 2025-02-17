@@ -47,6 +47,7 @@ in
 
       # Maps api
       geopy
+      networkx
 
       # HTTP Requests
       httpx

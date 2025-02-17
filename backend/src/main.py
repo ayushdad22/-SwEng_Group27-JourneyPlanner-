@@ -1,11 +1,9 @@
 from fastapi import FastAPI, status, Response, APIRouter
 from fastapi.responses import JSONResponse
 from redis import Redis
-from networkx.readwrite import json_graph
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 from redis import Redis
-from networkx.readwrite import json_graph
 from google.protobuf.json_format import MessageToJson
 
 from .settings import Settings
