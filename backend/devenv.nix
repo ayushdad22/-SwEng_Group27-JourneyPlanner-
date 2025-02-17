@@ -37,7 +37,7 @@ in {
   };
 
   processes = {
-    backend.exec = "run-in-backend ${pkgs.fastapi-cli} dev src/main.py";
+    backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
   };
 
   # Create a redis cache
