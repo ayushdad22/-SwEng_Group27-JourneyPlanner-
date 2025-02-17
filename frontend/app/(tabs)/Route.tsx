@@ -96,7 +96,7 @@ const htmlContent = `
         const goal_lon = goalPos.lng();
 
         // Update the URL to point to your FastAPI backend running on port 8000.
-        fetch(\`http://localhost:8000/find_path?start_lat=\${start_lat}&start_lon=\${start_lon}&goal_lat=\${goal_lat}&goal_lon=\${goal_lon}\`)
+        fetch(\`http://localhost:8000/api/find_path?start_lat=\${start_lat}&start_lon=\${start_lon}&goal_lat=\${goal_lat}&goal_lon=\${goal_lon}\`)
           .then(response => response.json())
           .then(data => {
             if (data.path) {

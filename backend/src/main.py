@@ -1,38 +1,16 @@
-from fastapi import FastAPI, status, Response, APIRouter
-from fastapi.responses import JSONResponse
-from redis import Redis
+from enum import Enum
+from typing import Optional
+from fastapi import FastAPI, status, Response
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse
-from redis import Redis
 from google.protobuf.json_format import MessageToJson
+from pydantic import BaseModel
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
 from .router import api
-from .osm_graph_cache.osm_graph_cache import OSMGraphCache
-from fastapi.middleware.cors import CORSMiddleware
+from .osm_graph_cache.osm_graph_cache import OSMGraph
 
 app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:8081"],
-    allow_credentials=True,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Authorization"],
-)
-
-redis_connection = Redis(host="localhost", port=6379, decode_responses=True)
-cache_manager = OSMGraphCache(redis_connection)
-cache_manager.start_refresh_thread()
-
-
-@app.get("/find_path")
-def find_path(start_lat: float, start_lon: float, goal_lat: float, goal_lon: float):
-    return cache_manager.find_path(start_lat, start_lon, goal_lat, goal_lon)
-
-
-api = APIRouter()
 
 # TODO: these endpoints are temporary ones put in place to allow testing the cache
 # The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
@@ -81,48 +59,73 @@ async def get_trips():
     return Response(content=json_trips, media_type="application/json")
 
 
+class ScheduleRelationship(Enum):
+    SCHEDULED = 0
+    SKIPPED = 1
+    NO_DATA = 2
+    UNSCHEDULED = 3
+
+
+class StopUpdate(BaseModel):
+    trip_id: str = ""
+    route_id: str = ""
+    start_time: str = ""
+    arrival_delay: int = 0
+    departure_delay: int = 0
+    schedule_relationship: ScheduleRelationship
+
+
+class StopInfo(BaseModel):
+    stop_id: str = ""
+    updates: list[StopUpdate] = []
+    message: str = ""
+
+
 # Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
 # TODO: Optimise it with cache instead of calling GTFSR each time
 @api.get("/stops/{stop_id}")
-async def get_stop(stop_id: str) -> dict[str, object]:
+async def get_stop(stop_id: str) -> StopInfo:
+    """
+    # Stop Data Endpoint
+
+    Returns data about a given stop in the format of `StopInfo`
+    """
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
 
-    # Collect trip updates for the specific stop
-    stop_updates: list[dict[str, object]] = []
+    # Filter trip updates which match stop_id and bind them to our `StopUpdate` class
+    stop_updates = [
+        StopUpdate(
+            trip_id=trip_update.trip.trip_id,
+            route_id=trip_update.trip.route_id,
+            start_time=trip_update.trip.start_time,
+            arrival_delay=stop_time_update.arrival.delay,
+            departure_delay=stop_time_update.departure.delay,
+            schedule_relationship=stop_time_update.schedule_relationship,
+        )
+        for entity in trips.entity
+        if (trip_update := entity.trip_update)
+        for stop_time_update in trip_update.stop_time_update
+        if stop_time_update.stop_id == stop_id
+    ]
 
-    for entity in trips.entity:
-        if entity.trip_update is not None:
-            trip_update = entity.trip_update
-            stop_time_updates = trip_update.stop_time_update
+    return StopInfo(stop_id=stop_id, updates=stop_updates)
 
-            # Check if the stop_id is in this trip's stop_time_updates
-            for stop_time_update in stop_time_updates:
-                if stop_time_update.stop_id == stop_id:
-                    stop_updates.append(
-                        {
-                            "trip_id": trip_update.trip.trip_id,
-                            "route_id": trip_update.trip.route_id,
-                            "start_time": trip_update.trip.start_time,
-                            "arrival_delay": stop_time_update.arrival.delay,
-                            "departure_delay": stop_time_update.departure.delay,
-                            "schedule_relationship": stop_time_update.schedule_relationship,
-                        }
-                    )
 
-    if not stop_updates:
-        return {
-            "stop_id": stop_id,
-            "updates": [],
-            "message": "No updates found for this stop.",
-        }
+@api.get("/find_path")
+def find_path(start_lat: float, start_lon: float, goal_lat: float, goal_lon: float):
+    """
+    # Find Open Street Maps Path
 
-    return {"stop_id": stop_id, "updates": stop_updates}
+    Find the shortest path between two points on an [Open Street Map](https://www.openstreetmap.org)
+    """
+    return OSMGraph().find_path(start_lat, start_lon, goal_lat, goal_lon)
 
 
 # Include the GTFSR router.
 app.include_router(api)
 
+# Serve the frontend website build
 app.mount(
     "/", StaticFiles(directory=Settings().FRONTEND_SITE_DIR, html=True), name="site"
 )

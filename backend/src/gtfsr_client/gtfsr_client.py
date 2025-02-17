@@ -1,10 +1,9 @@
 import base64
 from functools import lru_cache
 from google.transit import gtfs_realtime_pb2 as rt
-import httpx
 import hashlib
 import asyncio
-from .redis_connection import redis_connection as redis
+from ..connections import redis, httpx
 
 from ..settings import Settings
 
@@ -14,12 +13,7 @@ TRIP_PATH = "/TripUpdates"
 TFI_CACHE_EXPIRY_TIME = 30
 
 
-# Global httpx client to encourage reusing the same connection if possible
-# See: https://www.python-httpx.org/async/#opening-and-closing-clients
-httpx_client = httpx.AsyncClient()
-
-
-class GTFSRClientError(Exception):
+class GTFSRClientException(Exception):
     """
     Exceptions which may occur in the GTFS Realtime Client
     """
@@ -96,7 +90,7 @@ class GTFSRClient:
         try:
             _ = feed.ParseFromString(api_data)
         except Exception as e:
-            raise GTFSRClientError(e)
+            raise GTFSRClientException(e)
 
         return feed
 
@@ -118,9 +112,9 @@ class GTFSRClient:
             return base64.b64decode(api_data)
 
         # Cache miss, go get it from the main source
-        response = await httpx_client.get(url, headers=self.headers)
+        response = await httpx.get(url, headers=self.headers)
         if response.status_code != 200:
-            raise GTFSRClientError(
+            raise GTFSRClientException(
                 "Could not connect to the TFI GTFSR API: \nResponse = ",
                 response.text,
             )
