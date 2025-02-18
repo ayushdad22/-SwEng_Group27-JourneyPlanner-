@@ -80,7 +80,8 @@ async def get_stop(stop_id: str) -> dict[str, object]:
     trips = await GTFSRClient().get_trip_updates()
 
     # Translates stop_id to offical Atco code
-    stop_id = await get_atco_code(stop_id)
+    new_id = await get_atco_code(stop_id)
+    stop_id = new_id if not new_id == "Not Found" else stop_id
 
     # Collect trip updates for the specific stop
     stop_updates: list[dict[str, object]] = []
