@@ -11,6 +11,7 @@ export function RouteDisplay({ route }: { route: Timetable }) {
             {route.stops.map((stop, index) => formatStop(stop, index))}
         </ThemedView>
     )
+    
 }
 
 const formatStop = (stop: Stop, index: number) => {
