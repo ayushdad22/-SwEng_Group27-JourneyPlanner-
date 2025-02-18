@@ -1,5 +1,4 @@
 from enum import Enum
-from typing import Optional
 from fastapi import FastAPI, status, Response
 from fastapi.staticfiles import StaticFiles
 from google.protobuf.json_format import MessageToJson
@@ -8,7 +7,7 @@ from pydantic import BaseModel
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
 from .router import api
-from .osm_graph_cache.osm_graph_cache import OSMGraph
+from .osm_graph.osm_graph import OSMGraph
 
 app = FastAPI()
 
@@ -81,14 +80,12 @@ class StopInfo(BaseModel):
     message: str = ""
 
 
-# Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
-# TODO: Optimise it with cache instead of calling GTFSR each time
 @api.get("/stops/{stop_id}")
 async def get_stop(stop_id: str) -> StopInfo:
     """
     # Stop Data Endpoint
 
-    Returns data about a given stop in the format of `StopInfo`
+    Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop in the form of `StopInfo`
     """
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()

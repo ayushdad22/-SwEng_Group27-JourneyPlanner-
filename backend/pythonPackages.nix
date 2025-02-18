@@ -45,8 +45,7 @@ in
       google-transit
       protobuf
 
-      # Maps api
-      geopy
+      # Graph api
       networkx
 
       # HTTP Requests
