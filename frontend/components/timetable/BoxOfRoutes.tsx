@@ -1,24 +1,27 @@
-import React from "react";
+import React, { SetStateAction } from "react";
 import { ThemedView } from "../ThemedView";
 import { ThemedText } from "../ThemedText";
-
-
-export function BoxOfRoutes({ routes, title }: boxOfRoutesProps) {
+import { Button, Card, Separator } from "tamagui";
+import { TouchableOpacity, View } from "react-native";
+export function BoxOfRoutes({ routes, title, setRoute }: boxOfRoutesProps) {
   return (
-    <ThemedView style={{ borderColor: 'red', borderWidth: 2 }}>
-      <ThemedView style={{}}><ThemedText  style={{ fontWeight: 'bold', fontSize: 18 }}>{title}</ThemedText ></ThemedView>
-      {routes.map(route => routeDisplay({ route }))}
+    <ThemedView className="flex-col gap-2">
+      <ThemedView style={{}}><ThemedText type="subtitle">{title}</ThemedText></ThemedView>
+      <Separator></Separator>
+      {routes.map(route => routeDisplay({ route, setRoute }))}
     </ThemedView>
   );
 }
 
-function routeDisplay({ route }: { route: Route }) {
+function routeDisplay({ route, setRoute }: { route: Route, setRoute: Function }) {
   return (
-    <ThemedView style={{ flexDirection: 'row', gap: 2 }} key={route.name}>
-      {/* <ThemedText >{route.type}</ThemedText > */}
-      <ThemedText  style={{ minWidth: 40 }}>{route.name}</ThemedText >
-      <ThemedText  style={{ flexShrink:1 }}>{route.start} &gt;&gt; {route.end}</ThemedText >
-    </ThemedView>
+    <TouchableOpacity onPress={() => setRoute(route)}>
+      <ThemedView className="flex-row gap-2 p-2" style={{ minHeight: 32, backgroundColor: '#555', borderRadius: 8 }} key={route.name}>
+        <ThemedText style={{ minWidth: 40 }}>{route.name}</ThemedText >
+        <Separator vertical={true}></Separator>
+        <ThemedText style={{ flexShrink: 1 }}>{route.start} &gt;&gt; {route.end}</ThemedText >
+      </ThemedView>
+    </TouchableOpacity>
   )
 }
 
@@ -32,4 +35,5 @@ export type Route = {
 export type boxOfRoutesProps = {
   title: string,
   routes: Route[]
+  setRoute: Function;
 }

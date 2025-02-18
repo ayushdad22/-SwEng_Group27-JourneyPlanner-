@@ -10,14 +10,15 @@ REDIS_CACHE_KEY = "bus_stop_mapping"
 file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
 file_hash = hashlib.sha256(file_path.encode()).hexdigest()
 
+
 # Creates dictionary to match stop number with ATCO code for ease of search
 # Adds it to cache for ease of access & performance
 async def load_busstop_atco_match():
-    
+
     cached_data = await redis.get(file_hash)
     if cached_data:
         return eval(base64.b64decode(cached_data).decode())
-    
+
     try:
         with open(file_path, mode="r", encoding="utf-8") as file:
             reader = csv.reader(file)
@@ -31,10 +32,11 @@ async def load_busstop_atco_match():
     except FileNotFoundError:
         print(f"Error: The file {file_path} was not found.")
         return {}
-    
+
+
 # Takes in bus stop as input and returns corresponding atco code
 async def get_atco_code(bus_stop):
-    
+
     cached_data = await redis.get(file_hash)
     if cached_data:
         # Convert cached data to dictionary
