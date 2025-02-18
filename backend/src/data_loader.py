@@ -1,0 +1,46 @@
+import os
+import csv
+import base64
+from functools import lru_cache
+import hashlib
+import asyncio
+from .gtfsr_client.redis_connection import redis_connection as redis
+
+REDIS_CACHE_KEY = "bus_stop_mapping"
+file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
+file_hash = hashlib.sha256(file_path.encode()).hexdigest()
+
+# Creates dictionary to match stop number with ATCO code for ease of search
+# Adds it to cache for ease of access & performance
+async def load_busstop_atco_match():
+    
+    cached_data = await redis.get(file_hash)
+    if cached_data:
+        return eval(base64.b64decode(cached_data).decode())
+    
+    try:
+        with open(file_path, mode="r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            next(reader)  # Skip first header row
+            # Adjust here if more info from CSV is needed (ie coordinates etc)
+            mapping = {row[1]: row[0] for row in reader if len(row) >= 2}
+            print("Loaded Bus Stop Mapping from CSV:")
+            await redis.set(file_hash, base64.b64encode(str(mapping).encode()))
+            print("Loaded CSV into cache")
+            return mapping
+    except FileNotFoundError:
+        print(f"Error: The file {file_path} was not found.")
+        return {}
+    
+# Takes in bus stop as input and returns corresponding atco code
+async def get_atco_code(bus_stop):
+    
+    cached_data = await redis.get(file_hash)
+    if cached_data:
+        # Convert cached data to dictionary
+        mapping = eval(base64.b64decode(cached_data).decode())
+        return mapping.get(bus_stop, "Not Found")
+
+    # If not cached, load the data from the CSV file and cache it
+    mapping = await load_busstop_atco_match()
+    return mapping.get(bus_stop, "Not Found")

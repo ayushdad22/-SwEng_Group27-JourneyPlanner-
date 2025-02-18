@@ -4,6 +4,7 @@ from google.protobuf.json_format import MessageToJson
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
+from .data_loader import get_atco_code
 from .router import api
 
 
@@ -73,11 +74,13 @@ async def get_trips():
 
 
 # Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
-# TODO: Optimise it with cache instead of calling GTFSR each time
 @api.get("/stops/{stop_id}")
 async def get_stop(stop_id: str) -> dict[str, object]:
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
+    
+    # Translates stop_id to offical Atco code
+    stop_id = await get_atco_code(stop_id)
 
     # Collect trip updates for the specific stop
     stop_updates: list[dict[str, object]] = []
