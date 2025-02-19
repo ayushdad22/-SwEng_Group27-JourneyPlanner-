@@ -82,7 +82,7 @@ class OSMGraph:
             )
 
         # Produce a graph from the OSMResponse
-        model = OSMResponse.model_validate_json(data)
+        model = OSMResponse.model_validate(data)
         graph = model.create_graph()
 
         # Update the cache in a coroutine so we can respond to the user quicker

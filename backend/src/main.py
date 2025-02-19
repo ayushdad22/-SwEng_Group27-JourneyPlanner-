@@ -8,6 +8,7 @@ from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
 from .router import api
 from .osm_graph.osm_graph import OSMGraph
+from .osm_graph.coord import Coord
 
 app = FastAPI()
 
@@ -110,13 +111,17 @@ async def get_stop(stop_id: str) -> StopInfo:
 
 
 @api.get("/find_path")
-def find_path(start_lat: float, start_lon: float, goal_lat: float, goal_lon: float):
+async def find_path(
+    start_lat: float, start_lon: float, goal_lat: float, goal_lon: float
+):
     """
     # Find Open Street Maps Path
 
     Find the shortest path between two points on an [Open Street Map](https://www.openstreetmap.org)
     """
-    return OSMGraph().find_path(start_lat, start_lon, goal_lat, goal_lon)
+    return await OSMGraph().find_path(
+        Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
+    )
 
 
 # Include the GTFSR router.

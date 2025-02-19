@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Union
 from pydantic import BaseModel
 import rustworkx as rx
 
@@ -20,19 +21,27 @@ class OSMResponseType(Enum):
     NODE = "node"
 
 
-class OSMResponseElement(BaseModel):
+class OSMWay(BaseModel):
     """
-    # Open Street Maps Response Element
+    # Open Street Maps Way
 
-    Class representing an element returned in an Open Street Maps response
+    Type representing an open street maps way, which is a list of node ids in a path
     """
 
-    type: OSMResponseType
+    id: int
+    nodes: list[int]
+
+
+class OSMNode(BaseModel):
+    """
+    # Open Street Maps Node
+
+    Type representing an open street maps position node
+    """
+
     id: int
     lat: float
     lon: float
-
-    nodes: list[Coord]
 
 
 class OSMResponse(BaseModel):
@@ -42,7 +51,7 @@ class OSMResponse(BaseModel):
     The full response data from the Open Street Maps API
     """
 
-    elements: list[OSMResponseElement]
+    elements: list[OSMWay | OSMNode]
 
     def create_graph(self) -> rx.PyDiGraph:
         """
@@ -54,12 +63,12 @@ class OSMResponse(BaseModel):
         node_index_map: dict[int, int] = {}
 
         for element in self.elements:
-            if element.type == OSMResponseType.NODE:
-                node_idx = graph.add_node(Coord(element.lat, element.lon))
+            if isinstance(element, OSMNode):
+                node_idx = graph.add_node(Coord(lat=element.lat, lon=element.lon))
                 node_index_map[element.id] = node_idx
 
         for element in self.elements:
-            if element.type == OSMResponseType.WAY:
+            if isinstance(element, OSMWay):
                 node_ids = element.nodes
 
                 for id in range(len(node_ids) - 1):
@@ -67,8 +76,8 @@ class OSMResponse(BaseModel):
                         node_ids[id] in node_index_map
                         and node_ids[id + 1] in node_index_map
                     ):
-                        idx1 = node_index_map[id]
-                        idx2 = node_index_map[id + 1]
+                        idx1 = node_index_map[node_ids[id]]
+                        idx2 = node_index_map[node_ids[id + 1]]
 
                         coord1 = graph[idx1]
                         coord2 = graph[idx2]
