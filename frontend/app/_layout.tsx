@@ -13,11 +13,11 @@ import "react-native-reanimated";
 import "../global.css";
 
 import { useColorScheme } from "@/hooks/useColorScheme";
-import React from "react";
 
 import { createTamagui, TamaguiProvider, View } from 'tamagui'
 import { defaultConfig } from '@tamagui/config/v4' // for quick config install this
 import { SafeAreaView } from "react-native-safe-area-context";
+import React = require("react");
 const config = createTamagui(defaultConfig)
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
