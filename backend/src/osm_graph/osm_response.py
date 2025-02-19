@@ -1,5 +1,12 @@
 from enum import Enum
-from .coord import CoordList
+from pydantic import BaseModel
+import rustworkx as rx
+
+from .coord import Coord
+
+# Type annotations unfortunately not supported
+# This is the indended type of the graph used here
+# CoordGraph: typing.TypeAlias = rx.PyDiGraph[Coord, float]
 
 
 class OSMResponseType(Enum):
@@ -13,7 +20,7 @@ class OSMResponseType(Enum):
     NODE = "node"
 
 
-class OSMResponseElement:
+class OSMResponseElement(BaseModel):
     """
     # Open Street Maps Response Element
 
@@ -25,24 +32,10 @@ class OSMResponseElement:
     lat: float
     lon: float
 
-    nodes: CoordList
-
-    def __init__(
-        self,
-        type: OSMResponseType,
-        id: int,
-        lat: float,
-        lon: float,
-        nodes: CoordList,
-    ):
-        self.type = type
-        self.id = id
-        self.lat = lat
-        self.lon = lon
-        self.nodes = nodes
+    nodes: list[Coord]
 
 
-class OSMResponse:
+class OSMResponse(BaseModel):
     """
     # Open Street Maps Response
 
@@ -51,5 +44,36 @@ class OSMResponse:
 
     elements: list[OSMResponseElement]
 
-    def __init__(self, elements: list[OSMResponseElement]):
-        self.elements = elements
+    def create_graph(self) -> rx.PyDiGraph:
+        """
+        # Create `rx.PyDiGraph`
+
+        Builds a `rx.PyDiGraph` from the information in the `OSMResponse`
+        """
+        graph = rx.PyDiGraph()
+        node_index_map: dict[int, int] = {}
+
+        for element in self.elements:
+            if element.type == OSMResponseType.NODE:
+                node_idx = graph.add_node(Coord(element.lat, element.lon))
+                node_index_map[element.id] = node_idx
+
+        for element in self.elements:
+            if element.type == OSMResponseType.WAY:
+                node_ids = element.nodes
+
+                for id in range(len(node_ids) - 1):
+                    if (
+                        node_ids[id] in node_index_map
+                        and node_ids[id + 1] in node_index_map
+                    ):
+                        idx1 = node_index_map[id]
+                        idx2 = node_index_map[id + 1]
+
+                        coord1 = graph[idx1]
+                        coord2 = graph[idx2]
+
+                        distance = coord1.haversine_distance(coord2)
+                        _ = graph.add_edge(idx1, idx2, distance)
+
+        return graph

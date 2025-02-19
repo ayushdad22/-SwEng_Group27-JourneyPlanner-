@@ -26,9 +26,10 @@ in
     '';
 
     # Produce a binary capable of launching the app
+    # Interpret through pypy for speed boost to number crunching stuff (i.e. graph calculations to find the best path)
     installPhase = ''
-      makeWrapper "${pkgs.fastapi-cli}/bin/fastapi" $out/bin/${name} \
-        --add-flags "run src/main.py" \
+      makeWrapper "${pkgs.pypy}/bin/pypy" $out/bin/${name} \
+        --add-flags "${pkgs.fastapi-cli}/bin/fastapi run src/main.py" \
         --set FRONTEND_SITE_DIR "${site}/site" \
         --set PYTHONPATH "${pythonPackages}/${pythonPackages.sitePackages}" \
         --prefix PATH : "${pythonPackages}/bin"

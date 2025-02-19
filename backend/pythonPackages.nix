@@ -46,7 +46,7 @@ in
       protobuf
 
       # Graph api
-      networkx
+      rustworkx
 
       # HTTP Requests
       httpx

@@ -1,13 +1,13 @@
 import asyncio
 from functools import lru_cache
-import networkx as nx
-from networkx.readwrite import json_graph
-import json
-import time
+import typing
+import rustworkx as rx
+
 from ..connections import redis, httpx
-from .coord import Coord, CoordList
+
+from .coord import Coord
 from .exception import OSMGraphException
-from .osm_response import OSMResponse, OSMResponseType
+from .osm_response import OSMResponse
 
 # The url to make OSM requests to
 OSM_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
@@ -28,136 +28,103 @@ CACHE_DURATION = 3600
 
 # Keys to use for storing data in redis
 GRAPH_KEY = "OSM_graph"
-NODES_KEY = "OSM_nodes"
-LAST_UPDATED_KEY = "OSM_last_updated"
 
-
-CoordGraph = nx.Graph
+# Type annotations unfortunately not supported
+# This is the indended type of the graph used here
+# CoordGraph: typing.TypeAlias = rx.PyDiGraph[Coord, float]
 
 
 @lru_cache
 class OSMGraph:
-    def __init__(self):
+    async def __serialize_and_upload_graph(self, graph: rx.PyDiGraph):
         """
-        # OSM Graph Constructor
-
-        Returns the cache singleton and starts a daemon to peridodically refresh the OSM Graph
+        Write the graph to a json string and upload to redis
         """
-        _ = asyncio.create_task(self.__refresh_cache_daemon())
+        json = rx.node_link_json(graph)
 
-    def __serialize_graph(self, graph: CoordGraph) -> str:
+        if not json:
+            raise OSMGraphException(
+                "OSM Graph Error: Could not serialize graph to upload to redis"
+            )
+
+        await redis.set(GRAPH_KEY, json, ex=CACHE_DURATION)
+
+    async def __retrieve_and_cache_data(self) -> rx.PyDiGraph:
         """
-        Serialize the graph into a json string
+        # Data retrival method
+
+        Attempts to access data in the cache, if that is not possible, it goes through the regular OSM API and adds that data to the cache.
+
+        The graph is then parsed from the JSON response.
+
+        :raises OSMGraphException: If a connection to the api cannot be made, or if the response is invalid
         """
-        data = json_graph.node_link_data(graph)
-        return json.dumps(data)
+        data: str | None = await redis.get(GRAPH_KEY)
 
-    def __deserialize_graph(self, graph_str: str) -> CoordGraph:
-        """
-        Deserialize the graph from a json string
-        """
-        data = json.loads(graph_str)
-        return json_graph.node_link_graph(data)
+        # Cache hit, we can use the graph in redis
+        if data is not None:
+            return rx.parse_node_link_json(data)
 
-    def __build_graph(self, osm_data: OSMResponse) -> tuple[CoordGraph, CoordList]:
-        graph = CoordGraph()
-        nodes = CoordList()
-
-        for element in osm_data.elements:
-            if element.type == OSMResponseType.NODE:
-                nodes[element.id] = Coord(element.lat, element.lon)
-
-        for element in osm_data.elements:
-            if element.type == OSMResponseType.WAY:
-                node_ids = element.nodes
-                for i in range(len(node_ids) - 1):
-                    if node_ids[i] in nodes and node_ids[i + 1] in nodes:
-                        coord1 = nodes[i]
-                        coord2 = nodes[i + 1]
-
-                        distance = coord1.haversine_distance(coord2)
-
-                        graph.add_edge(node_ids[i], node_ids[i + 1], weight=distance)
-
-        return graph, nodes
-
-    async def __fetch_osm_data(self):
-        """
-        Fetch open street map data from `OSM_OVERPASS_URL`
-        """
-
-        query = """
-        [out:json][timeout:25];
-        (
-          way["highway"](53.30,-6.40,53.40,-6.20);
-        );
-        out body;
-        >;
-        out skel qt;
-        """
-        response = await httpx.get(OSM_OVERPASS_URL, params={"data": query})
+        # Cache miss, go get it from the main source
+        response = await httpx.get(OSM_OVERPASS_URL, params={"data": DUBLIN_QUERY})
         if response.status_code != 200:
             raise OSMGraphException(
-                "Could not connect to the OSM Street Maps API: \nResponse = ",
+                "OSM Graph Error: Could not connect to the OSM Street Maps API: \nResponse = ",
                 response.text,
             )
 
-        return response.json()
+        # Attempt to parse the JSON response
+        data = response.json()
+        if data is None:
+            raise OSMGraphException(
+                "OSM Graph Error: Could not parse OSM data json response",
+                response.text,
+            )
 
-    async def __refresh_cache_daemon(self):
+        # Produce a graph from the OSMResponse
+        model = OSMResponse.model_validate_json(data)
+        graph = model.create_graph()
+
+        # Update the cache in a coroutine so we can respond to the user quicker
+        _ = asyncio.create_task(self.__serialize_and_upload_graph(graph))
+
+        return graph
+
+    def __get_index_of_closest_node(self, graph: rx.PyDiGraph, coord: Coord) -> int:
         """
-        # Refresh Task Daemon
+        # Closest Point Finder
 
-        Uses the current coroutine as a daemon to periodically fetch open street maps data and place it in redis
+        Finds the closest point on the internal graph by `Coord.haversine_distance` to the input
         """
-        while True:
-            try:
-                osm_data = await self.__fetch_osm_data()
-                graph, nodes = self.__build_graph(osm_data)
+        # Find the index of the smallest haversine distance of a node to a point
+        index, _ = min(
+            zip(graph.node_indexes(), graph.nodes()),
+            key=lambda c: c[1].haversine_distance(coord),
+        )
 
-                # Set redis in parallel
-                _ = await asyncio.gather(
-                    redis.set(GRAPH_KEY, self.__serialize_graph(graph)),
-                    redis.set(NODES_KEY, self.__serialize_nodes(nodes)),
-                    redis.set(LAST_UPDATED_KEY, json.dumps(time.time())),
-                )
+        return index
 
-            except Exception as e:
-                print("Failed to refresh cache:", e)
-
-            time.sleep(CACHE_DURATION)
-
-    async def find_path(self, start: Coord, goal: Coord) -> list[Coord]:
+    async def find_path(self, start: Coord, goal: Coord) -> rx.NodeIndices:
         """
         # Path Find
 
         Find the shortest path between two latitudes and longitudes
         """
-        graph_data: str | None
-        nodes_data: str | None
+        graph = await self.__retrieve_and_cache_data()
 
-        graph_data, nodes_data = await asyncio.gather(
-            redis.get(GRAPH_KEY), redis.get(NODES_KEY)
-        )
-
-        if graph_data is None:
-            raise OSMGraphException("OSM Graph Error: No OSM graph data exists")
-
-        if nodes_data is None:
-            raise OSMGraphException("OSM Graph Error: No OSM node data exists")
-
-        graph = self.__deserialize_graph(graph_data)
-        nodes = CoordList.deserialize_from_str(nodes_data)
-
-        start_node = nodes.closest_to(start)
-        goal_node = nodes.closest_to(goal)
+        # Find nodes that actually exists for `start` and `goal`
+        start_idx = self.__get_index_of_closest_node(graph, start)
+        goal_idx = self.__get_index_of_closest_node(graph, goal)
 
         try:
-            path: list[Coord] = nx.astar_path(
-                graph, start_node, goal_node, weight="weight"
+            # Try find the shortest path between `start` and `goal` with `Coord.haversine_distance`
+            return rx.digraph_astar_shortest_path(
+                graph,
+                start_idx,
+                lambda node: node == graph[start_idx],
+                lambda edge_weight: edge_weight,
+                lambda coord: coord.haversine_distance(graph[goal_idx]),
             )
-
-            return path
         except Exception as e:
             raise OSMGraphException(
                 "OSM Graph Error: No path could be found \nReason: ", e
