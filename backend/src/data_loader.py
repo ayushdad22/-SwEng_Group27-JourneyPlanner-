@@ -13,11 +13,15 @@ file_hash = hashlib.sha256(file_path.encode()).hexdigest()
 
 
 # Creates a dictionary of ATCO codes and their corresponding data
-async def load_stop_data():
+async def load_stop_data(return_atco=None):
     key = "data." + file_hash
     cached_data = await redis.get(key)
     if cached_data:
-        return json.loads(cached_data)
+        return (
+            json.loads(cached_data)
+            if return_atco is None
+            else json.loads(cached_data).get(return_atco)
+        )
     try:  # no cache hit so we need to load the data to cache
         with open(file_path, mode="r", encoding="utf-8") as file:
             reader = csv.reader(file)
@@ -32,7 +36,7 @@ async def load_stop_data():
                     for i in range(0, len(labels)):
                         mapping[row[0]][labels[i]] = row[i + 1]
             await redis.set(key, json.dumps(mapping))
-            return mapping
+            return mapping if return_atco is None else mapping.get(return_atco)
     except FileNotFoundError:
         print(f"Error: The file {file_path} was not found.")
         return {}

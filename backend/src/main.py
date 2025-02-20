@@ -83,6 +83,8 @@ async def get_stop(stop_id: str) -> dict[str, object]:
     new_id = await get_atco_code(stop_id)
     stop_id = new_id if not new_id == "Not Found" else stop_id
 
+    stop_info = await load_stop_data(stop_id)
+
     # Collect trip updates for the specific stop
     stop_updates: list[dict[str, object]] = []
 
@@ -112,7 +114,12 @@ async def get_stop(stop_id: str) -> dict[str, object]:
             "message": "No updates found for this stop.",
         }
 
-    return {"stop_id": stop_id, "updates": stop_updates}
+    return {
+        "stop_id": stop_id,
+        "PlateCode": stop_info.get("PlateCode"),
+        "CommonName": stop_info.get("CommonName"),
+        "updates": stop_updates,
+    }
 
 
 # Endpoint that accepts a stop's atco as input and returns the common name of that stop
