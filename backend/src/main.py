@@ -115,6 +115,12 @@ async def get_stop(stop_id: str) -> dict[str, object]:
     return {"stop_id": stop_id, "updates": stop_updates}
 
 
+# Endpoint that accepts a stop's atco as input and returns the common name of that stop
+@api.get("/stop_name/{name}")
+async def get_stop(name: str) -> str:
+    return await atco_to_stop_name(name)
+
+
 app.include_router(api)
 
 app.mount(
