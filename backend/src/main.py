@@ -73,6 +73,25 @@ async def get_trips():
     return Response(content=json, media_type="application/json")
 
 
+# Endpoint that gives the location of every stop (with a PlateCode) on the map.
+# TODO: this can absolutely be cached !!
+@api.get("/stop_locations")
+async def get_stop_locations():
+    stop_info = await load_stop_data()
+    mapping = {
+        atco: {
+            "PlateNumber": stop_info[atco]["PlateCode"],
+            "Easting": stop_info[atco]["Easting"],
+            "Northing": stop_info[atco]["Northing"],
+            "Latitude": stop_info[atco]["Latitude"],
+            "Longitude": stop_info[atco]["Longitude"],
+        }
+        for atco in stop_info
+        if stop_info[atco]["PlateCode"] != ""
+    }
+    return mapping
+
+
 # Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
 @api.get("/stops/{stop_id}")
 async def get_stop(stop_id: str) -> dict[str, object]:
