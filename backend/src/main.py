@@ -4,7 +4,7 @@ from google.protobuf.json_format import MessageToJson
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
-from .data_loader import get_atco_code
+from .data_loader import *
 from .router import api
 
 
