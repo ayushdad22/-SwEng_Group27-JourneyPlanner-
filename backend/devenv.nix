@@ -7,6 +7,8 @@ in {
     # Code formatters
     alejandra
     black
+
+    python312Packages.pytest
   ];
 
   env = {

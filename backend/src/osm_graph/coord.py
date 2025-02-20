@@ -1,4 +1,4 @@
-from math import sqrt, sin, cos, asin
+from math import pi, sqrt, cos, asin
 from pydantic import BaseModel
 
 # The diameter of the earth (in km) for latitude/longitiude distance
@@ -20,12 +20,17 @@ class Coord(BaseModel):
         # Haversine Distance
 
         The [Haversince Distance Formula](https://en.wikipedia.org/wiki/Haversine_formula) allows for finding the distance between two latitude and longitude points on a sphere.
+
+        Result is returned in kilometers.
         """
-        dlat = other.lat - self.lat
-        dlon = other.lon - self.lon
+        p = pi / 180
 
-        a = sin(dlat / 2) ** 2 + cos(self.lat) * cos(other.lat) * sin(dlon / 2) ** 2
-        c = 2 * asin(sqrt(a))
-        r = EARTH_RADIUS
-
-        return c * r
+        a = (
+            0.5
+            - cos((other.lat - self.lat) * p) / 2
+            + cos(self.lat * p)
+            * cos(other.lat * p)
+            * (1 - cos((other.lon - self.lon) * p))
+            / 2
+        )
+        return 2 * EARTH_RADIUS * asin(sqrt(a))
