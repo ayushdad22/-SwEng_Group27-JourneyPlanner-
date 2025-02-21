@@ -3,6 +3,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf.json_format import MessageToJson
 
+from .spa import SPAStaticFiles
+
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
 from .router import api
@@ -114,5 +116,5 @@ app.include_router(api)
 
 # Serve the frontend website build
 app.mount(
-    "/", StaticFiles(directory=Settings().FRONTEND_SITE_DIR, html=True), name="site"
+    "/", SPAStaticFiles(directory=Settings().FRONTEND_SITE_DIR, html=True), name="site"
 )
