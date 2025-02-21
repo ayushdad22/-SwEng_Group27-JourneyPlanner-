@@ -1,6 +1,5 @@
 import asyncio
 from functools import lru_cache
-import typing
 import rustworkx as rx
 
 from ..connections import redis, httpx
@@ -13,18 +12,18 @@ from .osm_response import OSMResponse
 OSM_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 
 # OSM Query representing the viewport over the greater dublin area
+# Only accesses major roads because buses do not drive down others
 DUBLIN_QUERY = """
-    [out:json][timeout:25];
-    (
-      way["highway"](53.30,-6.40,53.40,-6.20);
-    );
-    out body;
-    >;
-    out skel qt;
+[out:json][timeout:25];
+(
+  way["highway"~"motorway|primary|secondary"](53.1,-6.6,53.5,-6.0);
+);
+(._; >;);
+out skel qt;
 """
 
 # The amount of time to keep the cached data in redis
-CACHE_DURATION = 3600
+CACHE_DURATION = 36000
 
 # Keys to use for storing data in redis
 GRAPH_KEY = "OSM_graph"
@@ -40,7 +39,11 @@ class OSMGraph:
         """
         Write the graph to a json string and upload to redis
         """
-        json = rx.node_link_json(graph)
+        json = rx.digraph_node_link_json(
+            graph,
+            node_attrs=lambda n: n.node_link_json(),
+            edge_attrs=lambda e: {"weight": str(e)},
+        )
 
         if not json:
             raise OSMGraphException(
@@ -63,7 +66,11 @@ class OSMGraph:
 
         # Cache hit, we can use the graph in redis
         if data is not None:
-            return rx.parse_node_link_json(data)
+            return rx.parse_node_link_json(
+                data,
+                node_attrs=lambda n: Coord.model_validate(n),
+                edge_attrs=lambda e: float(e["weight"]),
+            )
 
         # Cache miss, go get it from the main source
         response = await httpx.get(OSM_OVERPASS_URL, params={"data": DUBLIN_QUERY})
@@ -104,7 +111,7 @@ class OSMGraph:
 
         return index
 
-    async def find_path(self, start: Coord, goal: Coord) -> rx.NodeIndices:
+    async def find_path(self, start: Coord, goal: Coord) -> list[Coord]:
         """
         # Path Find
 
@@ -116,15 +123,26 @@ class OSMGraph:
         start_idx = self.__get_index_of_closest_node(graph, start)
         goal_idx = self.__get_index_of_closest_node(graph, goal)
 
+        print("start_idx: ", start_idx)
+        print("goal_idx: ", goal_idx)
+
         try:
             # Try find the shortest path between `start` and `goal` with `Coord.haversine_distance`
-            return rx.digraph_astar_shortest_path(
+            indices = rx.digraph_astar_shortest_path(
                 graph,
                 start_idx,
-                lambda node: node == graph[start_idx],
+                lambda node: node == graph[goal_idx],
                 lambda edge_weight: edge_weight,
                 lambda coord: coord.haversine_distance(graph[goal_idx]),
             )
+
+            for idx in indices:
+                print("returning indices: ", idx)
+
+            nodes = graph.nodes()
+
+            return [nodes[idx] for idx in indices]
+
         except Exception as e:
             raise OSMGraphException(
                 "OSM Graph Error: No path could be found \nReason: ", e

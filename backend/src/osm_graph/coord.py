@@ -15,6 +15,9 @@ class Coord(BaseModel):
     lat: float
     lon: float
 
+    def node_link_json(self) -> dict[str, str]:
+        return {"lat": str(self.lat), "lon": str(self.lon)}
+
     def haversine_distance(self, other: "Coord") -> float:
         """
         # Haversine Distance

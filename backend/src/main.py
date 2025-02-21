@@ -1,6 +1,7 @@
 from enum import Enum
 from fastapi import FastAPI, status, Response
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf.json_format import MessageToJson
 from pydantic import BaseModel
 
@@ -113,7 +114,7 @@ async def get_stop(stop_id: str) -> StopInfo:
 @api.get("/find_path")
 async def find_path(
     start_lat: float, start_lon: float, goal_lat: float, goal_lon: float
-):
+) -> list[Coord]:
     """
     # Find Open Street Maps Path
 
@@ -123,6 +124,14 @@ async def find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
 
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8081", "http://localhost:8000"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
+)
 
 # Include the GTFSR router.
 app.include_router(api)
