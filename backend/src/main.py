@@ -1,32 +1,19 @@
-from enum import Enum
 from fastapi import FastAPI, status, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf.json_format import MessageToJson
-from pydantic import BaseModel
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
 from .router import api
+from .stop_info import StopInfo, StopUpdate
 from .osm_graph.osm_graph import OSMGraph
 from .osm_graph.coord import Coord
 
 app = FastAPI()
 
-# TODO: these endpoints are temporary ones put in place to allow testing the cache
-# The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
-# Once someone is working on it you'll want to expand from here using the api exposed by `GTFSRClient`
 
-
-@api.get("/health-check")
-async def health_check():
-    """
-    Health Check Endpoint.
-    Responds with HTTP 200 if the server is functioning correctly.
-    """
-    return status.HTTP_200_OK
-
-
+# TODO: temporary endpoint
 @api.get("/gtfsr")
 async def get_gtfsr():
     """
@@ -38,6 +25,7 @@ async def get_gtfsr():
     return Response(content=json_feed, media_type="application/json")
 
 
+# TODO: temporary endpoint
 @api.get("/vehicles")
 async def get_vehicles():
     """
@@ -49,6 +37,7 @@ async def get_vehicles():
     return Response(content=json_vehicles, media_type="application/json")
 
 
+# TODO: temporary endpoint
 @api.get("/trips")
 async def get_trips():
     """
@@ -60,26 +49,13 @@ async def get_trips():
     return Response(content=json_trips, media_type="application/json")
 
 
-class ScheduleRelationship(Enum):
-    SCHEDULED = 0
-    SKIPPED = 1
-    NO_DATA = 2
-    UNSCHEDULED = 3
-
-
-class StopUpdate(BaseModel):
-    trip_id: str = ""
-    route_id: str = ""
-    start_time: str = ""
-    arrival_delay: int = 0
-    departure_delay: int = 0
-    schedule_relationship: ScheduleRelationship
-
-
-class StopInfo(BaseModel):
-    stop_id: str = ""
-    updates: list[StopUpdate] = []
-    message: str = ""
+@api.get("/health-check")
+async def health_check():
+    """
+    Health Check Endpoint.
+    Responds with HTTP 200 if the server is functioning correctly.
+    """
+    return status.HTTP_200_OK
 
 
 @api.get("/stops/{stop_id}")

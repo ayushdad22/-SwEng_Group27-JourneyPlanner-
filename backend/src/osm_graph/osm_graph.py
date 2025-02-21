@@ -28,7 +28,7 @@ CACHE_DURATION = 36000
 # Keys to use for storing data in redis
 GRAPH_KEY = "OSM_graph"
 
-# Type annotations unfortunately not supported
+# WARNING: Type annotations unfortunately not supported
 # This is the indended type of the graph used here
 # CoordGraph: typing.TypeAlias = rx.PyDiGraph[Coord, float]
 
@@ -123,9 +123,6 @@ class OSMGraph:
         start_idx = self.__get_index_of_closest_node(graph, start)
         goal_idx = self.__get_index_of_closest_node(graph, goal)
 
-        print("start_idx: ", start_idx)
-        print("goal_idx: ", goal_idx)
-
         try:
             # Try find the shortest path between `start` and `goal` with `Coord.haversine_distance`
             indices = rx.digraph_astar_shortest_path(
@@ -135,9 +132,6 @@ class OSMGraph:
                 lambda edge_weight: edge_weight,
                 lambda coord: coord.haversine_distance(graph[goal_idx]),
             )
-
-            for idx in indices:
-                print("returning indices: ", idx)
 
             nodes = graph.nodes()
 
