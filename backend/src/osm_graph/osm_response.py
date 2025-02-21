@@ -1,5 +1,4 @@
 from enum import Enum
-from typing import Union
 from pydantic import BaseModel
 import rustworkx as rx
 
@@ -8,17 +7,6 @@ from .coord import Coord
 # Type annotations unfortunately not supported
 # This is the indended type of the graph used here
 # CoordGraph: typing.TypeAlias = rx.PyDiGraph[Coord, float]
-
-
-class OSMResponseType(Enum):
-    """
-    # Open Street Maps Response Type
-
-    Enum representing the specification of an Open Street Maps response classification for a given Element
-    """
-
-    WAY = "way"
-    NODE = "node"
 
 
 class OSMWay(BaseModel):
@@ -51,6 +39,8 @@ class OSMResponse(BaseModel):
     The full response data from the Open Street Maps API
     """
 
+    version: float
+    generator: str
     elements: list[OSMWay | OSMNode]
 
     def create_graph(self) -> rx.PyDiGraph:
