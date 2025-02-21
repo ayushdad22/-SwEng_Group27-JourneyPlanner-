@@ -1,185 +1,248 @@
-import React from "react";
-import { Platform, View } from "react-native";
-import { WebView } from "react-native-webview";
+// Route.tsx
+import React, { useRef, useState } from "react";
+import {
+  SafeAreaView,
+  View,
+  StyleSheet,
+  useWindowDimensions,
+  Animated,
+  PanResponder,
+} from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { GoogleMap, LoadScript, Marker, Polyline } from "@react-google-maps/api";
+import GooglePlacesInput from "./GoogleMapSearch"; // External search input component
+import History, { HistoryItem } from "./History"; // History panel component
 
-// Replace with your actual Google Maps API key.
-const GOOGLE_MAPS_API_KEY = "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU";
+// Coordinates for Trinity College Dublin.
+const trinityCollege = { lat: 53.343793, lng: -6.254572 };
+// Default center for the map.
+const defaultCenter = { lat: 53.35014, lng: -6.266155 };
+// Map container style.
+const containerStyle = { width: "100%", height: "100%" };
 
-const initialRegion = {
-  latitude: 53.35014,
-  longitude: -6.266155,
-};
+const Route: React.FC = () => {
+  const { width, height } = useWindowDimensions();
+  const isDesktop = width >= 768;
 
-const htmlContent = `
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <title>Route Finder</title>
-    <style>
-      html, body, #map {
-        height: 100vh;
-        width: 100vw;
-        margin: 0;
-        padding: 0;
-      }
-    </style>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}"></script>
-    <script>
-      let map;
-      let startMarker = null;
-      let goalMarker = null;
-      let outerPolyline = null;
-      let innerPolyline = null;
-      function initMap() {
-        if (!window.google || !window.google.maps) {
-          console.error("Google Maps API not loaded.");
-          return;
+  // State to store the search coordinate and the route path.
+  const [searchCoord, setSearchCoord] = useState<{ lat: number; lng: number } | null>(null);
+  const [routePath, setRoutePath] = useState<{ lat: number; lng: number }[]>([]);
+  const mapRef = useRef<google.maps.Map | null>(null);
+
+  const onMapLoad = (map: google.maps.Map) => {
+    mapRef.current = map;
+  };
+
+  // Callback when a place is selected via the external search input.
+  const handlePlaceSelected = (lat: number, lng: number) => {
+    console.log("Selected coordinates:", lat, lng);
+    const start = { lat, lng };
+    setSearchCoord(start);
+
+    // Call your backend endpoint with start and Trinity College coordinates.
+    fetch(
+      `http://localhost:8000/find_path?start_lat=${start.lat}&start_lon=${start.lng}&goal_lat=${trinityCollege.lat}&goal_lon=${trinityCollege.lng}`
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.path && Array.isArray(data.path)) {
+          const pathCoords = data.path.map((coord: number[]) => ({
+            lat: coord[0],
+            lng: coord[1],
+          }));
+          setRoutePath(pathCoords);
+
+          // Adjust map bounds to fit the route.
+          if (mapRef.current) {
+            const bounds = new google.maps.LatLngBounds();
+            pathCoords.forEach((c) => bounds.extend(c));
+            mapRef.current.fitBounds(bounds);
+          }
+        } else {
+          console.error("Route not found", data.error);
         }
-        const center = { lat: ${initialRegion.latitude}, lng: ${initialRegion.longitude} };
-        map = new google.maps.Map(document.getElementById("map"), {
-          zoom: 13,
-          center: center,
-          gestureHandling: 'greedy'
-        });
+      })
+      .catch((error) => console.error("Error fetching route:", error));
 
-        // Listen for clicks on the map.
-        map.addListener("click", onMapClick);
-      }
+    if (mapRef.current) {
+      mapRef.current.panTo({ lat, lng });
+    }
+  };
 
-      function onMapClick(e) {
-        // If no start marker, set it.
-        if (!startMarker) {
-          startMarker = new google.maps.Marker({
-            position: e.latLng,
-            map: map,
-            icon: {
-              path: google.maps.SymbolPath.CIRCLE,
-              scale: 10,
-              fillColor: '#00FF00',  
-              fillOpacity: 1,
-              strokeWeight: 2,
-              strokeColor: '#FFFFFF'
-            }
-          });
+  // --- Mobile History Panel Logic ---
+  const initialPanelHeight = 250;
+  const panelHeight = useRef(new Animated.Value(initialPanelHeight)).current;
+  const panResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (evt, gestureState) =>
+        Math.abs(gestureState.dy) > Math.abs(gestureState.dx),
+      onPanResponderMove: (evt, gestureState) => {
+        let newHeight = initialPanelHeight - gestureState.dy;
+        if (newHeight > height) newHeight = height;
+        if (newHeight < initialPanelHeight) newHeight = initialPanelHeight;
+        panelHeight.setValue(newHeight);
+      },
+      onPanResponderRelease: (evt, gestureState) => {
+        let newHeight = initialPanelHeight - gestureState.dy;
+        if (newHeight > height * 0.5) {
+          Animated.spring(panelHeight, {
+            toValue: height * 0.8,
+            useNativeDriver: false,
+          }).start();
+        } else {
+          Animated.spring(panelHeight, {
+            toValue: initialPanelHeight,
+            useNativeDriver: false,
+          }).start();
         }
-        // If start is set and no goal marker, set the goal marker and fetch route.
-        else if (!goalMarker) {
-          goalMarker = new google.maps.Marker({
-            position: e.latLng,
-            map: map,
-            icon: {
-              path: google.maps.SymbolPath.CIRCLE,
-              scale: 10,
-              fillColor: '#FF0000',  
-              fillOpacity: 1,
-              strokeWeight: 2,
-              strokeColor: '#FFFFFF'
-            }
-          });
+      },
+    })
+  ).current;
 
-          fetchRoute(startMarker.getPosition(), goalMarker.getPosition());
-        }
-        // If both markers exist, clear them to allow a new selection.
-        else {
-          if (startMarker) { startMarker.setMap(null); startMarker = null; }
-          if (goalMarker) { goalMarker.setMap(null); goalMarker = null; }
-          if (routePolyline) { routePolyline.setMap(null); routePolyline = null; }
-        }
-      }
+  // Sample History Items for demonstration.
+  const historyItems: HistoryItem[] = [
+    { id: 1, title: "Bus 25B", timeRange: "14:10 - 14:42", duration: "32 min" },
+    { id: 2, title: "Bus 16", timeRange: "12:30 - 13:02", duration: "32 min" },
+    { id: 3, title: "Train DART", timeRange: "13:05 - 13:35", duration: "30 min" },
+    { id: 4, title: "Luas Red", timeRange: "11:15 - 11:45", duration: "30 min" },
+  ];
 
-      function fetchRoute(startPos, goalPos) {
-        const start_lat = startPos.lat();
-        const start_lon = startPos.lng();
-        const goal_lat = goalPos.lat();
-        const goal_lon = goalPos.lng();
-
-        // Update the URL to point to your FastAPI backend running on port 8000.
-        fetch(\`http://localhost:8000/api/find_path?start_lat=\${start_lat}&start_lon=\${start_lon}&goal_lat=\${goal_lat}&goal_lon=\${goal_lon}\`)
-          .then(response => response.json())
-          .then(data => {
-            if (data.path) {
-              const routeCoords = data.path.map(coord => ({ lat: coord[0], lng: coord[1] }));
-              drawRoute(routeCoords);
-
-              // Adjust map bounds to fit the route.
-              const bounds = new google.maps.LatLngBounds();
-              routeCoords.forEach(coord => bounds.extend(coord));
-              map.fitBounds(bounds);
-            } else {
-              console.error("No route found:", data.error);
-            }
-          })
-          .catch(error => console.error("Error fetching route:", error));
-      }
-
-      function drawRoute(pathCoords) {
-        // Clear existing polylines if they exist.
-        if (outerPolyline) {
-          outerPolyline.setMap(null);
-        }
-        if (innerPolyline) {
-          innerPolyline.setMap(null);
-        }
-
-        // Create the white outline polyline.
-        outerPolyline = new google.maps.Polyline({
-          path: pathCoords,
-          geodesic: true,
-          strokeColor: '#FFFFFF', // White outline
-          strokeOpacity: 1.0,
-          strokeWeight: 16         // Thicker line for the outline
-        });
-        outerPolyline.setMap(map);
-
-       
-        innerPolyline = new google.maps.Polyline({
-          path: pathCoords,
-          geodesic: true,
-          strokeColor: '#0F55FA', // Red inner line
-          strokeOpacity: 1.0,
-          strokeWeight: 6         // Thinner than the outer line
-        });
-        innerPolyline.setMap(map);
-      }
-
-      window.addEventListener("load", () => {
-        setTimeout(initMap, 500);
-      });
-
-      window.onerror = function(message, source, lineno, colno, error) {
-        console.error("Error loading Google Maps API:", message);
-      };
-    </script>
-  </head>
-  <body>
-    <div id="map"></div>
-  </body>
-</html>
-`;
-
-const Route = () => {
-  if (Platform.OS === "web") {
+  // --- Render for Desktop ---
+  if (isDesktop) {
     return (
-      <div
-        style={{ height: "100vh", width: "100vw" }}
-        dangerouslySetInnerHTML={{ __html: htmlContent }}
-      />
+      <SafeAreaView style={styles.container}>
+        <StatusBar style="dark" />
+        <LoadScript googleMapsApiKey="AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU" libraries={["places"]}>
+          <GoogleMap
+            mapContainerStyle={containerStyle}
+            center={defaultCenter}
+            zoom={13}
+            onLoad={onMapLoad}
+          >
+            {searchCoord && <Marker position={searchCoord} label="Search" />}
+            <Marker position={trinityCollege} label="Trinity" />
+            {routePath.length > 0 && (
+              <Polyline
+                path={routePath}
+                options={{
+                  strokeColor: "#0F55FA",
+                  strokeOpacity: 1,
+                  strokeWeight: 4,
+                }}
+              />
+            )}
+          </GoogleMap>
+        </LoadScript>
+        {/* External search input for desktop positioned to the left with 35% width and margin */}
+        <View style={styles.searchContainerDesktop}>
+          <GooglePlacesInput onPlaceSelected={handlePlaceSelected} />
+        </View>
+        <View style={styles.desktopOverlay} pointerEvents="none">
+          <View style={styles.desktopHistory} pointerEvents="auto">
+            <History items={historyItems} />
+          </View>
+        </View>
+      </SafeAreaView>
     );
   }
 
+  // --- Render for Mobile ---
   return (
-    <View style={{ flex: 1 }}>
-      <WebView
-        originWhitelist={["*"]}
-        source={{ html: htmlContent }}
-        style={{ flex: 1 }}
-        javaScriptEnabled={true}
-        domStorageEnabled={true}
-      />
-    </View>
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="dark" />
+      <LoadScript googleMapsApiKey="AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU" libraries={["places"]}>
+        <GoogleMap
+          mapContainerStyle={containerStyle}
+          center={defaultCenter}
+          zoom={13}
+          onLoad={onMapLoad}
+        >
+          {searchCoord && <Marker position={searchCoord} label="Search" />}
+          <Marker position={trinityCollege} label="Trinity" />
+          {routePath.length > 0 && (
+            <Polyline
+              path={routePath}
+              options={{
+                strokeColor: "#0F55FA",
+                strokeOpacity: 1,
+                strokeWeight: 4,
+              }}
+            />
+          )}
+        </GoogleMap>
+      </LoadScript>
+      {/* External search input overlay for mobile */}
+      <View style={styles.searchContainerMobile}>
+        <GooglePlacesInput onPlaceSelected={handlePlaceSelected} />
+      </View>
+      <View style={styles.overlayContainer} pointerEvents="none">
+        <Animated.View
+          style={[styles.historyPanel, { height: panelHeight }]}
+          pointerEvents="auto"
+          {...panResponder.panHandlers}
+        >
+          <View style={styles.dragHandle} />
+          <History items={historyItems} />
+        </Animated.View>
+      </View>
+    </SafeAreaView>
   );
 };
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  overlayContainer: { ...StyleSheet.absoluteFillObject },
+  desktopOverlay: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  desktopHistory: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    right: 0,
+    width: 250,
+    backgroundColor: "white",
+    padding: 20,
+  },
+  searchContainerDesktop: {
+    position: "absolute",
+    top: 20,
+    left: 20,
+    width: "35%",
+    margin: 10,
+    zIndex: 10,
+  },
+  searchContainerMobile: {
+    position: "absolute",
+    top: 30,
+    left: 20,
+    right: 20,
+    zIndex: 10,
+  },
+  historyPanel: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: "white",
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+    padding: 16,
+    borderTopWidth: 1,
+    borderColor: "#ddd",
+  },
+  dragHandle: {
+    width: 40,
+    height: 5,
+    borderRadius: 2.5,
+    backgroundColor: "#ccc",
+    alignSelf: "center",
+    marginBottom: 10,
+  },
+});
 
 export default Route;

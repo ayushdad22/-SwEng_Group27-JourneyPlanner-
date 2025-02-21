@@ -1,8 +1,8 @@
 import React from 'react';
-import MapScreen from './MapScreen';
+import Route from './Route';
 
 const App: React.FC = () => {
-  return <MapScreen />;
+  return <Route />;
 };
 
 export default App;

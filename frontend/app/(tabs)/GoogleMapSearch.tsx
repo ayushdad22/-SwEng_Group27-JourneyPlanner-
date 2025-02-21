@@ -1,26 +1,35 @@
+
+// components/GooglePlacesInput.tsx
 import React from 'react';
 import { View, StyleSheet, Platform } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { FontAwesome } from '@expo/vector-icons';
 
-const GooglePlacesInput = () => {
+export interface GooglePlacesInputProps {
+  onPlaceSelected: (lat: number, lng: number) => void;
+}
+
+const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected }) => {
   return (
     <View style={styles.searchWrapper}>
       <FontAwesome name="search" size={20} color="black" style={styles.searchIcon} />
       <GooglePlacesAutocomplete
         placeholder="Search"
+        fetchDetails={true}
         onPress={(data, details = null) => {
-          console.log(data, details);
+          if (details?.geometry?.location) {
+            const { lat, lng } = details.geometry.location;
+            onPlaceSelected(lat, lng);
+          }
         }}
         query={{
-          key: 'AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU',
+          key: 'AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU', 
           language: 'en',
         }}
         requestUrl={{
           useOnPlatform: 'web',
           url: 'https://cors-anywhere.herokuapp.com/https://maps.googleapis.com/maps/api',
         }}
-      
         enablePoweredByContainer={false}
         styles={{
           container: styles.placesContainer,
@@ -37,13 +46,11 @@ const GooglePlacesInput = () => {
 };
 
 const styles = StyleSheet.create({
-
   searchWrapper: {
     marginHorizontal: 12,
     marginVertical: 6,
     borderRadius: 30,
     overflow: 'hidden',
-
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -63,16 +70,11 @@ const styles = StyleSheet.create({
     left: 16,
     zIndex: 1,
   },
- 
   placesContainer: {
     flex: 0,
   },
-  
   textInputContainer: {
     backgroundColor: '#fff',
-    borderRadius: 0, 
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
     paddingLeft: 40,
     paddingRight: 16,
     paddingVertical: 8,
@@ -83,18 +85,12 @@ const styles = StyleSheet.create({
     height: 40,
     color: 'black',
     fontSize: 16,
-    
-    ...(Platform.OS === 'web'
-      ? { outlineWidth: 0, outlineColor: 'transparent' }
-      : {}),
+    ...(Platform.OS === 'web' ? { outlineWidth: 0, outlineColor: 'transparent' } : {}),
   },
-  
   listView: {
     backgroundColor: '#fff',
     margin: 0,
     padding: 0,
-    borderRadius: 0,
-    borderTopWidth: 0,
     marginBottom: 10,
   },
   row: {
@@ -103,8 +99,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   description: {
-   
-    fontFamily: 'Arial', 
+    fontFamily: 'Arial',
     fontSize: 14,
     color: 'black',
   },
@@ -113,6 +108,5 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
 });
-
 
 export default GooglePlacesInput;
