@@ -4,7 +4,7 @@ from google.protobuf.json_format import MessageToJson
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
-from .data_loader import get_atco_code
+from .data_loader import *
 from .router import api
 
 
@@ -73,6 +73,25 @@ async def get_trips():
     return Response(content=json, media_type="application/json")
 
 
+# Endpoint that gives the location of every stop (with a PlateCode) on the map.
+# TODO: this can absolutely be cached !!
+@api.get("/stop_locations")
+async def get_stop_locations():
+    stop_info = await load_stop_data()
+    mapping = {
+        atco: {
+            "PlateNumber": stop_info[atco]["PlateCode"],
+            "Easting": stop_info[atco]["Easting"],
+            "Northing": stop_info[atco]["Northing"],
+            "Latitude": stop_info[atco]["Latitude"],
+            "Longitude": stop_info[atco]["Longitude"],
+        }
+        for atco in stop_info
+        if stop_info[atco]["PlateCode"] != ""
+    }
+    return mapping
+
+
 # Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
 @api.get("/stops/{stop_id}")
 async def get_stop(stop_id: str) -> dict[str, object]:
@@ -80,7 +99,10 @@ async def get_stop(stop_id: str) -> dict[str, object]:
     trips = await GTFSRClient().get_trip_updates()
 
     # Translates stop_id to offical Atco code
-    stop_id = await get_atco_code(stop_id)
+    new_id = await get_atco_code(stop_id)
+    stop_id = new_id if not new_id == "Not Found" else stop_id
+
+    stop_info = await load_stop_data(stop_id)
 
     # Collect trip updates for the specific stop
     stop_updates: list[dict[str, object]] = []
@@ -111,7 +133,18 @@ async def get_stop(stop_id: str) -> dict[str, object]:
             "message": "No updates found for this stop.",
         }
 
-    return {"stop_id": stop_id, "updates": stop_updates}
+    return {
+        "stop_id": stop_id,
+        "PlateCode": stop_info.get("PlateCode"),
+        "CommonName": stop_info.get("CommonName"),
+        "updates": stop_updates,
+    }
+
+
+# Endpoint that accepts a stop's atco as input and returns the common name of that stop
+@api.get("/stop_name/{name}")
+async def get_stop(name: str) -> str:
+    return await atco_to_stop_name(name)
 
 
 app.include_router(api)
