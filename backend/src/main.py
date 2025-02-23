@@ -39,6 +39,7 @@ async def get_gtfsr():
     feed = await GTFSRClient().make_gtfsr_request()
 
     json = MessageToJson(feed)
+    print(json)
 
     return Response(content=json, media_type="application/json")
 
@@ -139,14 +140,53 @@ async def get_stop(stop_id: str) -> dict[str, object]:
         "CommonName": stop_info.get("CommonName"),
         "updates": stop_updates,
     }
-
-
+    
+    
 # Endpoint that accepts a stop's atco as input and returns the common name of that stop
 @api.get("/stop_name/{name}")
 async def get_stop(name: str) -> str:
     return await atco_to_stop_name(name)
+    
+    
+@api.get("/routes/{route_id}")
+async def get_route_updates(route_id: str) -> list[dict[str, object]]:
+    # Fetch trip updates from GTFSRClient
+    trips = await GTFSRClient().get_trip_updates()
+    
+    route_info = await get_route_info(route_id)
+    route_id = route_info["route_id"]
+    route_long_name = route_info["route_long_name"]
 
+    # Collect trip updates for the specific route
+    route_updates: list[dict[str, object]] = []
 
+    for entity in trips.entity:
+        if entity.trip_update is not None:
+            trip_update = entity.trip_update
+
+            # Check if the route_id matches the one provided
+            if trip_update.trip.route_id == route_id:
+                route_updates.append(
+                    {
+                        "trip_id": trip_update.trip.trip_id,
+                        "route_id": trip_update.trip.route_id,
+                        "route_long_name": route_long_name,
+                        
+                        "start_time": trip_update.trip.start_time,
+                        "stop_time_updates": [
+                            {
+                                "stop_id": stu.stop_id,
+                                "arrival_delay": stu.arrival.delay if stu.arrival else None,
+                                "departure_delay": stu.departure.delay if stu.departure else None,
+                                "schedule_relationship": stu.schedule_relationship,
+                            }
+                            for stu in trip_update.stop_time_update
+                        ],
+                    }
+                )
+
+    return route_updates
+    
 app.include_router(api)
 
 app.mount(
