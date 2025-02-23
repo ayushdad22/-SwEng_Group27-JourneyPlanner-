@@ -157,11 +157,13 @@ async def load_static_trip_data():
             trip_id = row["trip_id"]
             stop_data = data.get(row["stop_id"])
             name = stop_data["CommonName"] if stop_data is not None else "Not Found"
+            plate_code = stop_data["PlateCode"]
             
             stop_info = {
                 "arrival_time": row["arrival_time"],
                 "departure_time": row["departure_time"],
                 "stop_id": row["stop_id"],
+                "stop_number": plate_code,
                 "common_name": name,
                 "stop_sequence": int(row["stop_sequence"]),
                 "stop_headsign": row["stop_headsign"],
