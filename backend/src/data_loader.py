@@ -12,6 +12,7 @@ REDIS_ROUTE_CACHE_KEY = "route_mapping"
 
 naptan_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
 route_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "routes.csv")
+static_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "static_routes(Demo).csv")
 
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
@@ -140,3 +141,32 @@ async def get_route_info(route_id):
             "route_id": route_short_name_to_id.get(route_id, "Not Found"),
             "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
         }
+    
+# STATIC INFO FOR DEMO
+
+# Loads static trip data from a CSV file and returns a dictionary
+async def load_static_trip_data():
+    static_trips = {}
+    data = await load_stop_data()
+    
+    with open(static_file_path, mode="r", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        print("CSV Header:", reader.fieldnames)
+        for row in reader:
+            
+            trip_id = row["trip_id"]
+            stop_data = data.get(row["stop_id"])
+            name = stop_data["CommonName"] if stop_data is not None else "Not Found"
+            
+            stop_info = {
+                "arrival_time": row["arrival_time"],
+                "departure_time": row["departure_time"],
+                "stop_id": row["stop_id"],
+                "common_name": name,
+                "stop_sequence": int(row["stop_sequence"]),
+                "stop_headsign": row["stop_headsign"],
+            }
+            if trip_id not in static_trips:
+                static_trips[trip_id] = []
+            static_trips[trip_id].append(stop_info)
+    return static_trips
