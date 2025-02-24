@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, status, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -115,6 +116,9 @@ app.add_middleware(
 app.include_router(api)
 
 # Serve the frontend website build
-app.mount(
-    "/", SPAStaticFiles(directory=Settings().FRONTEND_SITE_DIR, html=True), name="site"
-)
+if os.path.isdir(Settings().FRONTEND_SITE_DIR):
+    app.mount(
+        "/",
+        SPAStaticFiles(directory=Settings().FRONTEND_SITE_DIR, html=True),
+        name="site",
+    )

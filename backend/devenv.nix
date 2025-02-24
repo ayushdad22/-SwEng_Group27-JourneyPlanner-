@@ -13,7 +13,7 @@ in {
 
   env = {
     PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
-    FRONTEND_SITE_DIR = "${site}/site";
+    FRONTEND_SITE_DIR = "../frontend/dist";
   };
 
   # Enable Python language support

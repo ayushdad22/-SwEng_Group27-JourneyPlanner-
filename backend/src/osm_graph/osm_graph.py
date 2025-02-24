@@ -16,7 +16,7 @@ OSM_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 DUBLIN_QUERY = """
 [out:json][timeout:25];
 (
-  way["highway"~"motorway|primary|secondary"](53.1,-6.6,53.5,-6.0);
+  way["highway"](53.1,-6.6,53.5,-6.0);
 );
 (._; >;);
 out skel qt;
