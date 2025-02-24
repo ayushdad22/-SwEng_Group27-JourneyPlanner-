@@ -7,25 +7,29 @@ in {
     # Code formatters
     alejandra
     black
+
+    python312Packages.pytest
   ];
 
   env = {
     PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
-    FRONTEND_SITE_DIR = "${site}/site";
+    FRONTEND_SITE_DIR = "../frontend/dist";
   };
 
+  # Enable Python language support
   languages.python.enable = true;
 
+  # Example scripts (adjust or remove as needed)
   scripts = {
     "run-in-backend" = {
       exec = ''
         cd backend/ &> /dev/null; exec "$@"
       '';
-      description = "Runs a passed command in the backend directory regardless if it is ran in the root or not";
+      description = "Runs a passed command in the backend directory regardless of the current location";
     };
     "generate-env-template" = {
       exec = ''
-        echo "Creating new .env file template. Make sure to fill in the values yourself from the #api-keys channel on discord"
+        echo "Creating new .env file template. Make sure to fill in the values from your API-keys channel."
 
         run-in-backend cat <<EOF > .env
         TFI_GTFSR_API_KEY=
@@ -36,16 +40,16 @@ in {
     };
   };
 
+  # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
   };
 
-  # Create a redis cache
+  # Enable a Redis service (if needed for caching, etc.)
   services.redis.enable = true;
 
-  # Pre commit hooks for code quality
+  # Pre-commit hooks for code quality (optional)
   pre-commit.hooks = {
-    # run unit tests on backend code before committing
     test-backend = {
       enable = true;
       name = "Backend Unit Tests";
@@ -53,7 +57,6 @@ in {
       pass_filenames = false;
     };
 
-    # format backend code
     format-backend = {
       enable = true;
       name = "Backend Code Format";
@@ -62,8 +65,9 @@ in {
     };
   };
 
+  # When entering the shell, show a notice if a .env file is missing in the backend folder
   enterShell = ''
-    run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m you do not currently have a .env file in the backend folder, this is required to run the backend server properly. Try creating one with 'generate-env-template'.\n\n"
+    run-in-backend [ ! -f .env ] && printf "\n\n\e[1;34mNOTICE:\e[0m You do not currently have a .env file in the backend folder. Create one using 'generate-env-template'.\n\n"
   '';
 
   outputs = {

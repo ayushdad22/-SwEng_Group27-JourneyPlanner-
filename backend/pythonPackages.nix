@@ -45,6 +45,9 @@ in
       google-transit
       protobuf
 
+      # Graph api
+      rustworkx
+
       # HTTP Requests
       httpx
     ])

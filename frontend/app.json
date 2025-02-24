@@ -9,6 +9,9 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
+      "config": {
+        "googleMapsApiKey": "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU"
+      },
       "supportsTablet": true,
       "userInterfaceStyle": "light"
     },
@@ -17,7 +20,11 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "userInterfaceStyle": "light"
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU"
+        }
+      }
     },
     "web": {
       "bundler": "metro",
@@ -34,7 +41,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true

@@ -5,14 +5,16 @@ import json
 from functools import lru_cache
 import hashlib
 import asyncio
-from .gtfsr_client.redis_connection import redis_connection as redis
+from .connections import redis
 
 REDIS_CACHE_KEY = "bus_stop_mapping"
 REDIS_ROUTE_CACHE_KEY = "route_mapping"
 
 naptan_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
 route_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "routes.csv")
-static_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "static_routes(Demo).csv")
+static_file_path = os.path.join(
+    os.path.dirname(__file__), "..", "data", "static_routes(Demo).csv"
+)
 
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
@@ -107,7 +109,7 @@ async def load_route_data():
             for row in reader:
                 route_id = row[0]  # First column is route_id
                 route_short_name = row[2]  # Third column is route_short_name
-                route_long_name = row[3] # Fourth column is route_long_name
+                route_long_name = row[3]  # Fourth column is route_long_name
                 mapping_short[route_short_name] = route_id
                 mapping_long[route_short_name] = route_long_name
             mappings = {
@@ -119,6 +121,7 @@ async def load_route_data():
     except FileNotFoundError:
         print(f"Error: The file {route_file_path} was not found.")
         return {}
+
 
 # Takes in route number as input and returns corresponding code & start/endpoints
 async def get_route_info(route_id):
@@ -132,33 +135,34 @@ async def get_route_info(route_id):
             "route_id": route_short_name_to_id.get(route_id, "Not Found"),
             "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
         }
-        
+
     # If not cached, load the data from the CSV file and cache it
     mappings = await load_route_data()
     route_short_name_to_id = mappings["mapping_short"]
     route_short_name_to_long_name = mappings["mapping_long"]
     return {
-            "route_id": route_short_name_to_id.get(route_id, "Not Found"),
-            "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
-        }
-    
+        "route_id": route_short_name_to_id.get(route_id, "Not Found"),
+        "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
+    }
+
+
 # STATIC INFO FOR DEMO
+
 
 # Loads static trip data from a CSV file and returns a dictionary
 async def load_static_trip_data():
     static_trips = {}
     data = await load_stop_data()
-    
+
     with open(static_file_path, mode="r", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
         print("CSV Header:", reader.fieldnames)
         for row in reader:
-            
             trip_id = row["trip_id"]
             stop_data = data.get(row["stop_id"])
             name = stop_data["CommonName"] if stop_data is not None else "Not Found"
             plate_code = stop_data["PlateCode"]
-            
+
             stop_info = {
                 "arrival_time": row["arrival_time"],
                 "departure_time": row["departure_time"],
