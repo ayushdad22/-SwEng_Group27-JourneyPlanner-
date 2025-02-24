@@ -15,8 +15,25 @@ from .osm_graph.coord import Coord
 
 app = FastAPI()
 
+# TODO: these endpoints are temporary ones put in place to allow testing the cache
+# The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
+# Once someone is working on it you'll want to expand from here using the api exposed by `GTFSRClient`
 
-# TODO: temporary endpoint
+
+# TODO: replace with actual endpoint
+@api.get("/health-check")
+async def health_check():
+    """
+    # Health Check Endpoint
+
+    Responds simply with '200' to
+    see if the server functions correctly
+    """
+
+    return status.HTTP_200_OK
+
+
+# TODO: replace with actual endpoint
 @api.get("/gtfsr")
 async def get_gtfsr():
     """
