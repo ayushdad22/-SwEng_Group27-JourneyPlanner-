@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "@teovilla/react-native-web-maps": "^0.9.5",
-    "react-native-maps": "1.18.0"
-  }
-}
