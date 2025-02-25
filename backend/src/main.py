@@ -127,10 +127,79 @@ async def get_stop(stop_id: str) -> StopInfo:
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
+@api.get("/routes/{route_id}")
+async def get_route_updates(route_id: str) -> list[dict[str, object]]:
+    # Fetch trip updates from GTFSRClient
+    trips = await GTFSRClient().get_trip_updates()
+    # Load static trip data
+    static_trips = await load_static_trip_data() 
+    
+    # Get route info (route_id and route_long_name)
+    route_info = await get_route_info(route_id)
+    route_id = route_info["route_id"]
+    route_long_name = route_info["route_long_name"]
+
     # Collect trip updates for the specific route
     route_updates: list[dict[str, object]] = []
 
+    for entity in trips.entity:
+        if entity.trip_update is not None:
+            trip_update = entity.trip_update
 
+            # Ensure trip_update has a trip and trip_id
+            if not hasattr(trip_update, "trip") or not hasattr(trip_update.trip, "trip_id"):
+                continue  # Skip if trip_id is missing
+
+            trip_id = trip_update.trip.trip_id
+
+            # Check if the route_id matches the one provided
+            if trip_update.trip.route_id == route_id:
+                # Extract real-time stop updates
+                realtime_updates = [
+                    {
+                        "stop_id": stu.stop_id,
+                        "arrival_delay": stu.arrival.delay if hasattr(stu, "arrival") else None,
+                        "departure_delay": stu.departure.delay if hasattr(stu, "departure") else None,
+                        "schedule_relationship": stu.schedule_relationship,
+                    }
+                    for stu in trip_update.stop_time_update
+                ]
+
+                # Combine static and real-time data for this trip
+                if trip_id in static_trips:
+                    static_stops = static_trips[trip_id]
+                    combined_stops = []
+                    for stop in static_stops:
+                        # Ensure stop has a stop_id
+                        if "stop_id" not in stop:
+                            continue  # Skip if stop_id is missing
+
+                        # Find matching real-time update for this stop
+                        realtime_update = next(
+                            (update for update in realtime_updates if update["stop_id"] == stop["stop_id"]),
+                            None,
+                        )
+                        if realtime_update:
+                            # Add real-time delays to static data
+                            stop["arrival_delay"] = realtime_update.get("arrival_delay", 0)
+                            stop["departure_delay"] = realtime_update.get("departure_delay", 0)
+                        combined_stops.append(stop)
+
+                    # Add combined trip data to route_updates
+                    route_updates.append(
+                        {
+                            "trip_id": trip_id,
+                            "route_id": route_id,
+                            "route_long_name": route_long_name,
+                            "start_time": trip_update.trip.start_time,
+                            "stop_time_updates": combined_stops,
+                        }
+                    )
+                else:
+                    print(f"Trip ID {trip_id} not found in static data.")
+
+    return route_updates
+    
 @api.get("/find_path")
 async def find_path(
     start_lat: float, start_lon: float, goal_lat: float, goal_lon: float
