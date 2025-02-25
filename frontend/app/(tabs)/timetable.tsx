@@ -2,20 +2,28 @@ import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { BoxOfRoutes, Route } from "@/components/timetable/BoxOfRoutes";
+import { TextInput } from "react-native";
+import { Separator } from "tamagui";
 
-import { Button, Input, Separator } from 'tamagui'
-
-import React, { useState } from "react";
+import React = require("react");
+import { useState } from "react";
 import { useColorScheme } from "@/hooks/useColorScheme";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { TimetableDisplay } from "@/components/timetable/TimetableDisplay";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TimeTable() {
     const [route, setRoute] = useState(null);
+    const [search, setSearch] = useState('');
+
+    if (search !== '') {
+        console.log(search);
+        // Hit the api with the stop code and return the results
+    }
 
     let color = useColorScheme();
     color = color == 'light' ? 'light' : 'dark';
+
+
     return (
 
         <SafeAreaView className="flex-1">
@@ -26,10 +34,9 @@ export default function TimeTable() {
                 <ThemedView className="flex-col p-2">
                     <ThemedView className="flex">
                         <ThemedView className="flex-row gap-2">
-                            <Input className="grow" placeholder="Search for a route, stop or location"></Input>
-                            <Button onPress={() => alert('This should bring up a map with all the stops for you to select one.')}><MaterialCommunityIcons name="map" onPress={() => alert('This should show you a map where you could tap a bus stop or train station.')} size={28} color={color} /></Button>
+                            <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={(event) => {setSearch(event.nativeEvent.text)}}></TextInput>
                         </ThemedView>
-                        <Separator className="mt-2"></Separator>
+                        <Separator className='mt-2'/>
                     </ThemedView>
                     <ThemedView style={{ gap: 2 }}>
                         <BoxOfRoutes setRoute={setRoute} routes={dummyData} title={'Favourites'}></BoxOfRoutes>

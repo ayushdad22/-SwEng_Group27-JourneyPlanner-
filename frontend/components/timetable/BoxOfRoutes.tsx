@@ -1,7 +1,7 @@
 import React, { SetStateAction } from "react";
 import { ThemedView } from "../ThemedView";
 import { ThemedText } from "../ThemedText";
-import { Button, Card, Separator } from "tamagui";
+import { Separator } from "tamagui";
 import { TouchableOpacity, View } from "react-native";
 import { useColorScheme } from "@/hooks/useColorScheme.web";
 export function BoxOfRoutes({ routes, title, setRoute }: boxOfRoutesProps) {
