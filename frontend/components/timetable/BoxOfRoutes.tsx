@@ -18,7 +18,7 @@ function routeDisplay({ route, setRoute }: { route: Route, setRoute: Function })
   let color = useColorScheme();
   color = color == 'light' ? 'light' : 'dark';
   return (
-    <TouchableOpacity onPress={() => setRoute(route)}>
+    <TouchableOpacity onPress={() => setRoute(4)}>
       <ThemedView className="flex-row gap-2 p-2" style={{
         minHeight: 32, borderRadius: 8, borderColor: 'lightgrey', borderWidth: 1,
         shadowColor: "#000",

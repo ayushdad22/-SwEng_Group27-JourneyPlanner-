@@ -5,20 +5,29 @@ import { BoxOfRoutes, Route } from "@/components/timetable/BoxOfRoutes";
 import { TextInput } from "react-native";
 import { Separator } from "tamagui";
 
-import React = require("react");
+import React from "react";
 import { useState } from "react";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { TimetableDisplay } from "@/components/timetable/TimetableDisplay";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TimeTable() {
-    const [route, setRoute] = useState(null);
+    const [routeNo, setRouteNo] = useState<null|number>(null);
     const [search, setSearch] = useState('');
 
-    if (search !== '') {
-        console.log(search);
-        // Hit the api with the stop code and return the results
+    const makeSearch = async () => {
+        try {
+            // const res = await fetch('http://127.0.0.1:8000/api/routes/' + search)
+            setRouteNo(4);
+            setSearch('')
+        } catch (e) {
+            console.error(e);
+            alert("Unable to fetch route data");
+        }
+
     }
+    if (search !== '') makeSearch();
+
 
     let color = useColorScheme();
     color = color == 'light' ? 'light' : 'dark';
@@ -27,26 +36,26 @@ export default function TimeTable() {
     return (
 
         <SafeAreaView className="flex-1">
-        <>
-            {route ?
-                <TimetableDisplay route={route} setRoute={setRoute} />
-                :
-                <ThemedView className="flex-col p-2">
-                    <ThemedView className="flex">
-                        <ThemedView className="flex-row gap-2">
-                            <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={(event) => {setSearch(event.nativeEvent.text)}}></TextInput>
+            <>
+                {routeNo ?
+                    <TimetableDisplay routeNo={routeNo} setRouteNo={setRouteNo} />
+                    :
+                    <ThemedView className="flex-col p-2">
+                        <ThemedView className="flex">
+                            <ThemedView className="flex-row gap-2">
+                                <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={(event) => { setSearch(event.nativeEvent.text) }}></TextInput>
+                            </ThemedView>
+                            <Separator className='mt-2' />
                         </ThemedView>
-                        <Separator className='mt-2'/>
-                    </ThemedView>
-                    <ThemedView style={{ gap: 2 }}>
-                        <BoxOfRoutes setRoute={setRoute} routes={dummyData} title={'Favourites'}></BoxOfRoutes>
-                        <BoxOfRoutes setRoute={setRoute} routes={dummyData2} title={'Recents'}></BoxOfRoutes>
-                    </ThemedView>
-                </ThemedView >
+                        <ThemedView style={{ gap: 2 }}>
+                            <BoxOfRoutes setRoute={setRouteNo} routes={dummyData} title={'Favourites'}></BoxOfRoutes>
+                            <BoxOfRoutes setRoute={setRouteNo} routes={dummyData2} title={'Recents'}></BoxOfRoutes>
+                        </ThemedView>
+                    </ThemedView >
 
-            }
-        </>
-      </SafeAreaView>
+                }
+            </>
+        </SafeAreaView>
     );
 }
 
