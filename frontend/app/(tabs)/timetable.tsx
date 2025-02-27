@@ -76,12 +76,6 @@ const dummyData: Route[] = [
 
 const dummyData2: Route[] = [
     {
-        type: 'luas',
-        name: 'Luas',
-        start: 'Some place outside of town',
-        end: 'With a really really long name'
-    },
-    {
         type: 'dart',
         name: 'DART',
         start: 'Greystones Station',

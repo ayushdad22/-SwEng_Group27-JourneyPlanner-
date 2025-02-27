@@ -39,12 +39,12 @@ export default function HomeScreen() {
         </Collapsible>
         <Collapsible title="Features for First Demo">
           <ThemedText>
-            We currently have implemented a Map feature and a Timetable feature (which includes favourites and recents)
+            We currently have implemented a Map (with basic path-finding) and a bus route timetables.
           </ThemedText>
         </Collapsible>
         <Collapsible title="Future Goals">
           <ThemedText>
-            For the next demo we hope to include real live timetables rather than dummy ones
+            For the next demo, we hope to add more integration with TFI's APIs as well as expand on the map.
           </ThemedText>
         </Collapsible>
       </ThemedView>
