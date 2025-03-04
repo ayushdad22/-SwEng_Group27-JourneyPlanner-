@@ -5,7 +5,7 @@
   ];
 in {
   # Load packages
-  packages = nodePackages;
+  packages = nodePackages ++ [pkgs.zsh];
 
   android = {
     enable = true;
@@ -15,7 +15,7 @@ in {
   scripts = {
     "run-in-frontend" = {
       exec = ''
-        cd frontend/ &> /dev/null; exec "$@"
+        cd frontend/ &> /dev/null; eval "$@"
       '';
       description = "Runs a passed command in the frontend directory regardless if it is ran in the root or not";
     };
@@ -53,7 +53,7 @@ in {
     frontend-format = {
       enable = true;
       name = "Frontend Code Format";
-      entry = ''sh -c "run-in-frontend prettier './app' && git add ."'';
+      entry = ''zsh -c "run-in-frontend prettier './app' && git add ."'';
       pass_filenames = false;
     };
   };
@@ -63,10 +63,7 @@ in {
 
   # Reload js deps on shell enter
   enterShell = ''
-    echo "Checking npm package install..."
     run-in-frontend bun install
-    echo "Producing lockfile..."
-    run-in-frontend npm install --package-lock-only
   '';
 
   outputs = {
