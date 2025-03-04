@@ -29,7 +29,11 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="myapp"/>
+<<<<<<< HEAD
         <data android:scheme="com.baileylu.frontend"/>
+=======
+        <data android:scheme="com.anonymous.frontend"/>
+>>>>>>> 1d5724c (Updated nixpkgs version)
       </intent-filter>
     </activity>
     <uses-library android:name="org.apache.http.legacy" android:required="false"/>

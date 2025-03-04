@@ -14,7 +14,11 @@
 		96905EF65AED1B983A6B3ABC /* libPods-frontend.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 58EEBF8E8E6FB1BC6CAF49B5 /* libPods-frontend.a */; };
 		B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
+<<<<<<< HEAD
 		AAEA2AE416A74A9895159CDA /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = C47F0F69AF3A47198329FC6D /* noop-file.swift */; };
+=======
+		D3EBF168F10A461E9F917335 /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DBD5EA8EE924945A990C75D /* noop-file.swift */; };
+>>>>>>> 1d5724c (Updated nixpkgs version)
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,8 +35,13 @@
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-frontend/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+<<<<<<< HEAD
 		C47F0F69AF3A47198329FC6D /* noop-file.swift */ = {isa = PBXFileReference; name = "noop-file.swift"; path = "frontend/noop-file.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
 		15F6638F02544AB59BA87BD6 /* frontend-Bridging-Header.h */ = {isa = PBXFileReference; name = "frontend-Bridging-Header.h"; path = "frontend/frontend-Bridging-Header.h"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; explicitFileType = undefined; includeInIndex = 0; };
+=======
+		4DBD5EA8EE924945A990C75D /* noop-file.swift */ = {isa = PBXFileReference; name = "noop-file.swift"; path = "frontend/noop-file.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
+		954A8DAF9B27476A83149421 /* frontend-Bridging-Header.h */ = {isa = PBXFileReference; name = "frontend-Bridging-Header.h"; path = "frontend/frontend-Bridging-Header.h"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; explicitFileType = undefined; includeInIndex = 0; };
+>>>>>>> 1d5724c (Updated nixpkgs version)
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -57,8 +66,13 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
+<<<<<<< HEAD
 				C47F0F69AF3A47198329FC6D /* noop-file.swift */,
 				15F6638F02544AB59BA87BD6 /* frontend-Bridging-Header.h */,
+=======
+				4DBD5EA8EE924945A990C75D /* noop-file.swift */,
+				954A8DAF9B27476A83149421 /* frontend-Bridging-Header.h */,
+>>>>>>> 1d5724c (Updated nixpkgs version)
 			);
 			name = frontend;
 			sourceTree = "<group>";
@@ -198,7 +212,11 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
+<<<<<<< HEAD
 				A66D6623337B4ECA932FE262 /* frontend-Bridging-Header.h in Resources */,
+=======
+				557A64CD77344B0DB5C40AFD /* frontend-Bridging-Header.h in Resources */,
+>>>>>>> 1d5724c (Updated nixpkgs version)
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,7 +292,11 @@
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */,
+<<<<<<< HEAD
 				AAEA2AE416A74A9895159CDA /* noop-file.swift in Sources */,
+=======
+				D3EBF168F10A461E9F917335 /* noop-file.swift in Sources */,
+>>>>>>> 1d5724c (Updated nixpkgs version)
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -302,7 +324,11 @@
 					"-ObjC",
 					"-lc++",
 				);
+<<<<<<< HEAD
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baileylu.frontend";
+=======
+				PRODUCT_BUNDLE_IDENTIFIER = "com.anonymous.frontend";
+>>>>>>> 1d5724c (Updated nixpkgs version)
 				PRODUCT_NAME = "frontend";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -329,7 +355,11 @@
 					"-ObjC",
 					"-lc++",
 				);
+<<<<<<< HEAD
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baileylu.frontend";
+=======
+				PRODUCT_BUNDLE_IDENTIFIER = "com.anonymous.frontend";
+>>>>>>> 1d5724c (Updated nixpkgs version)
 				PRODUCT_NAME = "frontend";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

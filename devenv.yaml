@@ -1,7 +1,7 @@
 # Unfortunately devenv imports do not inherit inputs hence we must duplicate them here
 inputs:
   nixpkgs:
-    url: github:cachix/devenv-nixpkgs/rolling
+    url: github:nixos/nixpkgs/nixos-unstable
 
   # GTFS source for graphhopper
   gtfs-data:

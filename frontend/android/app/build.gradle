@@ -86,9 +86,15 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
+<<<<<<< HEAD
     namespace 'com.baileylu.frontend'
     defaultConfig {
         applicationId 'com.baileylu.frontend'
+=======
+    namespace 'com.anonymous.frontend'
+    defaultConfig {
+        applicationId 'com.anonymous.frontend'
+>>>>>>> 1d5724c (Updated nixpkgs version)
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
