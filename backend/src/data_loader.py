@@ -1,7 +1,7 @@
-import os
-import csv
 import base64
+import csv
 import json
+import os
 import sqlite3
 from functools import lru_cache
 import hashlib
@@ -42,9 +42,70 @@ async def plate_code_to_atco(stop_code):
     return result
 
 
+# Takes in route number as input and returns corresponding code & start/endpoints
+async def get_route_info(route_id):
+    cur = _db.cursor()
+    res = cur.execute(
+        "SELECT DISTINCT route_id, route_long_name FROM routes WHERE route_id = ?",
+        (route_id,),
+    )
+    result = res.fetchone()
+    if result:
+        return {"route_id": result[0], "route_long_name": result[1]}
+    return {"route_id": "Not Found", "route_long_name": "Not Found"}
+
+
+# Returns a dict of stop atco codes and their corresponding map locations
+async def get_all_stop_locations():
+    cur = _db.cursor()
+    res = cur.execute("SELECT stop_id, stop_code, stop_lat, stop_lon FROM stops")
+    result = res.fetchall()
+    if result is None:
+        return {}
+    locations = {}
+    for location in result:
+        locations[location[0]] = {
+            "PlateCode": location[1],
+            "Latitude": location[2],
+            "Longitude": location[3],
+        }
+    return locations
+
+
+# TODO: Replace me! pre-sqlite3 code. Keeping here until routes are working.
+# Creates a dictionary of ATCO codes and their corresponding data
+async def load_stop_data(return_atco=None):
+    key = "data." + naptan_file_hash
+    cached_data = await redis.get(key)
+    if cached_data:
+        return (
+            json.loads(cached_data)
+            if return_atco is None
+            else json.loads(cached_data).get(return_atco)
+        )
+    try:  # no cache hit so we need to load the data to cache
+        with open(naptan_file_path, mode="r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            labels = []
+            top_row = next(reader)
+            for i in range(1, len(top_row)):
+                labels.append(top_row[i])
+            mapping = {}
+            for row in reader:
+                mapping[row[0]] = {}
+                if len(row) >= 2:
+                    for i in range(0, len(labels)):
+                        mapping[row[0]][labels[i]] = row[i + 1]
+            await redis.set(key, json.dumps(mapping))
+            return mapping if return_atco is None else mapping.get(return_atco)
+    except FileNotFoundError:
+        print(f"Error: The file {naptan_file_path} was not found.")
+        return {}
+
+
 # Loads route data from the routes CSV file and caches it
 async def load_route_data():
-    """# Check if data is already cached in Redis
+    # Check if data is already cached in Redis
     cached_data = await redis.get(route_file_hash)
     if cached_data:
         print("Cache hit: Loading route data from Redis cache.")
@@ -70,40 +131,13 @@ async def load_route_data():
             return mappings
     except FileNotFoundError:
         print(f"Error: The file {route_file_path} was not found.")
-        return {}"""
-    return {}  # TODO
-
-
-# Takes in route number as input and returns corresponding code & start/endpoints
-async def get_route_info(route_id):
-    """# Check if data is already cached in Redis
-    cached_data = await redis.get(route_file_hash)
-    if cached_data:
-        mappings = eval(base64.b64decode(cached_data).decode())
-        route_short_name_to_id = mappings["mapping_short"]
-        route_short_name_to_long_name = mappings["mapping_long"]
-        return {
-            "route_id": route_short_name_to_id.get(route_id, "Not Found"),
-            "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
-        }
-
-    # If not cached, load the data from the CSV file and cache it
-    mappings = await load_route_data()
-    route_short_name_to_id = mappings["mapping_short"]
-    route_short_name_to_long_name = mappings["mapping_long"]
-    return {
-        "route_id": route_short_name_to_id.get(route_id, "Not Found"),
-        "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
-    }"""
-    return {}  # TODO
+        return {}
 
 
 # STATIC INFO FOR DEMO
-
-
 # Loads static trip data from a CSV file and returns a dictionary
 async def load_static_trip_data():
-    """static_trips = {}
+    static_trips = {}
     data = await load_stop_data()
 
     with open(static_file_path, mode="r", encoding="utf-8-sig") as file:
@@ -127,5 +161,4 @@ async def load_static_trip_data():
             if trip_id not in static_trips:
                 static_trips[trip_id] = []
             static_trips[trip_id].append(stop_info)
-    return static_trips"""
-    return {}  # TODO
+    return static_trips

@@ -83,19 +83,7 @@ async def health_check():
 # TODO: this can absolutely be cached !!
 @api.get("/stop_locations")
 async def get_stop_locations():
-    stop_info = await load_stop_data()
-    mapping = {
-        atco: {
-            "PlateNumber": stop_info[atco]["PlateCode"],
-            "Easting": stop_info[atco]["Easting"],
-            "Northing": stop_info[atco]["Northing"],
-            "Latitude": stop_info[atco]["Latitude"],
-            "Longitude": stop_info[atco]["Longitude"],
-        }
-        for atco in stop_info
-        if stop_info[atco]["PlateCode"] != ""
-    }
-    return mapping
+    return await get_all_stop_locations()
 
 
 # Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
@@ -219,6 +207,7 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
 # Test endpoint. TODO: remove me
 @api.get("/stop_name/{atco}")
 async def get_stop(atco: str) -> str:
+    await load_route_data()
     name = await plate_code_to_atco(atco)
     return name if name else "Not Found"
 
