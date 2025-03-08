@@ -493,6 +493,11 @@ async def get_route_start_times(route_short_name: str, direction_id: str):
         "direction_id": direction_id,
         "start_times": start_times,
     }
+# Test endpoint. TODO: remove me
+@api.get("/stop_name/{atco}")
+async def get_stop(atco: str) -> str:
+    name = await plate_code_to_atco(atco)
+    return name if name else "Not Found"
 
 
 @api.get("/find_path")

@@ -1,10 +1,15 @@
 import csv
-import os
+import base64
+import json
 import sqlite3
+from functools import lru_cache
 import hashlib
 import logging
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
+_db = sqlite3.connect(DB_PATH)
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "data.db")
 _db = sqlite3.connect(DB_PATH)
 
 naptan_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
@@ -39,6 +44,38 @@ async def plate_code_to_atco(stop_code):
     return result
 
 
+# Loads route data from the routes CSV file and caches it
+async def load_route_data():
+    """# Check if data is already cached in Redis
+    cached_data = await redis.get(route_file_hash)
+    if cached_data:
+        print("Cache hit: Loading route data from Redis cache.")
+        return eval(base64.b64decode(cached_data).decode())
+
+    try:
+        with open(route_file_path, mode="r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            next(reader)  # Skip the header row
+            mapping_short = {}
+            mapping_long = {}
+            for row in reader:
+                route_id = row[0]  # First column is route_id
+                route_short_name = row[2]  # Third column is route_short_name
+                route_long_name = row[3]  # Fourth column is route_long_name
+                mapping_short[route_short_name] = route_id
+                mapping_long[route_short_name] = route_long_name
+            mappings = {
+                "mapping_short": mapping_short,
+                "mapping_long": mapping_long,
+            }
+            await redis.set(route_file_hash, base64.b64encode(str(mappings).encode()))
+            return mappings
+    except FileNotFoundError:
+        print(f"Error: The file {route_file_path} was not found.")
+        return {}"""
+    return {}  # TODO
+
+
 # Takes in route number as input and returns corresponding code & start/endpoints
 async def get_route_info(route_id):
     cur = _db.cursor()
@@ -69,6 +106,10 @@ async def get_route_info(route_short_name: str, direction_id: int) -> dict:
 
     if result:
         route_id, route_long_name = result
+# Loads static trip data from a CSV file and returns a dictionary
+async def load_static_trip_data():
+    """static_trips = {}
+    data = await load_stop_data()
 
         cursor.execute(
             """
@@ -371,3 +412,8 @@ def calculate_direction():
 
     # Commit the changes
     _db.commit()
+            if trip_id not in static_trips:
+                static_trips[trip_id] = []
+            static_trips[trip_id].append(stop_info)
+    return static_trips"""
+    return {}  # TODO
