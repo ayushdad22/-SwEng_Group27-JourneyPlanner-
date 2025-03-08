@@ -216,6 +216,13 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
     return route_updates
 
 
+# Test endpoint. TODO: remove me
+@api.get("/stop_name/{atco}")
+async def get_stop(atco: str) -> str:
+    name = await plate_code_to_atco(atco)
+    return name if name else "Not Found"
+
+
 @api.get("/find_path")
 async def find_path(
     start_lat: float, start_lon: float, goal_lat: float, goal_lon: float

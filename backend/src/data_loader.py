@@ -2,6 +2,7 @@ import os
 import csv
 import base64
 import json
+import sqlite3
 from functools import lru_cache
 import hashlib
 import asyncio
@@ -9,6 +10,9 @@ from .connections import redis
 
 REDIS_CACHE_KEY = "bus_stop_mapping"
 REDIS_ROUTE_CACHE_KEY = "route_mapping"
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "data.db")
+_db = sqlite3.connect(DB_PATH)
 
 naptan_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
 route_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "routes.csv")
@@ -20,81 +24,27 @@ naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
 
-# Creates a dictionary of ATCO codes and their corresponding data
-async def load_stop_data(return_atco=None):
-    key = "data." + naptan_file_hash
-    cached_data = await redis.get(key)
-    if cached_data:
-        return (
-            json.loads(cached_data)
-            if return_atco is None
-            else json.loads(cached_data).get(return_atco)
-        )
-    try:  # no cache hit so we need to load the data to cache
-        with open(naptan_file_path, mode="r", encoding="utf-8") as file:
-            reader = csv.reader(file)
-            labels = []
-            top_row = next(reader)
-            for i in range(1, len(top_row)):
-                labels.append(top_row[i])
-            mapping = {}
-            for row in reader:
-                mapping[row[0]] = {}
-                if len(row) >= 2:
-                    for i in range(0, len(labels)):
-                        mapping[row[0]][labels[i]] = row[i + 1]
-            await redis.set(key, json.dumps(mapping))
-            return mapping if return_atco is None else mapping.get(return_atco)
-    except FileNotFoundError:
-        print(f"Error: The file {naptan_file_path} was not found.")
-        return {}
-
-
+# Given an ATCO code, finds a stop's name.
 async def atco_to_stop_name(atco):
-    data = await load_stop_data()
-    stop_data = data.get(atco)
-    name = stop_data["CommonName"] if stop_data is not None else "Not Found"
-    return name
+    cur = _db.cursor()
+    res = cur.execute("SELECT stop_name FROM stops WHERE stop_id = ?", (atco,))
+    result = res.fetchone()
+    result = result[0] if result else None
+    return result
 
 
-# Creates dictionary to match stop number with ATCO code for ease of search
-# Adds it to cache for ease of access & performance
-async def load_busstop_atco_match():
-    cached_data = await redis.get(naptan_file_hash)
-    if cached_data:
-        return eval(base64.b64decode(cached_data).decode())
-
-    try:
-        with open(naptan_file_path, mode="r", encoding="utf-8") as file:
-            reader = csv.reader(file)
-            next(reader)  # Skip first header row
-            # Adjust here if more info from CSV is needed (ie coordinates etc)
-            mapping = {row[1]: row[0] for row in reader if len(row) >= 2}
-            print("Loaded Bus Stop Mapping from CSV:")
-            await redis.set(naptan_file_hash, base64.b64encode(str(mapping).encode()))
-            print("Loaded CSV into cache")
-            return mapping
-    except FileNotFoundError:
-        print(f"Error: The file {naptan_file_path} was not found.")
-        return {}
-
-
-# Takes in bus stop as input and returns corresponding atco code
-async def get_atco_code(bus_stop):
-    cached_data = await redis.get(naptan_file_hash)
-    if cached_data:
-        # Convert cached data to dictionary
-        mapping = eval(base64.b64decode(cached_data).decode())
-        return mapping.get(bus_stop, "Not Found")
-
-    # If not cached, load the data from the CSV file and cache it
-    mapping = await load_busstop_atco_match()
-    return mapping.get(bus_stop, "Not Found")
+# Takes in bus stop plate code as input and returns corresponding atco code
+async def plate_code_to_atco(stop_code):
+    cur = _db.cursor()
+    res = cur.execute("SELECT stop_id FROM stops WHERE stop_code = ?", (stop_code,))
+    result = res.fetchone()
+    result = result[0] if result else None
+    return result
 
 
 # Loads route data from the routes CSV file and caches it
 async def load_route_data():
-    # Check if data is already cached in Redis
+    """# Check if data is already cached in Redis
     cached_data = await redis.get(route_file_hash)
     if cached_data:
         print("Cache hit: Loading route data from Redis cache.")
@@ -120,12 +70,13 @@ async def load_route_data():
             return mappings
     except FileNotFoundError:
         print(f"Error: The file {route_file_path} was not found.")
-        return {}
+        return {}"""
+    return {}  # TODO
 
 
 # Takes in route number as input and returns corresponding code & start/endpoints
 async def get_route_info(route_id):
-    # Check if data is already cached in Redis
+    """# Check if data is already cached in Redis
     cached_data = await redis.get(route_file_hash)
     if cached_data:
         mappings = eval(base64.b64decode(cached_data).decode())
@@ -143,7 +94,8 @@ async def get_route_info(route_id):
     return {
         "route_id": route_short_name_to_id.get(route_id, "Not Found"),
         "route_long_name": route_short_name_to_long_name.get(route_id, "Not Found"),
-    }
+    }"""
+    return {}  # TODO
 
 
 # STATIC INFO FOR DEMO
@@ -151,7 +103,7 @@ async def get_route_info(route_id):
 
 # Loads static trip data from a CSV file and returns a dictionary
 async def load_static_trip_data():
-    static_trips = {}
+    """static_trips = {}
     data = await load_stop_data()
 
     with open(static_file_path, mode="r", encoding="utf-8-sig") as file:
@@ -175,4 +127,5 @@ async def load_static_trip_data():
             if trip_id not in static_trips:
                 static_trips[trip_id] = []
             static_trips[trip_id].append(stop_info)
-    return static_trips
+    return static_trips"""
+    return {}  # TODO
