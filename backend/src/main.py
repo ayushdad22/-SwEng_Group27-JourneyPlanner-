@@ -247,6 +247,9 @@ async def get_route_updates(
     route_short_name: str, direction_id: str, current_time: str
 ):
     stime = time.time()
+# Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
+@api.get("/routes/{route_id}")
+async def get_route_updates(route_id: str) -> list[dict[str, object]]:
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
 
@@ -334,8 +337,8 @@ async def get_route_updates(
 
     # Organize stop details and stop times
     stop_details = {}
-    stop_times = defaultdict(list)
-
+    stop_times = defaultdict(list) # Todo: Replace with normal dictionary with error control
+        
     for row in cursor.fetchall():
         (
             stop_id,
@@ -386,6 +389,15 @@ async def get_route_updates(
         for stop in stops:
             stop_id = stop["stop_id"]
             stop_info = stop_details.get(stop_id, {})
+        seen_stops = set() # Safeguard for duplicate values
+        
+        for stop in static_stops:
+            stop_id, arrival_time, departure_time, stop_sequence = stop
+            
+            # Safeguard for duplicate values
+            if stop_id in seen_stops:
+                continue
+            seen_stops.add(stop_id)
 
             # Get real-time updates for this stop (if available)
             realtime_stop_updates = {}
@@ -518,6 +530,7 @@ async def find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
     
+# Endpoint which reinitialises tables in database incase of updated information
 @api.get("/database_setup")
 async def database():
     process_stop_times_to_db()

@@ -11,7 +11,6 @@ import logging
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
 
-# DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "data.db")
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
 
@@ -59,8 +58,7 @@ async def get_route_info(route_id):
         return {"route_id": result[0], "route_long_name": result[1]}
     return {"route_id": "Not Found", "route_long_name": "Not Found"}
 
-import sqlite3
-
+# Returns a dict of the route_id and long name corresponding to given route number
 async def get_route_info(route_short_name: str) -> dict:
     cursor = _db.cursor()
 
@@ -73,10 +71,9 @@ async def get_route_info(route_short_name: str) -> dict:
         """,
         (route_short_name,),
     )
-    result = cursor.fetchone()  # Fetch the first matching row
+    result = cursor.fetchone() 
 
     if result:
-        # Return the route_id and route_long_name as a dictionary
         return {
             "route_id": result[0],
             "route_long_name": result[1],
@@ -85,7 +82,6 @@ async def get_route_info(route_short_name: str) -> dict:
         # Return None if no matching route is found
         return None
  
-
 # Returns a dict of stop atco codes and their corresponding map locations
 async def get_all_stop_locations():
     cur = _db.cursor()
@@ -101,38 +97,6 @@ async def get_all_stop_locations():
             "Longitude": location[3],
         }
     return locations
-
-
-# TODO: Replace me! pre-sqlite3 code. Keeping here until routes are working.
-# Creates a dictionary of ATCO codes and their corresponding data
-async def load_stop_data(return_atco=None):
-    key = "data." + naptan_file_hash
-    cached_data = await redis.get(key)
-    if cached_data:
-        return (
-            json.loads(cached_data)
-            if return_atco is None
-            else json.loads(cached_data).get(return_atco)
-        )
-    try:  # no cache hit so we need to load the data to cache
-        with open(naptan_file_path, mode="r", encoding="utf-8") as file:
-            reader = csv.reader(file)
-            labels = []
-            top_row = next(reader)
-            for i in range(1, len(top_row)):
-                labels.append(top_row[i])
-            mapping = {}
-            for row in reader:
-                mapping[row[0]] = {}
-                if len(row) >= 2:
-                    for i in range(0, len(labels)):
-                        mapping[row[0]][labels[i]] = row[i + 1]
-            await redis.set(key, json.dumps(mapping))
-            return mapping if return_atco is None else mapping.get(return_atco)
-    except FileNotFoundError:
-        print(f"Error: The file {naptan_file_path} was not found.")
-        return {}
-
 
 # Loads route data from the routes CSV file and caches it
 async def load_route_data():
@@ -518,3 +482,4 @@ def calculate_direction():
                 static_trips[trip_id] = []
             static_trips[trip_id].append(stop_info)
     return static_trips
+        print("trips.csv data successfully inserted into the database.")
