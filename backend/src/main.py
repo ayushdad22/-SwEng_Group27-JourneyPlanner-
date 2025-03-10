@@ -6,6 +6,7 @@ from google.protobuf.json_format import MessageToJson
 
 from .spa import SPAStaticFiles
 from collections import defaultdict
+import logging
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
@@ -18,6 +19,8 @@ from .osm_graph.coord import Coord
 app = FastAPI()
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # TODO: these endpoints are temporary ones put in place to allow testing the cache
 # The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
@@ -118,11 +121,7 @@ async def get_stop(stop_id: str) -> StopInfo:
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
-import logging
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
+# Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_id}")
 async def get_route_updates(route_id: str) -> list[dict[str, object]]:
     # Fetch trip updates from GTFSRClient
@@ -132,12 +131,11 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
     route_info = await get_route_info(route_id)
     route_id = route_info["route_id"]
     route_long_name = route_info["route_long_name"]
-    print(route_info)
 
-    # Connect to the SQLite databases
+    # Setup database pointer
     cursor = _db.cursor()
 
-    # Fetch stop details and stop times for the current route in a single query
+    # Fetch stop details and stop times for the current route
     cursor.execute(
         """
         SELECT DISTINCT sd.stop_id, sd.common_name, sd.latitude, sd.longitude,
@@ -152,7 +150,7 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
         
     # Organize stop details and stop times
     stop_details = {}
-    stop_times = defaultdict(list)
+    stop_times = defaultdict(list) # Todo: Replace with normal dictionary with error control
         
     for row in cursor.fetchall():
         stop_id, common_name, latitude, longitude, trip_id, arrival_time, departure_time, stop_sequence = row
@@ -193,11 +191,12 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
 
         # Combine static and real-time data for this trip
         combined_stops = []
-        seen_stops = set()
+        seen_stops = set() # Safeguard for duplicate values
         
         for stop in static_stops:
             stop_id, arrival_time, departure_time, stop_sequence = stop
             
+            # Safeguard for duplicate values
             if stop_id in seen_stops:
                 continue
             seen_stops.add(stop_id)
@@ -260,6 +259,7 @@ async def find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
     
+# Endpoint which reinitialises tables in database incase of updated information
 @api.get("/database_setup")
 async def database():
     process_stop_times_to_db()
