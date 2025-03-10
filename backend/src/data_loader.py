@@ -11,7 +11,8 @@ import logging
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "data.db")
+# DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "data.db")
+DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
 
 naptan_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
@@ -20,7 +21,7 @@ trip_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "trips.cs
 static_file_path = os.path.join(
     os.path.dirname(__file__), "..", "data", "stop_times.txt"
 )
-
+db_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db")
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
@@ -58,6 +59,32 @@ async def get_route_info(route_id):
         return {"route_id": result[0], "route_long_name": result[1]}
     return {"route_id": "Not Found", "route_long_name": "Not Found"}
 
+import sqlite3
+
+async def get_route_info(route_short_name: str) -> dict:
+    cursor = _db.cursor()
+
+    # Query the routes table for the given route_short_name
+    cursor.execute(
+        """
+        SELECT route_id, route_long_name
+        FROM routes
+        WHERE route_short_name = ?
+        """,
+        (route_short_name,),
+    )
+    result = cursor.fetchone()  # Fetch the first matching row
+
+    if result:
+        # Return the route_id and route_long_name as a dictionary
+        return {
+            "route_id": result[0],
+            "route_long_name": result[1],
+        }
+    else:
+        # Return None if no matching route is found
+        return None
+ 
 
 # Returns a dict of stop atco codes and their corresponding map locations
 async def get_all_stop_locations():
@@ -171,12 +198,18 @@ async def get_route_info(route_short_name: str, direction_id: int) -> dict:
         route_id, route_long_name = result
         return {}
 
+# DATABASE FUNCTIONS
 
-# STATIC INFO FOR DEMO
-# Loads static trip data from a CSV file and returns a dictionary
-async def load_static_trip_data():
-    static_trips = {}
-    data = await load_stop_data()
+# Function to translate stop_times.txt to database equivalent
+# To be used when NTA updates their information
+def process_stop_times_to_db():
+    cursor = _db.cursor()
+    batch_size = 1000  # Number of rows to insert in a single transaction
+    batch = []
+    
+    if not (os.path.isfile(static_file_path)):
+        print("Please add 'stop_times.txt' to the data folder")
+        return None 
 
         cursor.execute(
             """
@@ -314,6 +347,8 @@ def process_stops_to_db():
     print("NaPTAN.csv data successfully inserted into the database.")
 
 
+    print("CSV data successfully inserted into the database.")
+    
 # Function to process the routes.csv file and insert data into table
 # To be used when NTA updates their information
 def process_routes_to_db():

@@ -236,6 +236,10 @@ async def get_stop(stop_id: str) -> StopInfo:
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # Endpoint that accepts route_short_name as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_short_name}")
@@ -513,6 +517,13 @@ async def find_path(
     return await OSMGraph().find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
+    
+@api.get("/database_setup")
+async def database():
+    process_stop_times_to_db()
+    process_stops_to_db()
+    process_routes_to_db()
+    process_trips_to_db()
 
 
 @api.get("/journey_planner")
