@@ -1,10 +1,6 @@
 import csv
-import base64
-import csv
-import json
 import os
 import sqlite3
-from functools import lru_cache
 import hashlib
 import logging
 
@@ -20,7 +16,9 @@ trip_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "trips.cs
 static_file_path = os.path.join(
     os.path.dirname(__file__), "..", "data", "stop_times.txt"
 )
-db_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db")
+db_file_path = os.path.join(
+    os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db"
+)
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
@@ -58,6 +56,7 @@ async def get_route_info(route_id):
         return {"route_id": result[0], "route_long_name": result[1]}
     return {"route_id": "Not Found", "route_long_name": "Not Found"}
 
+
 # Returns a dict of the route_id and long name corresponding to given route number
 async def get_route_info(route_short_name: str) -> dict:
     cursor = _db.cursor()
@@ -71,7 +70,7 @@ async def get_route_info(route_short_name: str) -> dict:
         """,
         (route_short_name,),
     )
-    result = cursor.fetchone() 
+    result = cursor.fetchone()
 
     if result:
         return {
@@ -81,7 +80,8 @@ async def get_route_info(route_short_name: str) -> dict:
     else:
         # Return None if no matching route is found
         return None
- 
+
+
 # Returns a dict of stop atco codes and their corresponding map locations
 async def get_all_stop_locations():
     cur = _db.cursor()
@@ -164,16 +164,17 @@ async def get_route_info(route_short_name: str, direction_id: int) -> dict:
 
 # DATABASE FUNCTIONS
 
+
 # Function to translate stop_times.txt to database equivalent
 # To be used when NTA updates their information
 def process_stop_times_to_db():
     cursor = _db.cursor()
     batch_size = 1000  # Number of rows to insert in a single transaction
     batch = []
-    
+
     if not (os.path.isfile(static_file_path)):
         print("Please add 'stop_times.txt' to the data folder")
-        return None 
+        return None
 
         cursor.execute(
             """
