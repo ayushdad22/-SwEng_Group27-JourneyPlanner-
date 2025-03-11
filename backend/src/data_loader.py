@@ -1,15 +1,7 @@
-import base64
 import csv
-import json
 import os
 import sqlite3
-from functools import lru_cache
 import hashlib
-import asyncio
-from .connections import redis
-
-REDIS_CACHE_KEY = "bus_stop_mapping"
-REDIS_ROUTE_CACHE_KEY = "route_mapping"
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
@@ -20,7 +12,9 @@ trip_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "trips.cs
 static_file_path = os.path.join(
     os.path.dirname(__file__), "..", "data", "stop_times.txt"
 )
-db_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db")
+db_file_path = os.path.join(
+    os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db"
+)
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
@@ -55,6 +49,7 @@ async def get_route_info(route_id):
         return {"route_id": result[0], "route_long_name": result[1]}
     return {"route_id": "Not Found", "route_long_name": "Not Found"}
 
+
 # Returns a dict of the route_id and long name corresponding to given route number
 async def get_route_info(route_short_name: str) -> dict:
     cursor = _db.cursor()
@@ -68,7 +63,7 @@ async def get_route_info(route_short_name: str) -> dict:
         """,
         (route_short_name,),
     )
-    result = cursor.fetchone() 
+    result = cursor.fetchone()
 
     if result:
         return {
@@ -78,7 +73,8 @@ async def get_route_info(route_short_name: str) -> dict:
     else:
         # Return None if no matching route is found
         return None
- 
+
+
 # Returns a dict of stop atco codes and their corresponding map locations
 async def get_all_stop_locations():
     cur = _db.cursor()
@@ -95,37 +91,9 @@ async def get_all_stop_locations():
         }
     return locations
 
-# Loads route data from the routes CSV file and caches it
-async def load_route_data():
-    # Check if data is already cached in Redis
-    cached_data = await redis.get(route_file_hash)
-    if cached_data:
-        print("Cache hit: Loading route data from Redis cache.")
-        return eval(base64.b64decode(cached_data).decode())
-
-    try:
-        with open(route_file_path, mode="r", encoding="utf-8") as file:
-            reader = csv.reader(file)
-            next(reader)  # Skip the header row
-            mapping_short = {}
-            mapping_long = {}
-            for row in reader:
-                route_id = row[0]  # First column is route_id
-                route_short_name = row[2]  # Third column is route_short_name
-                route_long_name = row[3]  # Fourth column is route_long_name
-                mapping_short[route_short_name] = route_id
-                mapping_long[route_short_name] = route_long_name
-            mappings = {
-                "mapping_short": mapping_short,
-                "mapping_long": mapping_long,
-            }
-            await redis.set(route_file_hash, base64.b64encode(str(mappings).encode()))
-            return mappings
-    except FileNotFoundError:
-        print(f"Error: The file {route_file_path} was not found.")
-        return {}
 
 # DATABASE FUNCTIONS
+
 
 # Function to translate stop_times.txt to database equivalent
 # To be used when NTA updates their information
@@ -133,10 +101,10 @@ def process_stop_times_to_db():
     cursor = _db.cursor()
     batch_size = 1000  # Number of rows to insert in a single transaction
     batch = []
-    
+
     if not (os.path.isfile(static_file_path)):
         print("Please add 'stop_times.txt' to the data folder")
-        return None 
+        return None
 
     with open(static_file_path, "r", encoding="utf-8") as file:
         reader = csv.reader(file)
@@ -146,11 +114,27 @@ def process_stop_times_to_db():
                 print(f"Skipping line {line_number}: {row}")
                 continue
 
-            trip_id, arrival_time, departure_time, stop_id, stop_sequence, stop_headsign = row
+            (
+                trip_id,
+                arrival_time,
+                departure_time,
+                stop_id,
+                stop_sequence,
+                stop_headsign,
+            ) = row
             stop_sequence = int(stop_sequence)
 
             # Add to batch
-            batch.append((trip_id, arrival_time, departure_time, stop_id, stop_sequence, stop_headsign))
+            batch.append(
+                (
+                    trip_id,
+                    arrival_time,
+                    departure_time,
+                    stop_id,
+                    stop_sequence,
+                    stop_headsign,
+                )
+            )
 
             # Insert batch into the database
             if len(batch) >= batch_size:
@@ -170,13 +154,14 @@ def process_stop_times_to_db():
             _db.commit()
     print("stop_times.txt data sucessfully added to database")
 
+
 # Function to process the NaPTAN.csv file and insert data into table
 # To be used when NTA updates their information
 def process_stops_to_db():
     cursor = _db.cursor()
     if not (os.path.isfile(naptan_file_path)):
         print("Please add 'NaPTAN.csv' to the data folder")
-        return None 
+        return None
 
     with open(naptan_file_path, mode="r", encoding="utf-8") as file:
         reader = csv.reader(file)
@@ -185,10 +170,10 @@ def process_stops_to_db():
         # Process each row in the CSV file
         for row in reader:
             if len(row) >= 14:  # Ensure the row has enough columns
-                stop_id = row[0].strip()  
-                common_name = row[2].strip() 
+                stop_id = row[0].strip()
+                common_name = row[2].strip()
                 latitude = row[11].strip()
-                longitude = row[12].strip()  
+                longitude = row[12].strip()
 
                 # Insert data into table
                 cursor.execute(
@@ -198,7 +183,8 @@ def process_stops_to_db():
 
     _db.commit()
     print("NaPTAN.csv data successfully inserted into the database.")
-    
+
+
 # Function to process the routes.csv file and insert data into table
 # To be used when NTA updates their information
 def process_routes_to_db():
@@ -228,7 +214,7 @@ def process_routes_to_db():
         # Process each row in the CSV file
         for row in reader:
             if len(row) >= 9:  # Ensure the row has enough columns
-                route_id = row[0].strip()  
+                route_id = row[0].strip()
                 agency_id = row[1].strip()
                 route_short_name = row[2].strip()
                 route_long_name = row[3].strip()
@@ -240,14 +226,21 @@ def process_routes_to_db():
                     INSERT INTO routes (route_id, agency_id, route_short_name, route_long_name, route_type)
                     VALUES (?, ?, ?, ?, ?)
                     """,
-                    (route_id, agency_id, route_short_name, route_long_name, route_type),
+                    (
+                        route_id,
+                        agency_id,
+                        route_short_name,
+                        route_long_name,
+                        route_type,
+                    ),
                 )
         # Commit the transaction
         _db.commit()
         print("routes.csv data successfully inserted into the database.")
-  
+
+
 # Function to process the trips.csv file and insert data into table
-# To be used when NTA updates their information      
+# To be used when NTA updates their information
 def process_trips_to_db():
     cursor = _db.cursor()
     if not os.path.isfile(trip_file_path):
@@ -270,7 +263,7 @@ def process_trips_to_db():
         );
         """
     )
- 
+
     with open(trip_file_path, mode="r", encoding="utf-8") as file:
         reader = csv.reader(file)
         next(reader)  # Skip the header row
@@ -278,7 +271,7 @@ def process_trips_to_db():
         # Process each row in the CSV file
         for row in reader:
             if len(row) >= 8:  # Ensure the row has enough columns
-                route_id = row[0]  
+                route_id = row[0]
                 service_id = row[1]
                 trip_id = row[2]
                 trip_headsign = row[3]
@@ -293,7 +286,16 @@ def process_trips_to_db():
                     INSERT INTO trips (route_id, service_id, trip_id, trip_headsign, trip_short_name, direction_id, block_id, shape_id)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (route_id, service_id, trip_id, trip_headsign, trip_short_name, direction_id, block_id, shape_id),
+                    (
+                        route_id,
+                        service_id,
+                        trip_id,
+                        trip_headsign,
+                        trip_short_name,
+                        direction_id,
+                        block_id,
+                        shape_id,
+                    ),
                 )
         # Commit the transaction
         _db.commit()

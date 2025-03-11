@@ -121,6 +121,7 @@ async def get_stop(stop_id: str) -> StopInfo:
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
+
 # Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_id}")
 async def get_route_updates(route_id: str) -> list[dict[str, object]]:
@@ -147,18 +148,31 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
         """,
         (route_id,),
     )
-        
+
     # Organize stop details and stop times
     stop_details = {}
-    stop_times = defaultdict(list) # Todo: Replace with normal dictionary with error control
-        
+    stop_times = defaultdict(
+        list
+    )  # Todo: Replace with normal dictionary with error control
+
     for row in cursor.fetchall():
-        stop_id, common_name, latitude, longitude, trip_id, arrival_time, departure_time, stop_sequence = row
-        
+        (
+            stop_id,
+            common_name,
+            latitude,
+            longitude,
+            trip_id,
+            arrival_time,
+            departure_time,
+            stop_sequence,
+        ) = row
+
         if stop_id not in stop_details:
             stop_details[stop_id] = (common_name, latitude, longitude)
-            
-        stop_times[trip_id].append((stop_id, arrival_time, departure_time, stop_sequence))
+
+        stop_times[trip_id].append(
+            (stop_id, arrival_time, departure_time, stop_sequence)
+        )
 
     # Collect trip updates for the specific route
     route_updates: list[dict[str, object]] = []
@@ -180,7 +194,9 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
         realtime_updates = {
             stu.stop_id: {
                 "arrival_delay": stu.arrival.delay if stu.HasField("arrival") else 0,
-                "departure_delay": stu.departure.delay if stu.HasField("departure") else 0,
+                "departure_delay": (
+                    stu.departure.delay if stu.HasField("departure") else 0
+                ),
                 "schedule_relationship": stu.schedule_relationship,
             }
             for stu in trip_update.stop_time_update
@@ -191,11 +207,11 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
 
         # Combine static and real-time data for this trip
         combined_stops = []
-        seen_stops = set() # Safeguard for duplicate values
-        
+        seen_stops = set()  # Safeguard for duplicate values
+
         for stop in static_stops:
             stop_id, arrival_time, departure_time, stop_sequence = stop
-            
+
             # Safeguard for duplicate values
             if stop_id in seen_stops:
                 continue
@@ -238,14 +254,6 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
     return route_updates
 
 
-# Test endpoint. TODO: remove me
-@api.get("/stop_name/{atco}")
-async def get_stop(atco: str) -> str:
-    await load_route_data()
-    name = await plate_code_to_atco(atco)
-    return name if name else "Not Found"
-
-
 @api.get("/find_path")
 async def find_path(
     start_lat: float, start_lon: float, goal_lat: float, goal_lon: float
@@ -258,7 +266,8 @@ async def find_path(
     return await OSMGraph().find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
-    
+
+
 # Endpoint which reinitialises tables in database incase of updated information
 @api.get("/database_setup")
 async def database():
