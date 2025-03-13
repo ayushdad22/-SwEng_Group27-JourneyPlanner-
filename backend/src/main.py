@@ -236,6 +236,10 @@ async def get_stop(stop_id: str) -> StopInfo:
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # Endpoint that accepts route_short_name as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_short_name}")
@@ -243,6 +247,9 @@ async def get_route_updates(
     route_short_name: str, direction_id: str, current_time: str
 ):
     stime = time.time()
+# Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
+@api.get("/routes/{route_id}")
+async def get_route_updates(route_id: str) -> list[dict[str, object]]:
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
 
@@ -330,7 +337,9 @@ async def get_route_updates(
 
     # Organize stop details and stop times
     stop_details = {}
-    stop_times = defaultdict(list)
+    stop_times = defaultdict(
+        list
+    )  # Todo: Replace with normal dictionary with error control
 
     for row in cursor.fetchall():
         (
@@ -382,6 +391,15 @@ async def get_route_updates(
         for stop in stops:
             stop_id = stop["stop_id"]
             stop_info = stop_details.get(stop_id, {})
+        seen_stops = set() # Safeguard for duplicate values
+        
+        for stop in static_stops:
+            stop_id, arrival_time, departure_time, stop_sequence = stop
+
+            # Safeguard for duplicate values
+            if stop_id in seen_stops:
+                continue
+            seen_stops.add(stop_id)
 
             # Get real-time updates for this stop (if available)
             realtime_stop_updates = {}
@@ -493,6 +511,12 @@ async def get_route_start_times(route_short_name: str, direction_id: str):
         "direction_id": direction_id,
         "start_times": start_times,
     }
+# Test endpoint. TODO: remove me
+@api.get("/stop_name/{atco}")
+async def get_stop(atco: str) -> str:
+    await load_route_data()
+    name = await plate_code_to_atco(atco)
+    return name if name else "Not Found"
 
 
 @api.get("/find_path")
@@ -507,6 +531,15 @@ async def find_path(
     return await OSMGraph().find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
+
+
+# Endpoint which reinitialises tables in database incase of updated information
+@api.get("/database_setup")
+async def database():
+    process_stop_times_to_db()
+    process_stops_to_db()
+    process_routes_to_db()
+    process_trips_to_db()
 
 
 @api.get("/journey_planner")

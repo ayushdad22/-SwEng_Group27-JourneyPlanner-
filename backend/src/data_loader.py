@@ -7,13 +7,18 @@ import logging
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
 
+DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
+_db = sqlite3.connect(DB_PATH)
+
 naptan_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "NaPTAN.csv")
 route_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "routes.csv")
 trip_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "trips.csv")
 static_file_path = os.path.join(
     os.path.dirname(__file__), "..", "data", "stop_times.txt"
 )
-
+db_file_path = os.path.join(
+    os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db"
+)
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
@@ -53,6 +58,92 @@ async def get_route_info(route_id):
 
 
 # Returns a dict of the route_id and long name corresponding to given route number
+async def get_route_info(route_short_name: str) -> dict:
+    cursor = _db.cursor()
+
+    # Query the routes table for the given route_short_name
+    cursor.execute(
+        """
+        SELECT route_id, route_long_name
+        FROM routes
+        WHERE route_short_name = ?
+        """,
+        (route_short_name,),
+    )
+    result = cursor.fetchone()
+
+    if result:
+        return {
+            "route_id": result[0],
+            "route_long_name": result[1],
+        }
+    else:
+        # Return None if no matching route is found
+        return None
+
+
+# Returns a dict of stop atco codes and their corresponding map locations
+async def get_all_stop_locations():
+    cur = _db.cursor()
+    res = cur.execute("SELECT stop_id, stop_code, stop_lat, stop_lon FROM stops")
+    result = res.fetchall()
+    if result is None:
+        return {}
+    locations = {}
+    for location in result:
+        locations[location[0]] = {
+            "PlateCode": location[1],
+            "Latitude": location[2],
+            "Longitude": location[3],
+        }
+    return locations
+
+# Loads route data from the routes CSV file and caches it
+async def load_route_data():
+    # Check if data is already cached in Redis
+    cached_data = await redis.get(route_file_hash)
+    if cached_data:
+        print("Cache hit: Loading route data from Redis cache.")
+        return eval(base64.b64decode(cached_data).decode())
+
+    try:
+        with open(route_file_path, mode="r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            next(reader)  # Skip the header row
+            mapping_short = {}
+            mapping_long = {}
+            for row in reader:
+                route_id = row[0]  # First column is route_id
+                route_short_name = row[2]  # Third column is route_short_name
+                route_long_name = row[3]  # Fourth column is route_long_name
+                mapping_short[route_short_name] = route_id
+                mapping_long[route_short_name] = route_long_name
+            mappings = {
+                "mapping_short": mapping_short,
+                "mapping_long": mapping_long,
+            }
+            await redis.set(route_file_hash, base64.b64encode(str(mappings).encode()))
+            return mappings
+    except FileNotFoundError:
+        print(f"Error: The file {route_file_path} was not found.")
+        return {}"""
+    return {}  # TODO
+
+
+# Takes in route number as input and returns corresponding code & start/endpoints
+async def get_route_info(route_id):
+    cur = _db.cursor()
+    res = cur.execute(
+        "SELECT DISTINCT route_id, route_long_name FROM routes WHERE route_id = ?",
+        (route_id,),
+    )
+    result = res.fetchone()
+    if result:
+        return {"route_id": result[0], "route_long_name": result[1]}
+    return {"route_id": "Not Found", "route_long_name": "Not Found"}
+
+
+# Returns a dict of the route_id and long name corresponding to given route number
 async def get_route_info(route_short_name: str, direction_id: int) -> dict:
     cursor = _db.cursor()
 
@@ -69,6 +160,21 @@ async def get_route_info(route_short_name: str, direction_id: int) -> dict:
 
     if result:
         route_id, route_long_name = result
+        return {}
+
+# DATABASE FUNCTIONS
+
+
+# Function to translate stop_times.txt to database equivalent
+# To be used when NTA updates their information
+def process_stop_times_to_db():
+    cursor = _db.cursor()
+    batch_size = 1000  # Number of rows to insert in a single transaction
+    batch = []
+
+    if not (os.path.isfile(static_file_path)):
+        print("Please add 'stop_times.txt' to the data folder")
+        return None
 
         cursor.execute(
             """
@@ -206,6 +312,8 @@ def process_stops_to_db():
     print("NaPTAN.csv data successfully inserted into the database.")
 
 
+    print("CSV data successfully inserted into the database.")
+    
 # Function to process the routes.csv file and insert data into table
 # To be used when NTA updates their information
 def process_routes_to_db():
@@ -371,3 +479,8 @@ def calculate_direction():
 
     # Commit the changes
     _db.commit()
+            if trip_id not in static_trips:
+                static_trips[trip_id] = []
+            static_trips[trip_id].append(stop_info)
+    return static_trips
+        print("trips.csv data successfully inserted into the database.")
