@@ -5,6 +5,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf.json_format import MessageToJson
 
 from .spa import SPAStaticFiles
+from collections import defaultdict
+import logging
+import time
 
 from .settings import Settings
 from .gtfsr_client.gtfsr_client import GTFSRClient
@@ -15,6 +18,10 @@ from .osm_graph.osm_graph import OSMGraph
 from .osm_graph.coord import Coord
 
 app = FastAPI()
+DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
+_db = sqlite3.connect(DB_PATH)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # TODO: these endpoints are temporary ones put in place to allow testing the cache
 # The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
@@ -70,149 +77,195 @@ async def get_trips():
     return Response(content=json_trips, media_type="application/json")
 
 
-@api.get("/health-check")
-async def health_check():
-    """
-    Health Check Endpoint.
-    Responds with HTTP 200 if the server is functioning correctly.
-    """
-    return status.HTTP_200_OK
-
-
 # Endpoint that gives the location of every stop (with a PlateCode) on the map.
 # TODO: this can absolutely be cached !!
 @api.get("/stop_locations")
 async def get_stop_locations():
-    stop_info = await load_stop_data()
-    mapping = {
-        atco: {
-            "PlateNumber": stop_info[atco]["PlateCode"],
-            "Easting": stop_info[atco]["Easting"],
-            "Northing": stop_info[atco]["Northing"],
-            "Latitude": stop_info[atco]["Latitude"],
-            "Longitude": stop_info[atco]["Longitude"],
-        }
-        for atco in stop_info
-        if stop_info[atco]["PlateCode"] != ""
-    }
-    return mapping
+    return await get_all_stop_locations()
 
 
-# Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop
 @api.get("/stops/{stop_id}")
 async def get_stop(stop_id: str) -> StopInfo:
     """
     # Stop Data Endpoint
 
-    Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop in the form of `StopInfo`
+    Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop in the form of `StopInfo`.
     """
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
 
+    # Connect to the database to fetch direction values
+    db_conn = sqlite3.connect(DB_PATH)
+    cursor = db_conn.cursor()
+
+    # Fetch all trip_ids from the trip updates
+    trip_ids = [entity.trip_update.trip.trip_id for entity in trips.entity if entity.HasField("trip_update")]
+
+    # Fetch directions for all trip_ids in a single query
+    cursor.execute("SELECT trip_id, direction FROM trips WHERE trip_id IN ({})".format(",".join("?" * len(trip_ids))), trip_ids)
+    direction_map = dict(cursor.fetchall())
+
     # Filter trip updates which match stop_id and bind them to our `StopUpdate` class
-    stop_updates = [
-        StopUpdate(
-            trip_id=trip_update.trip.trip_id,
-            route_id=trip_update.trip.route_id,
-            start_time=trip_update.trip.start_time,
-            arrival_delay=stop_time_update.arrival.delay,
-            departure_delay=stop_time_update.departure.delay,
-            schedule_relationship=stop_time_update.schedule_relationship,
-        )
-        for entity in trips.entity
-        if (trip_update := entity.trip_update)
-        for stop_time_update in trip_update.stop_time_update
-        if stop_time_update.stop_id == stop_id
-    ]
+    stop_updates = []
+    for entity in trips.entity:
+        if not entity.HasField("trip_update"):
+            continue
+        
+        trip_update = entity.trip_update
+        trip_id = trip_update.trip.trip_id
+
+        # Get direction from the map
+        direction = direction_map.get(trip_id, "unknown")
+
+        for stop_time_update in trip_update.stop_time_update:
+            if stop_time_update.stop_id == stop_id:
+                stop_updates.append(
+                    StopUpdate(
+                        trip_id=trip_id,
+                        route_id=trip_update.trip.route_id,
+                        start_time=trip_update.trip.start_time,
+                        arrival_delay=stop_time_update.arrival.delay,
+                        departure_delay=stop_time_update.departure.delay,
+                        schedule_relationship=stop_time_update.schedule_relationship,
+                        direction=direction,  # Include direction
+                    )
+                )
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
 
+
+# Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_id}")
 async def get_route_updates(route_id: str) -> list[dict[str, object]]:
+    stime = time.time()
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
-    # Load static trip data
-    static_trips = await load_static_trip_data()
 
     # Get route info (route_id and route_long_name)
     route_info = await get_route_info(route_id)
     route_id = route_info["route_id"]
     route_long_name = route_info["route_long_name"]
 
+    # Setup database pointer
+    cursor = _db.cursor()
+
+    # Fetch stop details and stop times for the current route
+    cursor.execute(
+        """
+        SELECT DISTINCT sd.stop_id, sd.common_name, sd.latitude, sd.longitude,
+               st.trip_id, st.arrival_time, st.departure_time, st.stop_sequence
+        FROM stop_details sd
+        JOIN stop_times st ON sd.stop_id = st.stop_id
+        JOIN trips t ON st.trip_id = t.trip_id
+        WHERE t.route_id = ?
+        """,
+        (route_id,),
+    )
+
+    # Organize stop details and stop times
+    stop_details = {}
+    stop_times = defaultdict(
+        list
+    )  # Todo: Replace with normal dictionary with error control
+
+    for row in cursor.fetchall():
+        (
+            stop_id,
+            common_name,
+            latitude,
+            longitude,
+            trip_id,
+            arrival_time,
+            departure_time,
+            stop_sequence,
+        ) = row
+
+        if stop_id not in stop_details:
+            stop_details[stop_id] = (common_name, latitude, longitude)
+
+        stop_times[trip_id].append(
+            (stop_id, arrival_time, departure_time, stop_sequence)
+        )
+
     # Collect trip updates for the specific route
     route_updates: list[dict[str, object]] = []
 
     for entity in trips.entity:
-        if entity.trip_update is not None:
-            trip_update = entity.trip_update
+        if not entity.HasField("trip_update"):
+            continue  # Skip if no trip_update
 
-            # Ensure trip_update has a trip and trip_id
-            if not hasattr(trip_update, "trip") or not hasattr(
-                trip_update.trip, "trip_id"
-            ):
-                continue  # Skip if trip_id is missing
+        trip_update = entity.trip_update
+        if not trip_update.HasField("trip") or not trip_update.trip.trip_id:
+            continue  # Skip if trip_id is missing
 
-            trip_id = trip_update.trip.trip_id
+        if trip_update.trip.route_id != route_id:
+            continue  # Skip if route_id doesn't match
 
-            # Check if the route_id matches the one provided
-            if trip_update.trip.route_id == route_id:
-                # Extract real-time stop updates
-                realtime_updates = [
-                    {
-                        "stop_id": stu.stop_id,
-                        "arrival_delay": (
-                            stu.arrival.delay if hasattr(stu, "arrival") else None
-                        ),
-                        "departure_delay": (
-                            stu.departure.delay if hasattr(stu, "departure") else None
-                        ),
-                        "schedule_relationship": stu.schedule_relationship,
-                    }
-                    for stu in trip_update.stop_time_update
-                ]
+        trip_id = trip_update.trip.trip_id
 
-                # Combine static and real-time data for this trip
-                if trip_id in static_trips:
-                    static_stops = static_trips[trip_id]
-                    combined_stops = []
-                    for stop in static_stops:
-                        # Ensure stop has a stop_id
-                        if "stop_id" not in stop:
-                            continue  # Skip if stop_id is missing
+        # Extract real-time stop updates
+        realtime_updates = {
+            stu.stop_id: {
+                "arrival_delay": stu.arrival.delay if stu.HasField("arrival") else 0,
+                "departure_delay": (
+                    stu.departure.delay if stu.HasField("departure") else 0
+                ),
+                "schedule_relationship": stu.schedule_relationship,
+            }
+            for stu in trip_update.stop_time_update
+        }
 
-                        # Find matching real-time update for this stop
-                        realtime_update = next(
-                            (
-                                update
-                                for update in realtime_updates
-                                if update["stop_id"] == stop["stop_id"]
-                            ),
-                            None,
-                        )
-                        if realtime_update:
-                            # Add real-time delays to static data
-                            stop["arrival_delay"] = realtime_update.get(
-                                "arrival_delay", 0
-                            )
-                            stop["departure_delay"] = realtime_update.get(
-                                "departure_delay", 0
-                            )
-                        combined_stops.append(stop)
+        # Fetch static trip data from the stop_times database
+        static_stops = stop_times.get(trip_id, [])
 
-                    # Add combined trip data to route_updates
-                    route_updates.append(
-                        {
-                            "trip_id": trip_id,
-                            "route_id": route_id,
-                            "route_long_name": route_long_name,
-                            "start_time": trip_update.trip.start_time,
-                            "stop_time_updates": combined_stops,
-                        }
-                    )
-                else:
-                    print(f"Trip ID {trip_id} not found in static data.")
+        # Combine static and real-time data for this trip
+        combined_stops = []
+        seen_stops = set()  # Safeguard for duplicate values
 
+        for stop in static_stops:
+            stop_id, arrival_time, departure_time, stop_sequence = stop
+
+            # Safeguard for duplicate values
+            if stop_id in seen_stops:
+                continue
+            seen_stops.add(stop_id)
+
+            # Fetch stop details from the preloaded dictionary
+            stop_info = stop_details.get(stop_id, (None, None, None))
+            common_name, latitude, longitude = stop_info
+
+            # Find matching real-time update for this stop
+            realtime_update = realtime_updates.get(stop_id, {})
+
+            # Combine static and real-time data
+            stop_data = {
+                "stop_id": stop_id,
+                "stop_sequence": stop_sequence,
+                "arrival_time": arrival_time,
+                "departure_time": departure_time,
+                "common_name": common_name,
+                "latitude": latitude,
+                "longitude": longitude,
+                "arrival_delay": realtime_update.get("arrival_delay", 0),
+                "departure_delay": realtime_update.get("departure_delay", 0),
+            }
+            combined_stops.append(stop_data)
+
+        # Add combined trip data to route_updates
+        route_updates.append(
+            {
+                "trip_id": trip_id,
+                "route_id": route_id,
+                "route_long_name": route_long_name,
+                "start_time": trip_update.trip.start_time,
+                "stop_time_updates": combined_stops,
+            }
+        )
+    # Sometimes doesnt display on localhost/docs or takes a while
+    # Use logger if testing large routes
+    # logger.info(route_updates)
+    logger.info(time.time() - stime)
     return route_updates
 
 
@@ -228,6 +281,16 @@ async def find_path(
     return await OSMGraph().find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
+
+
+# Endpoint which reinitialises tables in database incase of updated information
+@api.get("/database_setup")
+async def database():
+    process_stop_times_to_db()
+    process_stops_to_db()
+    process_routes_to_db()
+    process_trips_to_db()
+    #calculate_direction()
 
 
 app.add_middleware(
