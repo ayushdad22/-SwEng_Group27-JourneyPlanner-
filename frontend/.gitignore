@@ -35,8 +35,12 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# android
+# Android
 .android
+android
+
+# Ios
+ios
 
 app-example
 

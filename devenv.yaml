@@ -2,6 +2,10 @@
 inputs:
   nixpkgs:
     url: github:nixos/nixpkgs/nixos-unstable
+  gradle2nix:
+    url: github:tadfisher/gradle2nix/v2
+  bun2nix:
+    url: github:baileyluTCD/bun2nix
 
   # GTFS source for graphhopper
   gtfs-data:
