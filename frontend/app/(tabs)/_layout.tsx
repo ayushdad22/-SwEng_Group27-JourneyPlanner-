@@ -11,7 +11,6 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  console.log(colorScheme)
 
   return (
     <Tabs
@@ -36,16 +35,30 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
         name="timetable"
         options={{
           title: 'Timetable',
+          tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="GoogleMapSearch"
+        options={{
+          href: null,
+          tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="explore"
+        options={{
+          href: null,
+          tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="History"
+        options={{
+          href: null,
           tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,
         }}
       />

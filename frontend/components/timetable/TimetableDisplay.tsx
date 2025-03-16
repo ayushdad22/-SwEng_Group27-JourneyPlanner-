@@ -1,70 +1,112 @@
 import React, { Component, ReactComponentElement, SetStateAction, useEffect, useState } from "react";
 import { ThemedView } from "../ThemedView";
 import { ThemedText } from "../ThemedText";
-import { Button, Card, H1, H2, H3, ProgressIndicator, Separator, Spinner, XStack } from "tamagui";
+import { StyleSheet } from "react-native";
+import { Button, Separator, Spinner } from "tamagui";
 import { Route } from "./BoxOfRoutes";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { ScrollView } from "tamagui";
-import { ActivityIndicator } from "react-native";
+import { ActivityIndicator, TouchableOpacity } from "react-native";
 import { RouteDisplay } from "./RouteDisplay";
 import { IconSymbol } from "../ui/IconSymbol";
+import TimeTable, { addRecent, addToStore, isFav, removeFromStore, toggleFav } from "@/app/(tabs)/timetable";
 
-export function TimetableDisplay({ route, setRoute }: { route: Route, setRoute: Function }) {
+export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | null, setRouteNo: Function }) {
 
-    let color = useColorScheme();
+    // let color = useColorScheme();
+    let color = 'light'
     color = color == 'light' ? 'light' : 'dark';
 
     const [loading, setLoading] = useState(true);
-    const [data, setData] = useState<Timetable>();
+    const [timetable, setTimetable] = useState<Timetable>({} as Timetable);
+    const [index, setIndex] = useState(0)
+    const [fav, setFav] = useState(false);
 
-    const getRoute = async () => {
-        try {
-            const req = await fetch('https://api.example.com/timetable/');
-            const res = await req.json();
-            setData(res);
-            setLoading(false);
-        } catch (e) {
-            console.log(e);
-            // alert('There was an error fetching the timetable');
-            setData(dakeFata)
-            setLoading(false)
-        }
-    }
+    useEffect(() => {
+        (async () => {
+            setFav(await isFav(routeNo));
+        })();
+    }, []);
 
     useEffect(() => {
         getRoute();
     })
 
+    const getRoute = async () => {
+        if (!loading) return;
+        try {
+            const res = await fetch(`http://127.0.0.1:8000/api/routes/${routeNo}?direction_id=${0}&current_time=${(new Date()).toISOString()}`
+            );
+            const r = await res.json();
+            console.log(r)
+            const data = formatResponse(r);
+            setTimetable(data);
+            setLoading(false);
+            console.log(data)
+            const routeObj = {
+                name: routeNo as string,
+                type: 'bus',
+                start: data.source,
+                end: data.destination,
+                id: data.id
+            }
+            addRecent(routeObj as Route)
+
+
+        } catch (e) {
+            console.log(e);
+            setRouteNo(null);
+            setLoading(false);
+        }
+    }
+
+
+
+    async function toggleFavourite() {
+        const routeObj = {
+            name: routeNo as string,
+            type: 'bus' as Route['type'],
+            start: timetable.source,
+            end: timetable.destination,
+            id: timetable.id
+        }
+        setFav(await toggleFav(routeObj))
+    }
+
     return (
-        <ThemedView className="p-2 flex-col justify-between gap-2" style={{ height: '100%' }}>
-            <ThemedView className="flex flex-row justify-between gap-2">
-                <Button onPress={() => setRoute(null)}><MaterialCommunityIcons name="keyboard-backspace" size={28} /></Button>
-                <ThemedText type="subtitle" style={{ marginTop: 'auto' }}>Route Timetable</ThemedText>
-            </ThemedView>
-            <ThemedView className="flex-row gap-2">
-                <ThemedView>
-                    {route.name}
+        <ThemedView style={{ flex: 1, height: '100%', paddingHorizontal: 10, paddingTop: 10, flexDirection: 'column', gap: 10 }}>
+            <ThemedView style={styles.topBar}>
+                <ThemedView className="flex-row gap-2">
+                    <Button onPress={() => setRouteNo(null)}><MaterialCommunityIcons name="keyboard-backspace" size={28} /></Button>
+                    <ThemedText type="subtitle" style={{ marginTop: 8 }}>Route Timetable</ThemedText>
                 </ThemedView>
-                <Separator vertical={true} />
-                <ThemedView>
-                    {route.start} &gt;&gt; {route.end}
-                </ThemedView>
+                <TouchableOpacity style={styles.favourite} onPress={toggleFavourite}>
+                    <MaterialCommunityIcons name={fav ? "heart" : "heart-outline"} size={28} color={color} />
+                </TouchableOpacity>
             </ThemedView>
+            {loading ? <></> :
+                <ThemedView className="flex-row gap-2" >
+                    <ThemedView>
+                        <ThemedText style={styles.title}>{routeNo}</ThemedText>
+                    </ThemedView>
+                    <ThemedView>
+                        <ThemedText style={styles.title}>{timetable.name}</ThemedText>
+                    </ThemedView>
+                </ThemedView>}
             <Separator />
-            <ScrollView style={{ flexGrow: 1, }} showsVerticalScrollIndicator={false}>
-                    {loading ?
-                        <ThemedView style={{ padding: 128 }}>
-                            <Spinner />                   </ThemedView>
-                        : <RouteDisplay route={data} />
-                    }
+            <ScrollView showsVerticalScrollIndicator={false}>
+                {loading ?
+                    <ThemedView style={{ padding: 128 }}>
+                        <Spinner />                   </ThemedView>
+                    : <RouteDisplay trip={timetable.trips[index]} />
+                }
             </ScrollView>
             <ThemedView className="flex-row" style={{ width: '100%', justifyContent: 'space-between' }}>
-                <MaterialCommunityIcons name="chevron-double-left" size={32} color={color} id='pp' />
-                <MaterialCommunityIcons name="chevron-left" size={32} color={color} id='p' />
-                <MaterialCommunityIcons name="chevron-right" size={32} color={color} id='f' />
-                <MaterialCommunityIcons name="chevron-double-right" size={32} color={color} id='ff' />
-
+                <MaterialCommunityIcons onPress={() => changeTimetable('pp', timetable, index, setIndex)} name="chevron-double-left" size={32} color={color} />
+                <MaterialCommunityIcons onPress={() => changeTimetable('p', timetable, index, setIndex)} name="chevron-left" size={32} color={color} />
+                <MaterialCommunityIcons onPress={() => changeTimetable('f', timetable, index, setIndex)} name="chevron-right" size={32} color={color} />
+                <MaterialCommunityIcons onPress={() => changeTimetable('ff', timetable, index, setIndex)} name="chevron-double-right" size={32} color={color} />
             </ThemedView>
         </ThemedView>
     )
@@ -72,56 +114,145 @@ export function TimetableDisplay({ route, setRoute }: { route: Route, setRoute: 
 
 
 
+const changeTimetable = (direction: 'pp' | 'p' | 'f' | 'ff', timetable: Timetable, index: number, setIndex: Function) => {
+    switch (direction) {
+        case 'pp':
+            setIndex(0);
+            break;
+        case 'p':
+            if (index == 0) break;
+            setIndex(index - 1);
+            break;
+        case 'f':
+            if (index == timetable.trips.length - 1) break;
+            setIndex(index + 1)
+            break;
+        case 'ff':
+            setIndex(timetable.trips.length - 1)
+            break;
+    }
+}
+
+const styles = StyleSheet.create({
+    routeWrapper: {
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    routeName: {
+        flexGrow: 1,
+        flex: 1,
+        flexDirection: 'row',
+        padding: 10,
+        gap: 10,
+    },
+    favourite: {
+        flexGrow: 0,
+        marginTop: 8
+    },
+    title: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        minWidth: 50
+    },
+    topBar: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    }
+})
+
 export type Timetable = {
-    stops: Array<Stop>,
-    name: string
-} | undefined;
+    name: string,
+    source: string,
+    destination: string,
+    id: string,
+    trips: Trip[]
+}
+
+export type Trip = {
+    startTime: Date,
+    id: string,
+    stops: Stop[],
+}
+
 export type Stop = {
     name: string,
-    stopNo: string,
-    boardingAt: string
+    delay: number,
+    expectedTime: Date,
+    relationship: string,
+    id: string,
+    seq: number,
+    lat: number,
+    long: number
 }
 
-const dakeFata: Timetable = {
-    name: '133',
-    stops: [
-        { "stopNo": "135561", "name": "Colley Row, Wicklow", "boardingAt": "16:00" },
-        { "stopNo": "106061", "name": "Convent Road, Wicklow", "boardingAt": "16:02" },
-        { "stopNo": "110611", "name": "Rosehill, Ballynerrin", "boardingAt": "16:04" },
-        { "stopNo": "135551", "name": "Grand Hotel, Wicklow", "boardingAt": "16:10" },
-        { "stopNo": "106081", "name": "Tesco Wicklow, Wicklow", "boardingAt": "16:14" },
-        { "stopNo": "110671", "name": "Wicklow Primary HC, Knockrobin (Wicklow)", "boardingAt": "16:16" },
-        { "stopNo": "110631", "name": "Knockrobin, Knockrobin (Wicklow)", "boardingAt": "16:17" },
-        { "stopNo": "106091", "name": "Rathnew, Rathnew", "boardingAt": "16:19" },
-        { "stopNo": "110641", "name": "Rathnew North, Rathnew", "boardingAt": "16:20" },
-        { "stopNo": "106141", "name": "Ashford, Ashford", "boardingAt": "16:24" },
-        { "stopNo": "106151", "name": "Ashford, Ashford", "boardingAt": "16:26" },
-        { "stopNo": "106161", "name": "Rathmore, Kiltimon", "boardingAt": "16:32" },
-        { "stopNo": "4657", "name": "Newcastle Hospital, Newcastle", "boardingAt": "16:35" },
-        { "stopNo": "7279", "name": "Newtown Bsns Ctr, Newcastle", "boardingAt": "16:36" },
-        { "stopNo": "4658", "name": "Springfield Heights, Newtownmountkennedy", "boardingAt": "16:37" },
-        { "stopNo": "4659", "name": "Newtownmountkennedy, Newtownmountkennedy", "boardingAt": "16:39" },
-        { "stopNo": "4660", "name": "Coillte Offices, Newtownmountkennedy", "boardingAt": "16:42" },
-        { "stopNo": "4661", "name": "Garden Village, Newtownmountkennedy", "boardingAt": "16:42" },
-        { "stopNo": "4238", "name": "Footbridge, Kilpedder", "boardingAt": "16:44" },
-        { "stopNo": "4239", "name": "Glenview Park, Kilpedder", "boardingAt": "16:45" },
-        { "stopNo": "4237", "name": "Killickabawn, Kilpedder", "boardingAt": "16:47" },
-        { "stopNo": "106261", "name": "Glenview Hotel, Kilmurray South", "boardingAt": "16:50" },
-        { "stopNo": "106271", "name": "Kilmurry, Kilmurray North", "boardingAt": "16:51" },
-        { "stopNo": "4533", "name": "Kilmacanogue, Kilmacanoge", "boardingAt": "16:53" },
-        { "stopNo": "3143", "name": "Hospital, Loughlinstown", "boardingAt": "17:02" },
-        { "stopNo": "3145", "name": "Willow Court, Carrickmines", "boardingAt": "17:03" },
-        { "stopNo": "5127", "name": "Cabinteely Bypass, Cabinteely", "boardingAt": "17:05" },
-        { "stopNo": "5128", "name": "Clonkeen Road, Cabinteely", "boardingAt": "17:07" },
-        { "stopNo": "2062", "name": "Newtownpark Avenue, Galloping Green", "boardingAt": "17:11" },
-        { "stopNo": "4727", "name": "Laurence Park, Stillorgan", "boardingAt": "17:13" },
-        { "stopNo": "768", "name": "UCD Belfield, Belfield", "boardingAt": "17:18" },
-        { "stopNo": "770", "name": "RTE, Donnybrook", "boardingAt": "17:20" },
-        { "stopNo": "772", "name": "Donnybrook Garage, Donnybrook", "boardingAt": "17:21" },
-        { "stopNo": "909", "name": "Fitzwilliam Place, Dublin City South", "boardingAt": "17:30" },
-        { "stopNo": "135331", "name": "Dawson Street, Dublin City South", "boardingAt": "17:34" },
-        { "stopNo": "100111", "name": "Westland Row, Dublin City South", "boardingAt": "17:39" },
-        { "stopNo": "135001", "name": "Busáras, Dublin Busaras", "boardingAt": "17:45" }
-
-    ]
+type ApiReturn = {
+    destination: string,
+    direction_id: string,
+    route_id: string,
+    route_long_name: string,
+    trips: {
+        start_time: string,
+        trip_id: string,
+        stops: {
+            arrival_delay: number,
+            arrival_time: string,
+            common_name: string,
+            depature_delay: number,
+            depature_time: string,
+            latitude: number,
+            longitude: number,
+            schedule_relationship: string,
+            stop_id: string,
+            stop_sequence: number
+        }[]
+    }[],
 }
+
+const formatResponse = (data: ApiReturn): Timetable => {
+    try {
+        let ret: Timetable = {} as Timetable;
+        ret.name = data.route_long_name;
+        ret.id = data.route_id;
+        ret.source = data.trips[0].stops[0].common_name;
+        ret.destination = data.trips[0].stops[data.trips[0].stops.length - 1].common_name;
+        ret.trips = data.trips.map(trip => {
+            const stops = trip.stops.map(stop => {
+                const arrivalTime = stop.arrival_time.split(':');
+                const hh = parseInt(arrivalTime[0]);
+                const mm = parseInt(arrivalTime[1]);
+                const ss = parseInt(arrivalTime[2]);
+                const date = new Date();
+                const startTimeObj = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
+                return {
+                    name: stop.common_name,
+                    delay: stop.arrival_delay,
+                    expectedTime: startTimeObj,
+                    relationship: stop.schedule_relationship.toString(),
+                    id: stop.stop_id,
+                    seq: stop.stop_sequence,
+                    lat: stop.latitude,
+                    long: stop.longitude
+                }
+            })
+            const startTime = trip.start_time.split(':');
+            const hh = parseInt(startTime[0]);
+            const mm = parseInt(startTime[1]);
+            const ss = parseInt(startTime[2]);
+            const date = new Date();
+            const startTimeObj = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
+
+            return {
+                startTime: startTimeObj,
+                id: trip.trip_id,
+                stops
+            }
+        })
+        return ret;
+    } catch (e) {
+        console.log(e);
+        return {} as Timetable;
+    }
+}
+

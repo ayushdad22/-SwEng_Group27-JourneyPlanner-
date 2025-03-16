@@ -1,35 +1,87 @@
-// components/History.tsx
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+"use client"
+
+import React from "react"
+import { useState } from "react"
+import { View, Text, StyleSheet, TouchableOpacity, Platform, Animated } from "react-native"
 
 export interface HistoryItem {
-  id: number;
-  title: string;
-  timeRange: string;
-  duration: string;
+  id: number
+  title: string
+  timeRange: string
+  duration: string
 }
 
 interface HistoryProps {
-  items: HistoryItem[];
+  items: HistoryItem[]
+}
+
+const HistoryItemComponent = ({
+  item,
+  index,
+  itemsLength,
+}: { item: HistoryItem; index: number; itemsLength: number }) => {
+  const [isHovered, setIsHovered] = useState(false)
+  const [opacity] = useState(new Animated.Value(0))
+
+  const hoverHandlers =
+    Platform.OS === "web"
+      ? {
+          onMouseEnter: () => {
+            setIsHovered(true)
+            Animated.timing(opacity, {
+              toValue: 1,
+              duration: 150,
+              useNativeDriver: false,
+            }).start()
+          },
+          onMouseLeave: () => {
+            setIsHovered(false)
+            Animated.timing(opacity, {
+              toValue: 0,
+              duration: 150,
+              useNativeDriver: false,
+            }).start()
+          },
+        }
+      : {}
+
+  return (
+    <View key={item.id} style={styles.itemContainer}>
+      {Platform.OS === "web" && (
+        <Animated.View
+          style={[
+            styles.hoverBackground,
+            {
+              opacity: opacity,
+            },
+          ]}
+        />
+      )}
+      <TouchableOpacity
+        style={styles.historyItem}
+        onPress={() => console.log(`Selected history item: ${item.title}`)}
+        activeOpacity={0.7}
+        {...hoverHandlers}
+      >
+        <View>
+          <Text style={styles.historyTitle}>{item.title}</Text>
+          <Text style={styles.historyTimeRange}>{item.timeRange}</Text>
+        </View>
+        <Text style={styles.historyDuration}>{item.duration}</Text>
+      </TouchableOpacity>
+      {index !== itemsLength - 1 && <View style={styles.historySeparator} />}
+    </View>
+  )
 }
 
 const History: React.FC<HistoryProps> = ({ items }) => (
   <View style={styles.historyWrapper}>
     <Text style={styles.historyHeader}>History</Text>
     {items.map((item, index) => (
-      <View key={item.id}>
-        <View style={styles.historyItem}>
-          <View>
-            <Text style={styles.historyTitle}>{item.title}</Text>
-            <Text style={styles.historyTimeRange}>{item.timeRange}</Text>
-          </View>
-          <Text style={styles.historyDuration}>{item.duration}</Text>
-        </View>
-        {index !== items.length - 1 && <View style={styles.historySeparator} />}
-      </View>
+      <HistoryItemComponent key={item.id} item={item} index={index} itemsLength={items.length} />
     ))}
   </View>
-);
+)
 
 const styles = StyleSheet.create({
   historyWrapper: { flex: 1 },
@@ -39,11 +91,32 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginBottom: 8,
   },
+  itemContainer: {
+    position: "relative",
+  },
+  hoverBackground: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "#f0f0f0",
+    borderRadius: 8,
+    zIndex: 1,
+  },
   historyItem: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    zIndex: 2,
+    ...(Platform.OS === "web"
+      ? {
+          cursor: "pointer",
+        }
+      : {}),
   },
   historyTitle: { fontSize: 14, fontWeight: "600" },
   historyTimeRange: { fontSize: 12, color: "gray" },
@@ -53,6 +126,6 @@ const styles = StyleSheet.create({
     borderColor: "#ddd",
     marginVertical: 4,
   },
-});
+})
 
-export default History;
+export default History

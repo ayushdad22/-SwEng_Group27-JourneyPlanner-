@@ -1,3 +1,4 @@
+from typing import Optional
 from pydantic import BaseModel as PydanticBaseModel, field_validator
 from google.transit.gtfs_realtime_pb2 import TripUpdate
 
@@ -21,6 +22,7 @@ class StopUpdate(BaseModel):
     arrival_delay: int = 0
     departure_delay: int = 0
     schedule_relationship: ScheduleRelationship
+    direction: Optional[str] = None
 
     @field_validator("schedule_relationship", mode="before")
     @classmethod

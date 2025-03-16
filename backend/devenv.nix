@@ -1,6 +1,16 @@
-{pkgs, ...}: let
-  site = import ../frontend/webDerivation.nix {inherit pkgs;};
+{
+  pkgs,
+  gtfs-data,
+  osm-data,
+  ...
+}: let
+  # site = import ../frontend/webDerivation.nix {inherit pkgs;};
   pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
+
+  graphhopper = pkgs.callPackage ./graphhopper/default.nix {};
+  graphhopper-config = pkgs.callPackage ./graphhopper/config.nix {
+    inherit gtfs-data osm-data;
+  };
 in {
   # Install system packages - ie required programs or openssl, etc
   packages = with pkgs; [
@@ -11,6 +21,8 @@ in {
     zsh
 
     python312Packages.pytest
+
+    graphhopper
   ];
 
   env = {
@@ -34,8 +46,11 @@ in {
         echo "Creating new .env file template. Make sure to fill in the values from your API-keys channel."
 
         run-in-backend cat <<EOF > .env
-        TFI_GTFSR_API_KEY=
+        TFI_GTFSR_SUBSCRIPTION_KEY=
         TFI_GTFSR_URL=https://api.nationaltransport.ie/gtfsr/v2
+
+        GRAPHHOPPER_KEY=
+        GRAPHHOPPER_URL=http://localhost:8989
         EOF
       '';
       description = "Initializes a new .env file template with stubs for all the required keys";
@@ -45,6 +60,7 @@ in {
   # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
+    graphhopper.exec = "${graphhopper}/bin/graphhopper server ${graphhopper-config}";
   };
 
   # Enable a Redis service (if needed for caching, etc.)

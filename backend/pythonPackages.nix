@@ -50,4 +50,5 @@ in
 
       # HTTP Requests
       httpx
+      requests
     ])

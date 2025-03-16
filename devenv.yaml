@@ -1,3 +1,4 @@
+# Unfortunately devenv imports do not inherit inputs hence we must duplicate them here
 inputs:
   nixpkgs:
     url: github:nixos/nixpkgs/nixos-unstable
@@ -5,6 +6,15 @@ inputs:
     url: github:tadfisher/gradle2nix/v2
   bun2nix:
     url: github:baileyluTCD/bun2nix
+
+  # GTFS source for graphhopper
+  gtfs-data:
+    url: file+https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip
+    flake: false
+  # Map data for graphhopper
+  osm-data:
+    url: https://download.geofabrik.de/europe/ireland-and-northern-ireland-240101.osm.pbf
+    flake: false
 
 allowUnfree: true
 
