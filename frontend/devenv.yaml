@@ -1,5 +1,7 @@
 inputs:
   nixpkgs:
     url: github:nixos/nixpkgs/nixos-unstable
+  bun2nix:
+    url: github:baileyluTCD/bun2nix
 
 allowUnfree: true

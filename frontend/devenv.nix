@@ -1,11 +1,18 @@
-{pkgs, ...}: let
+{pkgs, ...} @ inputs: let
+  bun2nix = inputs.bun2nix.defaultPackage.${pkgs.system};
+
   # Install node packages
   nodePackages = with pkgs.nodePackages; [
     prettier
   ];
+
+  systemPackages = with pkgs; [
+    zsh
+    bun2nix.bin
+  ];
 in {
   # Load packages
-  packages = nodePackages ++ [pkgs.zsh];
+  packages = nodePackages ++ systemPackages;
 
   android = {
     enable = true;
@@ -67,6 +74,6 @@ in {
   '';
 
   outputs = {
-    production.web = import ./webDerivation.nix {inherit pkgs;};
+    production.web = pkgs.callPackage ./webDerivation.nix {inherit bun2nix;};
   };
 }
