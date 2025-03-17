@@ -20,6 +20,7 @@ route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
 # Given an ATCO code, finds a stop's name.
 async def atco_to_stop_name(atco):
     cur = _db.cursor()
@@ -303,8 +304,9 @@ def process_trips_to_db():
         # Commit the transaction
         _db.commit()
         print("trips.csv data successfully inserted into the database.")
-       
-# TODO: Fix functionality 
+
+
+# TODO: Fix functionality
 def calculate_direction():
     cursor = _db.cursor()
     # Fetch all trips
@@ -326,21 +328,19 @@ def calculate_direction():
             (trip_id,),
         )
         stops = cursor.fetchall()
-    
+
         if not stops or len(stops) < 2:
             continue  # Skip if no stops or only one stop
-    
+
         first_stop, last_stop = stops[0], stops[-1]
         logger.debug(first_stop, last_stop)
         direction = "south" if first_stop[1] > last_stop[1] else "north"
-    
+
         # Update the trip with the direction
         cursor.execute(
             "UPDATE trip SET direction = ? WHERE trip_id = ?",
             (direction, trip_id),
         )
 
-    # Commit the changes 
+    # Commit the changes
     _db.commit()
-
-    

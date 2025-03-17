@@ -16,6 +16,7 @@ from .router import api
 from .stop_info import StopInfo, StopUpdate
 from .osm_graph.osm_graph import OSMGraph
 from .osm_graph.coord import Coord
+from .graphhopper.routeplanner import get_public_transport_route
 
 app = FastAPI()
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
@@ -99,10 +100,19 @@ async def get_stop(stop_id: str) -> StopInfo:
     cursor = db_conn.cursor()
 
     # Fetch all trip_ids from the trip updates
-    trip_ids = [entity.trip_update.trip.trip_id for entity in trips.entity if entity.HasField("trip_update")]
+    trip_ids = [
+        entity.trip_update.trip.trip_id
+        for entity in trips.entity
+        if entity.HasField("trip_update")
+    ]
 
     # Fetch directions for all trip_ids in a single query
-    cursor.execute("SELECT trip_id, direction FROM trips WHERE trip_id IN ({})".format(",".join("?" * len(trip_ids))), trip_ids)
+    cursor.execute(
+        "SELECT trip_id, direction FROM trips WHERE trip_id IN ({})".format(
+            ",".join("?" * len(trip_ids))
+        ),
+        trip_ids,
+    )
     direction_map = dict(cursor.fetchall())
 
     # Filter trip updates which match stop_id and bind them to our `StopUpdate` class
@@ -110,7 +120,7 @@ async def get_stop(stop_id: str) -> StopInfo:
     for entity in trips.entity:
         if not entity.HasField("trip_update"):
             continue
-        
+
         trip_update = entity.trip_update
         trip_id = trip_update.trip.trip_id
 
@@ -132,7 +142,6 @@ async def get_stop(stop_id: str) -> StopInfo:
                 )
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
-
 
 
 # Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
@@ -281,8 +290,20 @@ async def find_path(
     return await OSMGraph().find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
+    
+    
+@api.get("/journey_planner")
+async def find_path(
+    start_point: str, end_point: str, departure_time: str
+):
+    """
+    # Find Route for Journey Planner via Graphhopper
 
-
+    Find the optimal route between two points (walking, transfers etc) using Graphhopper 
+    """
+    return await get_public_transport_route(start_point, end_point, departure_time)
+    
+    
 # Endpoint which reinitialises tables in database incase of updated information
 @api.get("/database_setup")
 async def database():
@@ -290,7 +311,7 @@ async def database():
     process_stops_to_db()
     process_routes_to_db()
     process_trips_to_db()
-    #calculate_direction()
+    # calculate_direction()
 
 
 app.add_middleware(
