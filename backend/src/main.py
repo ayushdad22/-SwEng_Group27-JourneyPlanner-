@@ -290,20 +290,18 @@ async def find_path(
     return await OSMGraph().find_path(
         Coord(lat=start_lat, lon=start_lon), Coord(lat=goal_lat, lon=goal_lon)
     )
-    
-    
+
+
 @api.get("/journey_planner")
-async def find_path(
-    start_point: str, end_point: str, departure_time: str
-):
+async def find_path(start_point: str, end_point: str, departure_time: str):
     """
     # Find Route for Journey Planner via Graphhopper
 
-    Find the optimal route between two points (walking, transfers etc) using Graphhopper 
+    Find the optimal route between two points (walking, transfers etc) using Graphhopper
     """
     return await get_public_transport_route(start_point, end_point, departure_time)
-    
-    
+
+
 # Endpoint which reinitialises tables in database incase of updated information
 @api.get("/database_setup")
 async def database():
