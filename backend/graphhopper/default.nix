@@ -1,9 +1,10 @@
 {
   fetchFromGitHub,
   stdenv,
-  graalvm-ce,
+  openjdk17_headless,
   maven,
   fetchurl,
+  makeWrapper,
   ...
 }: let
   # Graphhopper source code
@@ -59,9 +60,10 @@ in
 
     inherit src patches;
 
-    buildInputs = [graalvm-ce maven];
+    buildInputs = [makeWrapper openjdk17_headless maven];
 
     buildPhase = ''
+      # Link in maps bundle from npm
       mkdir -p /build/source/web-bundle/target/
       ln -s ${maps-bundle} /build/source/web-bundle/target/graphhopper-graphhopper-maps-bundle-0.0.0-4718098d1db1798841a4d12f1727e8e8f7eab202.tgz
 
@@ -70,17 +72,24 @@ in
         -Dmaven.repo.local=${dependencies}/.m2 \
         -DskipTests \
         -T 1C
-
-      # Compile a native static binary with GraalVM
-      native-image --no-fallback --enable-all-security-services \
-        -H:+UnlockExperimentalVMOptions \
-        -H:Name=${name} \
-        -jar web/target/graphhopper-web-11.0-SNAPSHOT.jar
     '';
 
     # Write out the graphhoper binary
     installPhase = ''
+      # create the bin directory
       mkdir -p $out/bin
-      cp ${name} $out/bin/
+
+      # create a symbolic link for the lib directory
+      ln -s ${dependencies}/.m2 $out/lib
+
+      # copy out the JAR
+      # Maven already setup the classpath to use m2 repository layout
+      # with the prefix of lib/
+      cp web/target/graphhopper-web-11.0-SNAPSHOT.jar $out/
+
+      # create a wrapper that will automatically set the classpath
+      # this should be the paths from the dependency derivation
+      makeWrapper ${openjdk17_headless}/bin/java $out/bin/${name} \
+        --add-flags "-jar $out/graphhopper-web-11.0-SNAPSHOT.jar"
     '';
   }
