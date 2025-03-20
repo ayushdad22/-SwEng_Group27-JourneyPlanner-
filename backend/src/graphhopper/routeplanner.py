@@ -1,11 +1,14 @@
 import httpx
 from datetime import datetime
 
+from ..settings import Settings
+
 
 async def get_public_transport_route(start_point, end_point, departure_time):
-    base_url = "http://localhost:8989"
-    # FIND KEY ON DISCORD
-    key = ""
+    settings = Settings()
+
+    base_url = settings.GRAPHHOPPER_URL
+    key = settings.GRAPHHOPPER_KEY
 
     async with httpx.AsyncClient() as client:
         response = await client.get(

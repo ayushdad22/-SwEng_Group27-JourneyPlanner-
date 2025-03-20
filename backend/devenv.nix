@@ -37,8 +37,11 @@ in {
         echo "Creating new .env file template. Make sure to fill in the values from your API-keys channel."
 
         run-in-backend cat <<EOF > .env
-        TFI_GTFSR_API_KEY=
+        TFI_GTFSR_SUBSCRIPTION_KEY=
         TFI_GTFSR_URL=https://api.nationaltransport.ie/gtfsr/v2
+
+        GRAPHHOPPER_KEY=
+        GRAPHHOPPER_URL=http://localhost:8989
         EOF
       '';
       description = "Initializes a new .env file template with stubs for all the required keys";
