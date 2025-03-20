@@ -1,3 +1,4 @@
+# Build graphhopper from source and link against it's maven dependencies
 {
   fetchFromGitHub,
   stdenv,

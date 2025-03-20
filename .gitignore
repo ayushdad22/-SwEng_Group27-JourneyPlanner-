@@ -15,3 +15,6 @@ __pycache__
 *.pem
 
 local.properties
+
+# OSM Graphs
+.graphs

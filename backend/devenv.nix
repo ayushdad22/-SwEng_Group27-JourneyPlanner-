@@ -1,8 +1,9 @@
 {pkgs, ...}: let
-  site = import ../frontend/webDerivation.nix {inherit pkgs;};
+  # site = import ../frontend/webDerivation.nix {inherit pkgs;};
   pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
 
   graphhopper = pkgs.callPackage ./graphhopper/default.nix {};
+  graphhopper-config = pkgs.callPackage ./graphhopper/config.nix {};
 in {
   # Install system packages - ie required programs or openssl, etc
   packages = with pkgs; [
@@ -47,7 +48,7 @@ in {
   # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
-    graphhopper.exec = "${graphhopper}/bin/graphhopper";
+    graphhopper.exec = "${graphhopper}/bin/graphhopper server ${graphhopper-config}";
   };
 
   # Enable a Redis service (if needed for caching, etc.)
