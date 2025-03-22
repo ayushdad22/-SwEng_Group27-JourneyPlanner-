@@ -1,26 +1,16 @@
+"use client"
+
 import React from "react"
 import { useEffect } from "react"
 import { View, StyleSheet, Platform } from "react-native"
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete"
 import { FontAwesome } from "@expo/vector-icons"
 
-// Update the interface to include the onSearchStateChange prop
 export interface GooglePlacesInputProps {
   onPlaceSelected: (lat: number, lng: number, placeName?: string) => void
-  onSearchStateChange?: (isSearching: boolean) => void
 }
 
-// Add logic to detect when search is active
-const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, onSearchStateChange }) => {
-  // Add this to handle search state changes
-  const handleFocus = () => {
-    if (onSearchStateChange) onSearchStateChange(true)
-  }
-
-  const handleBlur = () => {
-    if (onSearchStateChange) onSearchStateChange(false)
-  }
-
+const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected }) => {
   // Add hover styles for web platform
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -64,7 +54,6 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, 
     }
   }, [])
 
-  // Add these props to the GooglePlacesAutocomplete component
   return (
     <View style={styles.searchWrapper}>
       <FontAwesome name="search" size={20} color="black" style={styles.searchIcon} />
@@ -75,20 +64,7 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, 
           if (details?.geometry?.location) {
             const { lat, lng } = details.geometry.location
             onPlaceSelected(lat, lng, data.description || details.formatted_address)
-            if (onSearchStateChange) onSearchStateChange(false)
           }
-        }}
-        onFail={() => {
-          if (onSearchStateChange) onSearchStateChange(false)
-        }}
-        textInputProps={{
-          onFocus: handleFocus,
-          onBlur: handleBlur,
-          // Add a small delay to prevent flickering when selecting an item
-          onEndEditing: () =>
-            setTimeout(() => {
-              if (onSearchStateChange) onSearchStateChange(false)
-            }, 200),
         }}
         query={{
           key: "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU",
@@ -203,3 +179,4 @@ const styles = StyleSheet.create({
 })
 
 export default GooglePlacesInput
+

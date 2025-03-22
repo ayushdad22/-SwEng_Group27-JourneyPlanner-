@@ -10,7 +10,6 @@ interface RouteInputProps {
   onEndPress?: () => void
   onSwapPress?: () => void
   onPlaceSelected?: (lat: number, lng: number, placeName?: string) => void
-  onSearchStateChange?: (isSearching: boolean) => void
 }
 
 const RouteInput: React.FC<RouteInputProps> = ({
@@ -20,11 +19,10 @@ const RouteInput: React.FC<RouteInputProps> = ({
   onEndPress,
   onSwapPress,
   onPlaceSelected,
-  onSearchStateChange,
 }) => {
   // If onPlaceSelected is provided, show the search input instead
   if (onPlaceSelected) {
-    return <GooglePlacesInput onPlaceSelected={onPlaceSelected} onSearchStateChange={onSearchStateChange} />
+    return <GooglePlacesInput onPlaceSelected={onPlaceSelected} />
   }
 
   // Otherwise show the route input
