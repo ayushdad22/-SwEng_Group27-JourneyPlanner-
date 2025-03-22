@@ -53,7 +53,7 @@ async def get_route_info(route_id):
 
 
 # Returns a dict of the route_id and long name corresponding to given route number
-async def get_route_info(route_short_name: str) -> dict:
+async def get_route_info(route_short_name: str, direction_id: int) -> dict:
     cursor = _db.cursor()
 
     # Query the routes table for the given route_short_name
@@ -68,13 +68,32 @@ async def get_route_info(route_short_name: str) -> dict:
     result = cursor.fetchone()
 
     if result:
-        return {
-            "route_id": result[0],
-            "route_long_name": result[1],
-        }
-    else:
-        # Return None if no matching route is found
-        return None
+        route_id, route_long_name = result
+
+        cursor.execute(
+            """
+            SELECT trip_headsign
+            FROM trips
+            WHERE route_id = ? AND direction_id = ?
+            LIMIT 1
+            """, 
+            (route_id, direction_id)
+        )
+        
+        trip_headsign_result = cursor.fetchone()
+
+        if trip_headsign_result:
+            trip_headsign = trip_headsign_result[0]
+
+            # Use the trip_headsign as the route_long_name for the specified direction
+            return {
+                "route_id": route_id,
+                "route_long_name": route_long_name,
+                "destination": trip_headsign,
+            }
+
+    # Return None if no matching route is found
+    return None
 
 
 # Returns a dict of stop atco codes and their corresponding map locations
