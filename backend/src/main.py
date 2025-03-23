@@ -8,6 +8,7 @@ from .spa import SPAStaticFiles
 from collections import defaultdict
 import logging
 import time
+import json
 from datetime import datetime, timezone
 
 from .settings import Settings
@@ -18,12 +19,18 @@ from .stop_info import StopInfo, StopUpdate
 from .osm_graph.osm_graph import OSMGraph
 from .osm_graph.coord import Coord
 from .graphhopper.routeplanner import get_public_transport_route
+from .connections import redis
 
 app = FastAPI()
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+FAVOURITE_ROUTE_KEY = "favorite_routes"
+FAVOURITE_ROUTE_SET_KEY = "favorite_routes_set"
+RECENT_ROUTE_KEY = "recent_routes"
+RECENT_ROUTE_SET_KEY = "recent_routes_set"
 
 # TODO: these endpoints are temporary ones put in place to allow testing the cache
 # The actual endpoints should isolate exactly what parts of the gtfsr api we plan to use and have nothing else open to querying
@@ -39,7 +46,6 @@ async def health_check():
     Responds simply with '200' to
     see if the server functions correctly
     """
-
     return status.HTTP_200_OK
 
 
@@ -85,7 +91,87 @@ async def get_trips():
 async def get_stop_locations():
     return await get_all_stop_locations()
 
+@api.get("/recent_routes")
+async def get_recent_routes():
+    """Fetch the last 10 recent route searches."""
+    recent_routes = await redis.lrange(RECENT_ROUTE_KEY, 0, 9) # Get all recent routes
+    return [json.loads(route) for route in recent_routes] # Return dicts
 
+
+@api.get("/favourite_routes")
+async def get_favourite_routes():
+    """Fetch the user's favourite routes."""
+    recent_routes = await redis.lrange(FAVOURITE_ROUTE_KEY, 0, 19) # Get all favourite routes
+    return [json.loads(route) for route in recent_routes] # Return dicts
+
+
+@api.post("/recent_routes")
+async def add_recent_route(route: dict):
+    """Add a new route to recent routes (ensure no duplicates)."""
+    # Convert route to JSON string
+    route_json = json.dumps(route)
+
+    # Check if the route already exists in the set
+    route_exists = await redis.sismember(RECENT_ROUTE_SET_KEY, route_json)
+
+    if not route_exists:
+        # Add the route to the set (ensures uniqueness)
+        await redis.sadd(RECENT_ROUTE_SET_KEY, route_json)
+        
+        # Add the route to the front of the list (most recent)
+        await redis.lpush(RECENT_ROUTE_KEY, route_json)
+
+        # Trim the list to a maximum of 10 recent routes
+        await redis.ltrim(RECENT_ROUTE_KEY, 0, 9)
+
+    return {"message": "Route added to recent routes."}
+    
+    
+@api.post("/favourite_routes")
+async def add_favourite_route(route: dict):
+    """Add a new route to recent routes (ensure no duplicates)."""
+    # Convert route to JSON string
+    route_json = json.dumps(route)
+
+    # Check if the route already exists in the set
+    route_exists = await redis.sismember(FAVOURITE_ROUTE_SET_KEY, route_json)
+
+    if not route_exists:
+        # Add the route to the set (ensures uniqueness)
+        await redis.sadd(FAVOURITE_ROUTE_SET_KEY, route_json)
+        
+        # Add the route to the front of the list (most recent)
+        await redis.lpush(FAVOURITE_ROUTE_KEY, route_json)
+
+        # Trim the list to a maximum of 20 favourtie routes
+        await redis.ltrim(FAVOURITE_ROUTE_KEY, 0, 19)
+    
+    return {"message": "Route added to favourites"}
+
+
+@api.delete("/favourite_routes")
+async def remove_favourite_route(route_long_name: str, direction_id: str):
+    """Remove a specific route from the user's favourite routes."""
+    # Fetch all favourite routes
+    favourite_routes = await redis.lrange(FAVOURITE_ROUTE_KEY, 0, -1)
+    
+    # Iterate through the routes to find the one to remove
+    for route_json in favourite_routes:
+        route = json.loads(route_json)
+        
+        if route.get("route_long_name") == route_long_name and route.get("direction_id") == direction_id:
+            # Remove the route from the list
+            await redis.lrem(FAVOURITE_ROUTE_KEY, 0, route_json)
+            
+            # Remove the route from the set (ensures consistency)
+            await redis.srem(FAVOURITE_ROUTE_SET_KEY, route_json)
+            
+            return {"message": "Route removed from favourites."}
+    
+    # If the route is not found
+    return {"message": "Route not found in favourites."}
+
+    
 @api.get("/stops/{stop_id}")
 async def get_stop(stop_id: str) -> StopInfo:
     """
@@ -145,9 +231,9 @@ async def get_stop(stop_id: str) -> StopInfo:
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
 
-# Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
-@api.get("/routes/{route_id}")
-async def get_route_updates(route_id: str, direction_id: str, current_time: str):
+# Endpoint that accepts route_short_name as input and returns all remaining journeys scheduled for that route
+@api.get("/routes/{route_short_name}")
+async def get_route_updates(route_short_name: str, direction_id: str, current_time: str):
     stime = time.time()
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
@@ -160,7 +246,7 @@ async def get_route_updates(route_id: str, direction_id: str, current_time: str)
         return {"error": "Invalid time format. Use ISO 8601 format with 'Z' (ex, YYYY-MM-DDTHH:MM:SSZ)"}
 
     # Get route info (route_id and route_long_name)
-    route_info = await get_route_info(route_id, direction_id)
+    route_info = await get_route_info(route_short_name, direction_id)
     route_id = route_info["route_id"]
     route_long_name = route_info["route_long_name"]
     destination = route_info["destination"]
@@ -278,10 +364,14 @@ async def get_route_updates(route_id: str, direction_id: str, current_time: str)
         "route_id": route_id,
         "route_long_name": route_long_name,
         "destination": destination,
+        "direction_id": direction_id,
         "trip_id": first_trip_id,
         "start_time": stops[0]["departure_time"],  # start_time from the first stop
         "stops": combined_stops,
     }
+    
+    # Add route to recent list
+    await add_recent_route(route_updates)
     
     # Log the results for debugging
     # logger.info(f"Combined stops for trip: {combined_stops}")
