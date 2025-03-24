@@ -325,6 +325,14 @@ def process_trips_to_db():
         print("trips.csv data successfully inserted into the database.")
 
 
+def config_db(_db):
+    cursor = _db.cursor()
+    cursor.execute("PRAGMA journal_mode = WAL;")
+    cursor.execute("PRAGMA cache_size = 10000;") 
+    cursor.execute("PRAGMA temp_store = MEMORY;")
+    cursor.execute("ANALYZE;")
+    
+
 # TODO: Fix functionality
 def calculate_direction():
     cursor = _db.cursor()
