@@ -76,10 +76,10 @@ async def get_route_info(route_short_name: str, direction_id: int) -> dict:
             FROM trips
             WHERE route_id = ? AND direction_id = ?
             LIMIT 1
-            """, 
-            (route_id, direction_id)
+            """,
+            (route_id, direction_id),
         )
-        
+
         trip_headsign_result = cursor.fetchone()
 
         if trip_headsign_result:

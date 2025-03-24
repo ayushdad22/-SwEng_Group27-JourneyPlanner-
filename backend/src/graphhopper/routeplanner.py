@@ -2,18 +2,22 @@ import requests
 from datetime import datetime
 from ..settings import Settings
 
+
 async def get_public_transport_route(start_point, end_point, departure_time):
     settings = Settings()
 
     base_url = settings.GRAPHHOPPER_URL
     key = settings.GRAPHHOPPER_KEY
 
-    response = requests.get(f"{base_url}/route-pt", params={
-        "point": [start_point, end_point],
-        "pt.earliest_departure_time": departure_time,
-        "profile": "pt",
-        "key": key  
-    })
+    response = requests.get(
+        f"{base_url}/route-pt",
+        params={
+            "point": [start_point, end_point],
+            "pt.earliest_departure_time": departure_time,
+            "profile": "pt",
+            "key": key,
+        },
+    )
 
     response = response.json()
 
@@ -84,6 +88,7 @@ async def get_public_transport_route(start_point, end_point, departure_time):
         route_data["legs"].append(leg_info)
 
     return route_data
+
 
 # Example usage
 # start_point = "53.3466407, -6.292033"
