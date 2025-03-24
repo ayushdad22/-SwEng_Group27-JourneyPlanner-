@@ -1,9 +1,16 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  gtfs-data,
+  osm-data,
+  ...
+}: let
   # site = import ../frontend/webDerivation.nix {inherit pkgs;};
   pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
 
   graphhopper = pkgs.callPackage ./graphhopper/default.nix {};
-  graphhopper-config = pkgs.callPackage ./graphhopper/config.nix {};
+  graphhopper-config = pkgs.callPackage ./graphhopper/config.nix {
+    inherit gtfs-data osm-data;
+  };
 in {
   # Install system packages - ie required programs or openssl, etc
   packages = with pkgs; [
