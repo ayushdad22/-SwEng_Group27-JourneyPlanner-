@@ -12,7 +12,9 @@ devenv.local.nix
 __pycache__
 .pytest_cache
 
+# secrets
 *.pem
+.env
 
 local.properties
 
