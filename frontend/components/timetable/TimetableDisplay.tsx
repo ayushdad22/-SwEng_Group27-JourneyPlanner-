@@ -19,8 +19,8 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
     color = color == 'light' ? 'light' : 'dark';
 
     const [loading, setLoading] = useState(true);
-    const [data, setData] = useState<Timetable>({} as Timetable);
-    const [index, setIndex] = useState(0);
+    const [timetable, setTimetable] = useState<Timetable>({} as Timetable);
+    const [index, setIndex] = useState(0)
     const [fav, setFav] = useState(false);
 
     useEffect(() => {
@@ -38,14 +38,12 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
         try {
             const res = await fetch(`http://127.0.0.1:8000/api/routes/${routeNo}?direction_id=${0}&current_time=${(new Date()).toISOString()}`
             );
-            // const res = await fetch('http://127.0.0.1:8000/api/routes/39A');
             const r = await res.json();
+            console.log(r)
             const data = formatResponse(r);
-            setData(data);
+            setTimetable(data);
             setLoading(false);
-
             console.log(data)
-
             const routeObj = {
                 name: routeNo as string,
                 type: 'bus',
@@ -69,15 +67,15 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
         const routeObj = {
             name: routeNo as string,
             type: 'bus' as Route['type'],
-            start: data.source,
-            end: data.destination,
-            id: data.id
+            start: timetable.source,
+            end: timetable.destination,
+            id: timetable.id
         }
         setFav(await toggleFav(routeObj))
     }
 
     return (
-        <ThemedView style={{ flex: 1, height: '100%', paddingHorizontal: 10, paddingTop:10, flexDirection: 'column', gap: 10 }}>
+        <ThemedView style={{ flex: 1, height: '100%', paddingHorizontal: 10, paddingTop: 10, flexDirection: 'column', gap: 10 }}>
             <ThemedView style={styles.topBar}>
                 <ThemedView className="flex-row gap-2">
                     <Button onPress={() => setRouteNo(null)}><MaterialCommunityIcons name="keyboard-backspace" size={28} /></Button>
@@ -93,7 +91,7 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
                         <ThemedText style={styles.title}>{routeNo}</ThemedText>
                     </ThemedView>
                     <ThemedView>
-                        <ThemedText style={styles.title}>{data.name}</ThemedText>
+                        <ThemedText style={styles.title}>{timetable.name}</ThemedText>
                     </ThemedView>
                 </ThemedView>}
             <Separator />
@@ -101,38 +99,38 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
                 {loading ?
                     <ThemedView style={{ padding: 128 }}>
                         <Spinner />                   </ThemedView>
-                    : <RouteDisplay route={data} />
+                    : <RouteDisplay trip={timetable.trips[index]} />
                 }
             </ScrollView>
-            {/* <ThemedView className="flex-row" style={{ width: '100%', justifyContent: 'space-between' }}>
-                <MaterialCommunityIcons onPress={() => changeTimetable('pp', index, setIndex, data)} name="chevron-double-left" size={32} color={color} />
-                <MaterialCommunityIcons onPress={() => changeTimetable('p', index, setIndex, data)} name="chevron-left" size={32} color={color} />
-                <MaterialCommunityIcons onPress={() => changeTimetable('f', index, setIndex, data)} name="chevron-right" size={32} color={color} />
-                <MaterialCommunityIcons onPress={() => changeTimetable('ff', index, setIndex, data)} name="chevron-double-right" size={32} color={color} />
-            </ThemedView> */}
+            <ThemedView className="flex-row" style={{ width: '100%', justifyContent: 'space-between' }}>
+                <MaterialCommunityIcons onPress={() => changeTimetable('pp', timetable, index, setIndex)} name="chevron-double-left" size={32} color={color} />
+                <MaterialCommunityIcons onPress={() => changeTimetable('p', timetable, index, setIndex)} name="chevron-left" size={32} color={color} />
+                <MaterialCommunityIcons onPress={() => changeTimetable('f', timetable, index, setIndex)} name="chevron-right" size={32} color={color} />
+                <MaterialCommunityIcons onPress={() => changeTimetable('ff', timetable, index, setIndex)} name="chevron-double-right" size={32} color={color} />
+            </ThemedView>
         </ThemedView>
     )
 }
 
 
 
-const changeTimetable = (direction: 'pp' | 'p' | 'f' | 'ff', index: number, setIndex: Function, data: Timetable) => {
-    // switch (direction) {
-    //     case 'pp':
-    //         setIndex(0);
-    //         break;
-    //     case 'p':
-    //         if (index == 0) break;
-    //         setIndex(index - 1);
-    //         break;
-    //     case 'f':
-    //         if (index == data.stops.length - 1) break;
-    //         setIndex(index + 1);
-    //         break;
-    //     case 'ff':
-    //         setIndex(data.stops.length - 1);
-    //         break;
-    // }
+const changeTimetable = (direction: 'pp' | 'p' | 'f' | 'ff', timetable: Timetable, index: number, setIndex: Function) => {
+    switch (direction) {
+        case 'pp':
+            setIndex(0);
+            break;
+        case 'p':
+            if (index == 0) break;
+            setIndex(index - 1);
+            break;
+        case 'f':
+            if (index == timetable.trips.length - 1) break;
+            setIndex(index + 1)
+            break;
+        case 'ff':
+            setIndex(timetable.trips.length - 1)
+            break;
+    }
 }
 
 const styles = StyleSheet.create({
@@ -169,7 +167,13 @@ export type Timetable = {
     source: string,
     destination: string,
     id: string,
-    stops: Stop[]
+    trips: Trip[]
+}
+
+export type Trip = {
+    startTime: Date,
+    id: string,
+    stops: Stop[],
 }
 
 export type Stop = {
@@ -188,19 +192,22 @@ type ApiReturn = {
     direction_id: string,
     route_id: string,
     route_long_name: string,
-    start_time: string,
-    stops: {
-        arrival_delay: number,
-        arrival_time: string,
-        common_name: string,
-        depature_delay: number,
-        depature_time: string,
-        latitude: number,
-        longitude: number,
-        schedule_relationship: string,
-        stop_id: string,
-        stop_sequence: number
-    }[]
+    trips: {
+        start_time: string,
+        trip_id: string,
+        stops: {
+            arrival_delay: number,
+            arrival_time: string,
+            common_name: string,
+            depature_delay: number,
+            depature_time: string,
+            latitude: number,
+            longitude: number,
+            schedule_relationship: string,
+            stop_id: string,
+            stop_sequence: number
+        }[]
+    }[],
 }
 
 const formatResponse = (data: ApiReturn): Timetable => {
@@ -208,26 +215,40 @@ const formatResponse = (data: ApiReturn): Timetable => {
         let ret: Timetable = {} as Timetable;
         ret.name = data.route_long_name;
         ret.id = data.route_id;
-        ret.source = data.stops[0].common_name;
-        ret.destination = data.stops[data.stops.length - 1].common_name;
-        ret.stops = data.stops.map(stop => {
-            const arrivalTime = stop.arrival_time.split(':');
-            const hh = parseInt(arrivalTime[0]);
-            const mm = parseInt(arrivalTime[1]);
-            const ss = parseInt(arrivalTime[2]);
+        ret.source = data.trips[0].stops[0].common_name;
+        ret.destination = data.trips[0].stops[data.trips[0].stops.length - 1].common_name;
+        ret.trips = data.trips.map(trip => {
+            const stops = trip.stops.map(stop => {
+                const arrivalTime = stop.arrival_time.split(':');
+                const hh = parseInt(arrivalTime[0]);
+                const mm = parseInt(arrivalTime[1]);
+                const ss = parseInt(arrivalTime[2]);
+                const date = new Date();
+                const startTimeObj = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
+                return {
+                    name: stop.common_name,
+                    delay: stop.arrival_delay,
+                    expectedTime: startTimeObj,
+                    relationship: stop.schedule_relationship.toString(),
+                    id: stop.stop_id,
+                    seq: stop.stop_sequence,
+                    lat: stop.latitude,
+                    long: stop.longitude
+                }
+            })
+            const startTime = trip.start_time.split(':');
+            const hh = parseInt(startTime[0]);
+            const mm = parseInt(startTime[1]);
+            const ss = parseInt(startTime[2]);
             const date = new Date();
-            const expectedTime = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
+            const startTimeObj = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
+
             return {
-                name: stop.common_name,
-                delay: stop.arrival_delay,
-                expectedTime,
-                relationship: stop.schedule_relationship.toString(),
-                id: stop.stop_id,
-                seq: stop.stop_sequence,
-                lat: stop.latitude,
-                long: stop.longitude
+                startTime: startTimeObj,
+                id: trip.trip_id,
+                stops
             }
-        });
+        })
         return ret;
     } catch (e) {
         console.log(e);

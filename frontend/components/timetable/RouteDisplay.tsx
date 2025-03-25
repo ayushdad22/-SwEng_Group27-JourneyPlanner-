@@ -1,21 +1,20 @@
 import { ThemedView } from "../ThemedView";
 import React from "react";
 import { ThemedText } from "../ThemedText";
-import { Stop, Timetable } from "./TimetableDisplay";
+import { Stop, Timetable, Trip } from "./TimetableDisplay";
 import { Circle, View, SizableText, Text } from "tamagui";
 
-export function RouteDisplay({ route }: { route: Timetable }) {
-    if (!route) return <ThemedText>No route selected</ThemedText>
+export function RouteDisplay({ trip }: { trip: Trip }) {
+    if (!trip) return <ThemedText>No route selected</ThemedText>
     return (
         <ThemedView className="flex-col gap-2">
-            {route.stops.map((stop, index) => formatStop(stop, index, route.stops.length))}
+            {trip.stops.map((stop, index) => formatStop(stop, index, trip.stops.length))}
         </ThemedView>
     )
 
 }
 
 const formatStop = (stop: Stop, index: number, length: number) => {
-    console.log(index)
     return (
         <ThemedView key={stop.id} className="flex-row gap-2 p-2" style={{
             height: 48, alignItems: 'center', borderColor: 'black', borderWidth: 0
