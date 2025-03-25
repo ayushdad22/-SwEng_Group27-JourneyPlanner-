@@ -328,10 +328,10 @@ def process_trips_to_db():
 def config_db(_db):
     cursor = _db.cursor()
     cursor.execute("PRAGMA journal_mode = WAL;")
-    cursor.execute("PRAGMA cache_size = 10000;") 
+    cursor.execute("PRAGMA cache_size = 10000;")
     cursor.execute("PRAGMA temp_store = MEMORY;")
     cursor.execute("ANALYZE;")
-    
+
 
 # TODO: Fix functionality
 def calculate_direction():
