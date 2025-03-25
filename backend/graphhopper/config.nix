@@ -7,7 +7,7 @@
   # Fetch the osm data for ireland
   datareader = fetchurl {
     url = "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf";
-    hash = "sha256-s+demXbH/Ew0EujOxb4BT8/cdIfbOy4RfEmxExrmHlw=";
+    hash = "sha256-Qkp3RmDfKiW+DYyy4wRCmxbFY68L0KKVOzWfwwcB8+w=";
   };
 
   # Fetch dublin bus data
