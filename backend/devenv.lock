@@ -3,10 +3,10 @@
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1740397996,
+        "lastModified": 1742659231,
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "74832581642f2a59f0c2a5b74c6ef221080f3c39",
+        "rev": "c651cb04013be972767aaecb3e9a98fc930d080e",
         "type": "github"
       },
       "original": {
@@ -51,6 +51,18 @@
         "type": "github"
       }
     },
+    "gtfs-data": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-TOt/S3BS9Umsurb6gpODqQMfEAAe0bSlC3IiayDRSYs=",
+        "type": "file",
+        "url": "https://transitfeeds.com/p/transport-for-ireland/782/latest/download"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://transitfeeds.com/p/transport-for-ireland/782/latest/download"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1733477122,
@@ -66,6 +78,18 @@
         "type": "github"
       }
     },
+    "osm-data": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-sG2UbPv6Eh8BAqZxOqtUgiwKg8X0SuaYpSn7QPNV8zU=",
+        "type": "file",
+        "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -75,10 +99,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1742300892,
+        "lastModified": 1742649964,
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "ea26a82dda75bee6783baca6894040c8e6599728",
+        "rev": "dcf5072734cb576d2b0c59b2ac44f5050b5eac82",
         "type": "github"
       },
       "original": {
@@ -90,7 +114,9 @@
     "root": {
       "inputs": {
         "devenv": "devenv",
+        "gtfs-data": "gtfs-data",
         "nixpkgs": "nixpkgs",
+        "osm-data": "osm-data",
         "pre-commit-hooks": "pre-commit-hooks"
       }
     }
