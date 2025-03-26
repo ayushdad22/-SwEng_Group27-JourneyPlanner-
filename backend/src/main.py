@@ -515,6 +515,17 @@ async def find_path(start_point: str, end_point: str, departure_time: str):
     # Find Route for Journey Planner via Graphhopper
 
     Find the optimal route between two points (walking, transfers etc) using Graphhopper
+
+    # Example usage
+
+    ```python
+    start_point = "53.3466407, -6.292033"
+    end_point = "53.34717749290408, -6.258690138244106"
+    departure_time = "2025-03-17T17:12:00Z"
+    route_info = get_public_transport_route(start_point, end_point, departure_time)
+    print(route_info)
+    ```
+
     """
     return await get_public_transport_route(start_point, end_point, departure_time)
 

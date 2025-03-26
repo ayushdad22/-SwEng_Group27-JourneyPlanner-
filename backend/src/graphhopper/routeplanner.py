@@ -4,6 +4,17 @@ from ..settings import Settings
 
 
 async def get_public_transport_route(start_point, end_point, departure_time):
+    """
+    # Example usage
+
+    start_point = "53.3466407, -6.292033"
+    end_point = "53.34717749290408, -6.258690138244106"
+    departure_time = "2025-03-17T17:12:00Z"
+
+    route_info = get_public_transport_route(start_point, end_point, departure_time)
+
+    print(route_info)
+    """
     settings = Settings()
 
     base_url = settings.GRAPHHOPPER_URL
@@ -88,11 +99,3 @@ async def get_public_transport_route(start_point, end_point, departure_time):
         route_data["legs"].append(leg_info)
 
     return route_data
-
-
-# Example usage
-# start_point = "53.3466407, -6.292033"
-# end_point = "53.34717749290408, -6.258690138244106"
-# departure_time = "2025-03-17T17:12:00Z"
-# route_info = get_public_transport_route(start_point, end_point, departure_time)
-# print(route_info)
