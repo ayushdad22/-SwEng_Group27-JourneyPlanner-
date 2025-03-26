@@ -4,9 +4,9 @@ inputs:
   
   # GTFS source for graphhopper
   gtfs-data:
-    url: https://transitfeeds.com/p/transport-for-ireland/782/latest/download
+    url: file+https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip
     flake: false
   # Map data for graphhopper
   osm-data:
-    url: https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf
+    url: https://download.geofabrik.de/europe/ireland-and-northern-ireland-240101.osm.pbf
     flake: false

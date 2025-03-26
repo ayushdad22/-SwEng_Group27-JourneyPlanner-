@@ -75,13 +75,13 @@
     "gtfs-data": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-TOt/S3BS9Umsurb6gpODqQMfEAAe0bSlC3IiayDRSYs=",
+        "narHash": "sha256-LOTjYHlM60CpLfT+nC9H68Q40rn6XGL9mQ0xgIMhSXA=",
         "type": "file",
-        "url": "https://transitfeeds.com/p/transport-for-ireland/782/latest/download"
+        "url": "https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://transitfeeds.com/p/transport-for-ireland/782/latest/download"
+        "url": "https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip"
       }
     },
     "nixpkgs": {
@@ -102,13 +102,13 @@
     "osm-data": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-pBKOyXaokTIZaoif+lB8TNV2N1yumqiyQMR832ZJCmU=",
+        "narHash": "sha256-jnSc7eVwcrrV2drn3+uoQ4FjC+C2V+kTsYKypnRzgD4=",
         "type": "file",
-        "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+        "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-240101.osm.pbf"
       },
       "original": {
         "type": "file",
-        "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
+        "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-240101.osm.pbf"
       }
     },
     "root": {
