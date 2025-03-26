@@ -3,10 +3,10 @@
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1742931579,
+        "lastModified": 1742998885,
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "d15c0bd7389fe6e49a8dd487c734ed7cf76cb1fe",
+        "rev": "4e56212b1781ab297b506bfca0085bb0e8ba1cfb",
         "type": "github"
       },
       "original": {
@@ -102,7 +102,7 @@
     "osm-data": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-yCQ1uakpvdvYzAiPklyvrMENLW/nWlNuTQzqHqpVjWI=",
+        "narHash": "sha256-pBKOyXaokTIZaoif+lB8TNV2N1yumqiyQMR832ZJCmU=",
         "type": "file",
         "url": "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
       },
