@@ -65,8 +65,8 @@ in
 
     buildPhase = ''
       # Link in maps bundle from npm
-      mkdir -p /build/source/web-bundle/target/
-      ln -s ${maps-bundle} /build/source/web-bundle/target/graphhopper-graphhopper-maps-bundle-0.0.0-4718098d1db1798841a4d12f1727e8e8f7eab202.tgz
+      mkdir -p ./web-bundle/target/
+      ln -s ${maps-bundle} ./web-bundle/target/graphhopper-graphhopper-maps-bundle-0.0.0-4718098d1db1798841a4d12f1727e8e8f7eab202.tgz
 
       # Compile the application using pre-downloaded dependencies
       mvn package --offline \
