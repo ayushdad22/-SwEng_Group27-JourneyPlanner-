@@ -23,10 +23,9 @@ bun2nix.mkBunDerivation {
     vips
   ];
 
+  # Expo must be invoked with node only
   buildPhase = ''
-    export EXPO_OFFLINE=1
-
-    bun ./node_modules/.bin/expo export -p web
+    node ./node_modules/.bin/expo export -p web
   '';
 
   installPhase = ''
