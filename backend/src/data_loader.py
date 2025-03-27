@@ -1,11 +1,10 @@
 import csv
+import redis
+import base64
 import os
 import sqlite3
 import hashlib
 import logging
-
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
-_db = sqlite3.connect(DB_PATH)
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "transport_data.db")
 _db = sqlite3.connect(DB_PATH)
@@ -42,19 +41,6 @@ async def plate_code_to_atco(stop_code):
     result = res.fetchone()
     result = result[0] if result else None
     return result
-
-
-# Takes in route number as input and returns corresponding code & start/endpoints
-async def get_route_info(route_id):
-    cur = _db.cursor()
-    res = cur.execute(
-        "SELECT DISTINCT route_id, route_long_name FROM routes WHERE route_id = ?",
-        (route_id,),
-    )
-    result = res.fetchone()
-    if result:
-        return {"route_id": result[0], "route_long_name": result[1]}
-    return {"route_id": "Not Found", "route_long_name": "Not Found"}
 
 
 # Returns a dict of the route_id and long name corresponding to given route number
@@ -98,6 +84,7 @@ async def get_all_stop_locations():
         }
     return locations
 
+
 # Loads route data from the routes CSV file and caches it
 async def load_route_data():
     # Check if data is already cached in Redis
@@ -126,41 +113,8 @@ async def load_route_data():
             return mappings
     except FileNotFoundError:
         print(f"Error: The file {route_file_path} was not found.")
-        return {}"""
-    return {}  # TODO
-
-
-# Takes in route number as input and returns corresponding code & start/endpoints
-async def get_route_info(route_id):
-    cur = _db.cursor()
-    res = cur.execute(
-        "SELECT DISTINCT route_id, route_long_name FROM routes WHERE route_id = ?",
-        (route_id,),
-    )
-    result = res.fetchone()
-    if result:
-        return {"route_id": result[0], "route_long_name": result[1]}
-    return {"route_id": "Not Found", "route_long_name": "Not Found"}
-
-
-# Returns a dict of the route_id and long name corresponding to given route number
-async def get_route_info(route_short_name: str, direction_id: int) -> dict:
-    cursor = _db.cursor()
-
-    # Query the routes table for the given route_short_name
-    cursor.execute(
-        """
-        SELECT route_id, route_long_name
-        FROM routes
-        WHERE route_short_name = ?
-        """,
-        (route_short_name,),
-    )
-    result = cursor.fetchone()
-
-    if result:
-        route_id, route_long_name = result
         return {}
+
 
 # DATABASE FUNCTIONS
 
@@ -311,9 +265,9 @@ def process_stops_to_db():
     _db.commit()
     print("NaPTAN.csv data successfully inserted into the database.")
 
-
     print("CSV data successfully inserted into the database.")
-    
+
+
 # Function to process the routes.csv file and insert data into table
 # To be used when NTA updates their information
 def process_routes_to_db():
@@ -479,8 +433,3 @@ def calculate_direction():
 
     # Commit the changes
     _db.commit()
-            if trip_id not in static_trips:
-                static_trips[trip_id] = []
-            static_trips[trip_id].append(stop_info)
-    return static_trips
-        print("trips.csv data successfully inserted into the database.")

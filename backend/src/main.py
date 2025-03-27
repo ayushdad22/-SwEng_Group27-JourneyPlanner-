@@ -236,10 +236,12 @@ async def get_stop(stop_id: str) -> StopInfo:
 
     return StopInfo(stop_id=stop_id, updates=stop_updates)
 
+
 import logging
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
 
 # Endpoint that accepts route_short_name as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_short_name}")
@@ -247,6 +249,8 @@ async def get_route_updates(
     route_short_name: str, direction_id: str, current_time: str
 ):
     stime = time.time()
+
+
 # Endpoint that accepts route_id as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_id}")
 async def get_route_updates(route_id: str) -> list[dict[str, object]]:
@@ -391,8 +395,8 @@ async def get_route_updates(route_id: str) -> list[dict[str, object]]:
         for stop in stops:
             stop_id = stop["stop_id"]
             stop_info = stop_details.get(stop_id, {})
-        seen_stops = set() # Safeguard for duplicate values
-        
+        seen_stops = set()  # Safeguard for duplicate values
+
         for stop in static_stops:
             stop_id, arrival_time, departure_time, stop_sequence = stop
 
@@ -511,6 +515,8 @@ async def get_route_start_times(route_short_name: str, direction_id: str):
         "direction_id": direction_id,
         "start_times": start_times,
     }
+
+
 # Test endpoint. TODO: remove me
 @api.get("/stop_name/{atco}")
 async def get_stop(atco: str) -> str:
