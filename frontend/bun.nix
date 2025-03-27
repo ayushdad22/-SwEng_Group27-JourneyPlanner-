@@ -3978,6 +3978,16 @@
         hash = "sha256-0oUdHtnbfojTZf7d6G7n8dzpKHOziMv3Y52tjE41eR0=";
       };
     };
+    "@react-native-async-storage/async-storage" = {
+      out_path = "@react-native-async-storage/async-storage";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "@react-native-async-storage/async-storage@2.1.2";
+        url = "https://registry.npmjs.org/@react-native-async-storage/async-storage/-/async-storage-2.1.2.tgz";
+        hash = "sha256-3deorBhKe5r9xorMOVDYSEcdX8Q1H8JIdEfTQuxSvlU=";
+      };
+    };
     "@react-native-community/cli" = {
       out_path = "@react-native-community/cli";
       binaries = {
@@ -5913,6 +5923,26 @@
         name = "@types/react@18.3.20";
         url = "https://registry.npmjs.org/@types/react/-/react-18.3.20.tgz";
         hash = "sha256-EaYUNgfAFxpVW5ho8UEF4vLw/KqaWWnuKO5V8z30Vx8=";
+      };
+    };
+    "@types/react-native" = {
+      out_path = "@types/react-native";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "@types/react-native@0.70.19";
+        url = "https://registry.npmjs.org/@types/react-native/-/react-native-0.70.19.tgz";
+        hash = "sha256-4eu4uMO7cd3qHB6y2bBvikY0NGPGlSZ+BzjZ/4qaifs=";
+      };
+    };
+    "@types/react-native-vector-icons" = {
+      out_path = "@types/react-native-vector-icons";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "@types/react-native-vector-icons@6.4.18";
+        url = "https://registry.npmjs.org/@types/react-native-vector-icons/-/react-native-vector-icons-6.4.18.tgz";
+        hash = "sha256-VdFqarXdf1GFnsobwaEIhmwpyURBq06YrEHdT9l4/5U=";
       };
     };
     "@types/react-test-renderer" = {
@@ -10735,6 +10765,16 @@
         hash = "sha256-9pFlX+aiD+lpF5x/eSnRvWL1JBxXb/8G+X5dL4DfNzY=";
       };
     };
+    "is-plain-obj" = {
+      out_path = "is-plain-obj";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "is-plain-obj@2.1.0";
+        url = "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-2.1.0.tgz";
+        hash = "sha256-a2Qj4bGqdCdZS51aadQwqzCdR+1xoxz8AwbytH4HD7U=";
+      };
+    };
     "is-plain-object" = {
       out_path = "is-plain-object";
       binaries = {
@@ -11917,6 +11957,16 @@
         hash = "sha256-303robgVbP/oNgsI8E3hG3jT8x693pC+8KBTpZhIpJs=";
       };
     };
+    "lodash.isequal" = {
+      out_path = "lodash.isequal";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "lodash.isequal@4.5.0";
+        url = "https://registry.npmjs.org/lodash.isequal/-/lodash.isequal-4.5.0.tgz";
+        hash = "sha256-o7U0pVSFyq0MKM5Wd560+uoT08I6VWkertymoLmDQng=";
+      };
+    };
     "lodash.merge" = {
       out_path = "lodash.merge";
       binaries = {
@@ -12099,6 +12149,16 @@
         hash = "sha256-UPFK5s/oNgyyJZuj6TMF4GkDbxMlHWnTy+6eHUd1ygQ=";
       };
     };
+    "lucide-react" = {
+      out_path = "lucide-react";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "lucide-react@0.484.0";
+        url = "https://registry.npmjs.org/lucide-react/-/lucide-react-0.484.0.tgz";
+        hash = "sha256-M5DJoXLUuSADIhbT0CFrejrUH0FiAkhDQBMrY1HIXZI=";
+      };
+    };
     "make-dir" = {
       out_path = "make-dir";
       binaries = {
@@ -12199,6 +12259,16 @@
         name = "memoize-one@5.2.1";
         url = "https://registry.npmjs.org/memoize-one/-/memoize-one-5.2.1.tgz";
         hash = "sha256-L/II2TApGPF+fx9GEy9eic3XhYWw5CTvlfjVWthhpeU=";
+      };
+    };
+    "merge-options" = {
+      out_path = "merge-options";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "merge-options@3.0.4";
+        url = "https://registry.npmjs.org/merge-options/-/merge-options-3.0.4.tgz";
+        hash = "sha256-PeFtPLDctcY608KZnJwGIllG7Aq0ArOJtDbhKkabTys=";
       };
     };
     "merge-stream" = {
@@ -13149,6 +13219,17 @@
         hash = "sha256-kO1S1FdFyOMAmMDEdaCAPe6LfuCVJ4TOtQ14MDacfNs=";
       };
     };
+    "opencollective-postinstall" = {
+      out_path = "opencollective-postinstall";
+      binaries = {
+        "opencollective-postinstall" = "../opencollective-postinstall/index.js";
+      };
+      pkg = fetchurl {
+        name = "opencollective-postinstall@2.0.3";
+        url = "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz";
+        hash = "sha256-hl0CJ6JdH5RO38T6fTLuvY69vXDBrC9kNj5bsW3RvzU=";
+      };
+    };
     "ora" = {
       out_path = "ora";
       binaries = {
@@ -13963,6 +14044,46 @@
         hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
       };
     };
+    "react-native-elements" = {
+      out_path = "react-native-elements";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "react-native-elements@3.4.3";
+        url = "https://registry.npmjs.org/react-native-elements/-/react-native-elements-3.4.3.tgz";
+        hash = "sha256-8p4Q8kzhNMeSsDE7dSBLvR2zNFZiVMXMC/Q60npr6Fg=";
+      };
+    };
+    "react-native-elements/color" = {
+      out_path = "react-native-elements/node_modules/color";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "color@3.2.1";
+        url = "https://registry.npmjs.org/color/-/color-3.2.1.tgz";
+        hash = "sha256-ocDB2F8lAiKLTsx0kS8Uig3CnMok1EThjLrzbyOYSWk=";
+      };
+    };
+    "react-native-elements/color/color-convert" = {
+      out_path = "react-native-elements/node_modules/color/node_modules/color-convert";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "color-convert@1.9.3";
+        url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
+        hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
+      };
+    };
+    "react-native-elements/color/color-convert/color-name" = {
+      out_path = "react-native-elements/node_modules/color/node_modules/color-convert/node_modules/color-name";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "color-name@1.1.3";
+        url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
+        hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
+      };
+    };
     "react-native-gesture-handler" = {
       out_path = "react-native-gesture-handler";
       binaries = {
@@ -14024,6 +14145,16 @@
         hash = "sha256-qfYu6ZEHkX3c8axZA9KVa6ygy8u4WzXJM6aXBrku5wg=";
       };
     };
+    "react-native-ratings" = {
+      out_path = "react-native-ratings";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "react-native-ratings@8.0.4";
+        url = "https://registry.npmjs.org/react-native-ratings/-/react-native-ratings-8.0.4.tgz";
+        hash = "sha256-WDOc8lm/BfyrCWPNjmvrzL0Nl4cdQjMaMvEpiGdx7EI=";
+      };
+    };
     "react-native-reanimated" = {
       out_path = "react-native-reanimated";
       binaries = {
@@ -14052,6 +14183,60 @@
         name = "react-native-screens@4.4.0";
         url = "https://registry.npmjs.org/react-native-screens/-/react-native-screens-4.4.0.tgz";
         hash = "sha256-f89Ss/fpUHMKTPAZtaKEEqsyPxNLnqWvBgefX7RXnbg=";
+      };
+    };
+    "react-native-size-matters" = {
+      out_path = "react-native-size-matters";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "react-native-size-matters@0.3.1";
+        url = "https://registry.npmjs.org/react-native-size-matters/-/react-native-size-matters-0.3.1.tgz";
+        hash = "sha256-HmqbJej/84LeH1vHGTNNimttHAhbeKrR3/24PCNUAsQ=";
+      };
+    };
+    "react-native-vector-icons" = {
+      out_path = "react-native-vector-icons";
+      binaries = {
+        "fa-upgrade.sh" = "../react-native-vector-icons/bin/fa-upgrade.sh";
+        "fa5-upgrade" = "../react-native-vector-icons/bin/fa5-upgrade.sh";
+        "fa6-upgrade" = "../react-native-vector-icons/bin/fa6-upgrade.sh";
+        "generate-icon" = "../react-native-vector-icons/bin/generate-icon.js";
+      };
+      pkg = fetchurl {
+        name = "react-native-vector-icons@10.2.0";
+        url = "https://registry.npmjs.org/react-native-vector-icons/-/react-native-vector-icons-10.2.0.tgz";
+        hash = "sha256-tTCw+F2f2x3KXXoeGYqn8LXySFVCR0P6lW3OxIvincg=";
+      };
+    };
+    "react-native-vector-icons/yargs" = {
+      out_path = "react-native-vector-icons/node_modules/yargs";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "yargs@16.2.0";
+        url = "https://registry.npmjs.org/yargs/-/yargs-16.2.0.tgz";
+        hash = "sha256-Rh39FIyoZdrqqsSSLmuP/ZmfgCWJ0M03OjK7Tdx2q/U=";
+      };
+    };
+    "react-native-vector-icons/yargs/cliui" = {
+      out_path = "react-native-vector-icons/node_modules/yargs/node_modules/cliui";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "cliui@7.0.4";
+        url = "https://registry.npmjs.org/cliui/-/cliui-7.0.4.tgz";
+        hash = "sha256-p/SDW4aD6IJqQxPBAi7njx/ZT3eAaZW+Xl5tqspUA7s=";
+      };
+    };
+    "react-native-vector-icons/yargs/yargs-parser" = {
+      out_path = "react-native-vector-icons/node_modules/yargs/node_modules/yargs-parser";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "yargs-parser@20.2.9";
+        url = "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz";
+        hash = "sha256-mUBG8uYEVzsiQl45qSb2D8U/d4AgFE3kYdOytqisEQU=";
       };
     };
     "react-native-web" = {
