@@ -7,10 +7,10 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1743029175,
+        "lastModified": 1743074647,
         "owner": "baileyluTCD",
         "repo": "bun2nix",
-        "rev": "adebff2a08821adc00d9b011353bb23bdcd6b242",
+        "rev": "b23a63c44bba437a37f012e5bcbf0f06bb902f17",
         "type": "github"
       },
       "original": {

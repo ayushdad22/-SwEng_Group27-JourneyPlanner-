@@ -13,7 +13,8 @@
         "googleMapsApiKey": "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU"
       },
       "supportsTablet": true,
-      "userInterfaceStyle": "light"
+      "userInterfaceStyle": "light",
+      "bundleIdentifier": "com.baileylu.frontend"
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +25,8 @@
         "googleMaps": {
           "apiKey": "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU"
         }
-      }
+      },
+      "package": "com.baileylu.frontend"
     },
     "web": {
       "bundler": "metro",

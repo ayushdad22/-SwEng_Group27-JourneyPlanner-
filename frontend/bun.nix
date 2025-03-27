@@ -12,9 +12,9 @@
   # Set of Bun packages to install
   packages = {
     "@0no-co/graphql.web" = fetchurl {
-      name = "@0no-co/graphql.web@1.0.13";
-      url = "https://registry.npmjs.org/@0no-co/graphql.web/-/graphql.web-1.0.13.tgz";
-      hash = "sha256-0eCo5+uV8ZwT2oQBzZ/nuxtUAwx+RjlEv9nv7WTxI8s=";
+      name = "@0no-co/graphql.web@1.1.2";
+      url = "https://registry.npmjs.org/@0no-co/graphql.web/-/graphql.web-1.1.2.tgz";
+      hash = "sha256-6Nxc00bvJdHYCWZ7ohXvfLiSqMgwyWwflhQ+ZxhBNAI=";
     };
     "@alloc/quick-lru" = fetchurl {
       name = "@alloc/quick-lru@5.2.0";
@@ -37,14 +37,14 @@
       hash = "sha256-5A8dnQHh6klLTPAk5jJcknxVtTjuIKEvVNpB17ZnIe8=";
     };
     "@babel/core" = fetchurl {
-      name = "@babel/core@7.26.9";
-      url = "https://registry.npmjs.org/@babel/core/-/core-7.26.9.tgz";
-      hash = "sha256-OdfU2KXVjS9wk7R0PznJ83xnK7D9TC/oZ5xC9Xtvjzk=";
+      name = "@babel/core@7.26.10";
+      url = "https://registry.npmjs.org/@babel/core/-/core-7.26.10.tgz";
+      hash = "sha256-A95fvdk58Cr9FZeX9IjVaZUlD1lqQs6gRot4TI1/s1E=";
     };
     "@babel/generator" = fetchurl {
-      name = "@babel/generator@7.26.9";
-      url = "https://registry.npmjs.org/@babel/generator/-/generator-7.26.9.tgz";
-      hash = "sha256-v/C+wmJ6lP1KWjT++XOnLviuWDs8vZPxugOqqAsgrU8=";
+      name = "@babel/generator@7.27.0";
+      url = "https://registry.npmjs.org/@babel/generator/-/generator-7.27.0.tgz";
+      hash = "sha256-KtaB+r6aPMMgfwxjapsZK9uwszBIqSWhTN1O6+yUAAE=";
     };
     "@babel/helper-annotate-as-pure" = fetchurl {
       name = "@babel/helper-annotate-as-pure@7.25.9";
@@ -52,24 +52,24 @@
       hash = "sha256-3vsY0R15pZAt9/Dec77wCflcR06wss2iN1TDXje8fBc=";
     };
     "@babel/helper-compilation-targets" = fetchurl {
-      name = "@babel/helper-compilation-targets@7.26.5";
-      url = "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.26.5.tgz";
-      hash = "sha256-BrTyhQb4YhSdLFqoaXlXKFr/BrYTDqqoZgQ3ueaSwjk=";
+      name = "@babel/helper-compilation-targets@7.27.0";
+      url = "https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.27.0.tgz";
+      hash = "sha256-gYd7fobGXW6jIqQ5iQrCzHgTAq0P69f/teZxw62hcA8=";
     };
     "@babel/helper-create-class-features-plugin" = fetchurl {
-      name = "@babel/helper-create-class-features-plugin@7.25.9";
-      url = "https://registry.npmjs.org/@babel/helper-create-class-features-plugin/-/helper-create-class-features-plugin-7.25.9.tgz";
-      hash = "sha256-enecLlrtOXv1D+nkurjR3twamInWb+fXpsbkviovVGc=";
+      name = "@babel/helper-create-class-features-plugin@7.27.0";
+      url = "https://registry.npmjs.org/@babel/helper-create-class-features-plugin/-/helper-create-class-features-plugin-7.27.0.tgz";
+      hash = "sha256-ILTUFDkgKVBLuYAwIuVypQ775iNgHr3XXhZlLGsRmak=";
     };
     "@babel/helper-create-regexp-features-plugin" = fetchurl {
-      name = "@babel/helper-create-regexp-features-plugin@7.26.3";
-      url = "https://registry.npmjs.org/@babel/helper-create-regexp-features-plugin/-/helper-create-regexp-features-plugin-7.26.3.tgz";
-      hash = "sha256-iHa1X6Lq/74unINDIf+PfU9ynfOTOPb4Xb7WUfFS1AA=";
+      name = "@babel/helper-create-regexp-features-plugin@7.27.0";
+      url = "https://registry.npmjs.org/@babel/helper-create-regexp-features-plugin/-/helper-create-regexp-features-plugin-7.27.0.tgz";
+      hash = "sha256-Djcyd6LNOXqQ1VRXwbx24Ru3p6eOQTjFEXTuH0ZHZnU=";
     };
     "@babel/helper-define-polyfill-provider" = fetchurl {
-      name = "@babel/helper-define-polyfill-provider@0.6.3";
-      url = "https://registry.npmjs.org/@babel/helper-define-polyfill-provider/-/helper-define-polyfill-provider-0.6.3.tgz";
-      hash = "sha256-t//xZUHfZGkdKNRr2hrpElM9XoEYk+7MHIAtHiRLQhE=";
+      name = "@babel/helper-define-polyfill-provider@0.6.4";
+      url = "https://registry.npmjs.org/@babel/helper-define-polyfill-provider/-/helper-define-polyfill-provider-0.6.4.tgz";
+      hash = "sha256-8Cn1TaRojSV4TJFgq90rkpHW+TkUvSSy2vqeOWGIsRs=";
     };
     "@babel/helper-member-expression-to-functions" = fetchurl {
       name = "@babel/helper-member-expression-to-functions@7.25.9";
@@ -132,9 +132,9 @@
       hash = "sha256-MEr9YEIZt0zqZ692RHCILfaRGaNFoWOYjeJccHM9xLs=";
     };
     "@babel/helpers" = fetchurl {
-      name = "@babel/helpers@7.26.9";
-      url = "https://registry.npmjs.org/@babel/helpers/-/helpers-7.26.9.tgz";
-      hash = "sha256-nMMre7axmF4guzcP6v9v3LYPGiYggsrPgX829H8rtKk=";
+      name = "@babel/helpers@7.27.0";
+      url = "https://registry.npmjs.org/@babel/helpers/-/helpers-7.27.0.tgz";
+      hash = "sha256-K5l8TLtMqs2qBdcqGPxGwjBUy2evvwwN2iiKCWWCrRY=";
     };
     "@babel/highlight" = fetchurl {
       name = "@babel/highlight@7.25.9";
@@ -177,9 +177,9 @@
       hash = "sha256-7UtxMiDcIq4C0GPCECJe4idKeQXJzX2wQbpu9RGp4Oo=";
     };
     "@babel/parser" = fetchurl {
-      name = "@babel/parser@7.26.9";
-      url = "https://registry.npmjs.org/@babel/parser/-/parser-7.26.9.tgz";
-      hash = "sha256-o/Efyc5qQhwWwyl1J4x7Gy9NYALysaCorqmUJ9HZzzU=";
+      name = "@babel/parser@7.27.0";
+      url = "https://registry.npmjs.org/@babel/parser/-/parser-7.27.0.tgz";
+      hash = "sha256-19mRauKkCwUpsquFAgzBEZtddlkSmQ66q4W/muzkL28=";
     };
     "@babel/plugin-bugfix-firefox-class-in-computed-class-key" = fetchurl {
       name = "@babel/plugin-bugfix-firefox-class-in-computed-class-key@7.25.9";
@@ -372,9 +372,9 @@
       hash = "sha256-sxzhQ501VVVmrlIktWUlnyz9w4szXB6TcdPYUnf9XlU=";
     };
     "@babel/plugin-transform-block-scoping" = fetchurl {
-      name = "@babel/plugin-transform-block-scoping@7.25.9";
-      url = "https://registry.npmjs.org/@babel/plugin-transform-block-scoping/-/plugin-transform-block-scoping-7.25.9.tgz";
-      hash = "sha256-bMkzUwHARSCH59kN3BZCV3DLXSIQIJ8eNSsRBVyQaqM=";
+      name = "@babel/plugin-transform-block-scoping@7.27.0";
+      url = "https://registry.npmjs.org/@babel/plugin-transform-block-scoping/-/plugin-transform-block-scoping-7.27.0.tgz";
+      hash = "sha256-SUWmr1kLz9IIKRq8GMH2syV7G7Cphkq0cns6jq2lqe0=";
     };
     "@babel/plugin-transform-class-properties" = fetchurl {
       name = "@babel/plugin-transform-class-properties@7.25.9";
@@ -437,9 +437,9 @@
       hash = "sha256-ieGPmO+1ptq/BlkVqF9mSUrRCzy2gPYODDYmL80IwYg=";
     };
     "@babel/plugin-transform-for-of" = fetchurl {
-      name = "@babel/plugin-transform-for-of@7.25.9";
-      url = "https://registry.npmjs.org/@babel/plugin-transform-for-of/-/plugin-transform-for-of-7.25.9.tgz";
-      hash = "sha256-6bELTWXPfNJFIi6VbEkBdEiM9iypthYbLCwS4X2j2mQ=";
+      name = "@babel/plugin-transform-for-of@7.26.9";
+      url = "https://registry.npmjs.org/@babel/plugin-transform-for-of/-/plugin-transform-for-of-7.26.9.tgz";
+      hash = "sha256-FrSzZXVW5OPIG5GPGOvqJjhY/6KqsQE6aL6UsbR94cQ=";
     };
     "@babel/plugin-transform-function-name" = fetchurl {
       name = "@babel/plugin-transform-function-name@7.25.9";
@@ -577,9 +577,9 @@
       hash = "sha256-4olFJVRzdP/Gfd07XXc/8Bp0qZCclBW6bYQvfFH4new=";
     };
     "@babel/plugin-transform-regenerator" = fetchurl {
-      name = "@babel/plugin-transform-regenerator@7.25.9";
-      url = "https://registry.npmjs.org/@babel/plugin-transform-regenerator/-/plugin-transform-regenerator-7.25.9.tgz";
-      hash = "sha256-mZJbpeaSMOnFLlJUxSEpeM1aDJy4W2Yv8OTX2MYZVMc=";
+      name = "@babel/plugin-transform-regenerator@7.27.0";
+      url = "https://registry.npmjs.org/@babel/plugin-transform-regenerator/-/plugin-transform-regenerator-7.27.0.tgz";
+      hash = "sha256-7lmxRKYB6k3BpEkwGo0aI6CKzvTrX5SQkDa9GS0vv5U=";
     };
     "@babel/plugin-transform-regexp-modifiers" = fetchurl {
       name = "@babel/plugin-transform-regexp-modifiers@7.26.0";
@@ -592,14 +592,9 @@
       hash = "sha256-5f1v6A7V66IcsCR044GTc7+oa8lXSNGxdfllwwO5hy4=";
     };
     "@babel/plugin-transform-runtime" = fetchurl {
-      name = "@babel/plugin-transform-runtime@7.26.8";
-      url = "https://registry.npmjs.org/@babel/plugin-transform-runtime/-/plugin-transform-runtime-7.26.8.tgz";
-      hash = "sha256-ZTPNKvQLjs0Wv4kpiQ1ntiqf2G/WZcrpz2L5Dcx173I=";
-    };
-    "@babel/plugin-transform-runtime/babel-plugin-polyfill-corejs3" = fetchurl {
-      name = "babel-plugin-polyfill-corejs3@0.10.6";
-      url = "https://registry.npmjs.org/babel-plugin-polyfill-corejs3/-/babel-plugin-polyfill-corejs3-0.10.6.tgz";
-      hash = "sha256-hP/8o/AfxPIxUjx77GIMK2I7Zd1VqqMoT0FPwNcZAdE=";
+      name = "@babel/plugin-transform-runtime@7.26.10";
+      url = "https://registry.npmjs.org/@babel/plugin-transform-runtime/-/plugin-transform-runtime-7.26.10.tgz";
+      hash = "sha256-PzBRtyAxTMIcClNVuEPWnBZxqwp47Ex9IdaLR9a2knc=";
     };
     "@babel/plugin-transform-shorthand-properties" = fetchurl {
       name = "@babel/plugin-transform-shorthand-properties@7.25.9";
@@ -622,14 +617,14 @@
       hash = "sha256-TuwlP9zqUFx1sj6VKRnrWF6d5d7DNsJxOJh2El2Kuqw=";
     };
     "@babel/plugin-transform-typeof-symbol" = fetchurl {
-      name = "@babel/plugin-transform-typeof-symbol@7.26.7";
-      url = "https://registry.npmjs.org/@babel/plugin-transform-typeof-symbol/-/plugin-transform-typeof-symbol-7.26.7.tgz";
-      hash = "sha256-dorkqSZDu0F8fouOBc14GG2NV5+hvZVzm8mVfCFyKcU=";
+      name = "@babel/plugin-transform-typeof-symbol@7.27.0";
+      url = "https://registry.npmjs.org/@babel/plugin-transform-typeof-symbol/-/plugin-transform-typeof-symbol-7.27.0.tgz";
+      hash = "sha256-Hjm/abUKD01AxvxyEzm8IwhFkd8/510DTYPeoRoUb3M=";
     };
     "@babel/plugin-transform-typescript" = fetchurl {
-      name = "@babel/plugin-transform-typescript@7.26.8";
-      url = "https://registry.npmjs.org/@babel/plugin-transform-typescript/-/plugin-transform-typescript-7.26.8.tgz";
-      hash = "sha256-xk+AtDDkJgEo3/aJZ085a182HizW5+TRAUvHd2a56tM=";
+      name = "@babel/plugin-transform-typescript@7.27.0";
+      url = "https://registry.npmjs.org/@babel/plugin-transform-typescript/-/plugin-transform-typescript-7.27.0.tgz";
+      hash = "sha256-M6zxzV3vFpXWNUiUne7BTKXZEokAJ5ObHGGOUccwDbE=";
     };
     "@babel/plugin-transform-unicode-escapes" = fetchurl {
       name = "@babel/plugin-transform-unicode-escapes@7.25.9";
@@ -652,9 +647,9 @@
       hash = "sha256-K6B7UfuRTi7baSzLJ1ETBFzdWgXX+QmerBQ6fugzSFU=";
     };
     "@babel/preset-env" = fetchurl {
-      name = "@babel/preset-env@7.26.8";
-      url = "https://registry.npmjs.org/@babel/preset-env/-/preset-env-7.26.8.tgz";
-      hash = "sha256-m5ffI09GviRYZyi5blOAUyjMfpyQQ2+0imet+u8Ts5A=";
+      name = "@babel/preset-env@7.26.9";
+      url = "https://registry.npmjs.org/@babel/preset-env/-/preset-env-7.26.9.tgz";
+      hash = "sha256-uGA/zU+NuhNP2EtEI9F3atP9z5mRkjH8yHzBfvAJpBg=";
     };
     "@babel/preset-flow" = fetchurl {
       name = "@babel/preset-flow@7.25.9";
@@ -672,9 +667,9 @@
       hash = "sha256-jA/UKha3yDHz6ojvpxIP/yDy9aJmwy3qOZnJ6vZ1cz0=";
     };
     "@babel/preset-typescript" = fetchurl {
-      name = "@babel/preset-typescript@7.26.0";
-      url = "https://registry.npmjs.org/@babel/preset-typescript/-/preset-typescript-7.26.0.tgz";
-      hash = "sha256-Ox1zViQhFCTyvsMhmMUivlh6kkVzeUnakr2sqi1S8WQ=";
+      name = "@babel/preset-typescript@7.27.0";
+      url = "https://registry.npmjs.org/@babel/preset-typescript/-/preset-typescript-7.27.0.tgz";
+      hash = "sha256-hW/ASQd8pFxaOEhTYA52QImaVmfdcOjgWcS663DuA8s=";
     };
     "@babel/register" = fetchurl {
       name = "@babel/register@7.25.9";
@@ -697,9 +692,9 @@
       hash = "sha256-5Ug3TbxImN3PNJvelmiFrIeUm+If0EzQlvU/7wzmVfk=";
     };
     "@babel/runtime" = fetchurl {
-      name = "@babel/runtime@7.26.7";
-      url = "https://registry.npmjs.org/@babel/runtime/-/runtime-7.26.7.tgz";
-      hash = "sha256-hE+2HbPpDJvxkMM5xXEds71ir26W0CuX+xY/e4l7bqw=";
+      name = "@babel/runtime@7.27.0";
+      url = "https://registry.npmjs.org/@babel/runtime/-/runtime-7.27.0.tgz";
+      hash = "sha256-chDzUNsC+nfHavJfuAWXwx0R5fF8TOIJzNmBGs7djII=";
     };
     "@babel/runtime/regenerator-runtime" = fetchurl {
       name = "regenerator-runtime@0.14.1";
@@ -707,29 +702,39 @@
       hash = "sha256-fo3zj7IF7WaMs42dmxVLo+oUeGsEgMIfJvOpW5BJfCA=";
     };
     "@babel/template" = fetchurl {
-      name = "@babel/template@7.26.9";
-      url = "https://registry.npmjs.org/@babel/template/-/template-7.26.9.tgz";
-      hash = "sha256-aF/9hkgG8L+8GBYGRMzpclC3Li8QvxtbdHZduGyKShc=";
+      name = "@babel/template@7.27.0";
+      url = "https://registry.npmjs.org/@babel/template/-/template-7.27.0.tgz";
+      hash = "sha256-WIVGU45+uQ2wydVVjvZOjaQqMOE7FjittG/21L0zvuM=";
     };
     "@babel/traverse" = fetchurl {
-      name = "@babel/traverse@7.26.9";
-      url = "https://registry.npmjs.org/@babel/traverse/-/traverse-7.26.9.tgz";
-      hash = "sha256-6ReIkl6JLjjDUK644P3eyKJtVepq7+PgLcj/u60gtMA=";
+      name = "@babel/traverse@7.27.0";
+      url = "https://registry.npmjs.org/@babel/traverse/-/traverse-7.27.0.tgz";
+      hash = "sha256-psVAjeIRCcrMbOOyIUgQM2tGMopRvf6fHe8pmnyf1v8=";
     };
     "@babel/traverse--for-generate-function-map" = fetchurl {
-      name = "@babel/traverse@7.26.8";
-      url = "https://registry.npmjs.org/@babel/traverse/-/traverse-7.26.8.tgz";
-      hash = "sha256-PuRS00AzG7z1z1GKWqeBMkKAtu4DCB0uv8El9IBlvxU=";
+      name = "@babel/traverse@7.27.0";
+      url = "https://registry.npmjs.org/@babel/traverse/-/traverse-7.27.0.tgz";
+      hash = "sha256-psVAjeIRCcrMbOOyIUgQM2tGMopRvf6fHe8pmnyf1v8=";
     };
     "@babel/types" = fetchurl {
-      name = "@babel/types@7.26.9";
-      url = "https://registry.npmjs.org/@babel/types/-/types-7.26.9.tgz";
-      hash = "sha256-zGgO//M+UwEqc4VZ6FmhWyrHJMs1z4/NSLqS9EtsLKY=";
+      name = "@babel/types@7.27.0";
+      url = "https://registry.npmjs.org/@babel/types/-/types-7.27.0.tgz";
+      hash = "sha256-gY2Gf3/ZokPaAGMCQ3vtmElTzBdem1BQsiZTQOLinSM=";
     };
     "@bcoe/v8-coverage" = fetchurl {
       name = "@bcoe/v8-coverage@0.2.3";
       url = "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz";
       hash = "sha256-B5si6Rzrvptti4spKGNnxJLeNXlkbHBdKPxVb9H8jtQ=";
+    };
+    "@cspotcode/source-map-support" = fetchurl {
+      name = "@cspotcode/source-map-support@0.8.1";
+      url = "https://registry.npmjs.org/@cspotcode/source-map-support/-/source-map-support-0.8.1.tgz";
+      hash = "sha256-nRQ7KUGobzyiD7sdZhPDn7dDt+Rc4QCPIvdXScoYpPA=";
+    };
+    "@cspotcode/source-map-support/@jridgewell/trace-mapping" = fetchurl {
+      name = "@jridgewell/trace-mapping@0.3.9";
+      url = "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.9.tgz";
+      hash = "sha256-H+hUdGnFXMoov9Gu15tppnPPUyMzIfkUXVHW6WI39QA=";
     };
     "@egjs/hammerjs" = fetchurl {
       name = "@egjs/hammerjs@2.0.17";
@@ -746,6 +751,11 @@
       url = "https://registry.npmjs.org/@emotion/memoize/-/memoize-0.7.4.tgz";
       hash = "sha256-lwrT/XTzPCZvEv1JIf3lr5hXim2DpJZ1PayTjvO7gBs=";
     };
+    "@expo/apple-utils" = fetchurl {
+      name = "@expo/apple-utils@2.1.11";
+      url = "https://registry.npmjs.org/@expo/apple-utils/-/apple-utils-2.1.11.tgz";
+      hash = "sha256-ztEFe1peSNOGKny/vAZtDBGxLALuOdNnV6Be7lmmU3Q=";
+    };
     "@expo/bunyan" = fetchurl {
       name = "@expo/bunyan@4.0.1";
       url = "https://registry.npmjs.org/@expo/bunyan/-/bunyan-4.0.1.tgz";
@@ -757,19 +767,44 @@
       hash = "sha256-9jBwNkelghxzWlQu3PjSbJiXJO/p2ZEqtvaDah55kko=";
     };
     "@expo/cli" = fetchurl {
-      name = "@expo/cli@0.22.18";
-      url = "https://registry.npmjs.org/@expo/cli/-/cli-0.22.18.tgz";
-      hash = "sha256-nRbasdot0x++1AyEe6ACw0mKdiAOkjd4u8vZWjE9SLw=";
+      name = "@expo/cli@0.22.22";
+      url = "https://registry.npmjs.org/@expo/cli/-/cli-0.22.22.tgz";
+      hash = "sha256-CdS9JyPZ4I6ltIvr6AXDkk2VxKgbzvnNh1L3jjR/5eg=";
+    };
+    "@expo/cli/@expo/config-plugins" = fetchurl {
+      name = "@expo/config-plugins@9.0.17";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.17.tgz";
+      hash = "sha256-6+56bhLdCkEGbFGzIIOfI8CpWbP860by469UCwegsNg=";
+    };
+    "@expo/cli/@expo/env" = fetchurl {
+      name = "@expo/env@0.4.2";
+      url = "https://registry.npmjs.org/@expo/env/-/env-0.4.2.tgz";
+      hash = "sha256-PaRbUAr2jKIiyX9Q7lCX1nBq7HjE33T10SGuUFV2Tb0=";
+    };
+    "@expo/cli/@expo/env/dotenv" = fetchurl {
+      name = "dotenv@16.4.7";
+      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.4.7.tgz";
+      hash = "sha256-/q+jmJEiNcS4Eq9yEoCl3sfdyx5IEuHsj7xuT95LxNA=";
+    };
+    "@expo/cli/@expo/osascript" = fetchurl {
+      name = "@expo/osascript@2.1.6";
+      url = "https://registry.npmjs.org/@expo/osascript/-/osascript-2.1.6.tgz";
+      hash = "sha256-c6oaSeyJ5ShW5yGQI8PvXvaO6R4hm3NhFGBye1nXazk=";
+    };
+    "@expo/cli/@expo/package-manager" = fetchurl {
+      name = "@expo/package-manager@1.7.2";
+      url = "https://registry.npmjs.org/@expo/package-manager/-/package-manager-1.7.2.tgz";
+      hash = "sha256-OzoQ1mFtDaqhINhTQKGlsw9UrMUE+uhn2J4en0/MRHs=";
+    };
+    "@expo/cli/@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.2";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
+      hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
     };
     "@expo/cli/@expo/prebuild-config" = fetchurl {
-      name = "@expo/prebuild-config@8.0.28";
-      url = "https://registry.npmjs.org/@expo/prebuild-config/-/prebuild-config-8.0.28.tgz";
-      hash = "sha256-GPPUEi5zSzGMdgi+VmOiFD3wlZvRw6kulGHHBoO5vFc=";
-    };
-    "@expo/cli/@expo/prebuild-config/@expo/config-types" = fetchurl {
-      name = "@expo/config-types@52.0.5";
-      url = "https://registry.npmjs.org/@expo/config-types/-/config-types-52.0.5.tgz";
-      hash = "sha256-TGty2bETSlzQA4Mi21KJQEiH89hYA1+184iywjhAG2M=";
+      name = "@expo/prebuild-config@8.0.29";
+      url = "https://registry.npmjs.org/@expo/prebuild-config/-/prebuild-config-8.0.29.tgz";
+      hash = "sha256-C0zKyWhhPjvFb8EL5KWb6OAJDZW9vHA3MJYuchzqiV8=";
     };
     "@expo/cli/@expo/prebuild-config/fs-extra" = fetchurl {
       name = "fs-extra@9.1.0";
@@ -786,6 +821,31 @@
       url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
       hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
     };
+    "@expo/cli/@urql/core" = fetchurl {
+      name = "@urql/core@5.1.1";
+      url = "https://registry.npmjs.org/@urql/core/-/core-5.1.1.tgz";
+      hash = "sha256-bdl6Ja92Km7OzxNadIV3YJJm+VWv5G16ilLCZhepJLo=";
+    };
+    "@expo/cli/@urql/exchange-retry" = fetchurl {
+      name = "@urql/exchange-retry@1.3.1";
+      url = "https://registry.npmjs.org/@urql/exchange-retry/-/exchange-retry-1.3.1.tgz";
+      hash = "sha256-nUWuwU1hSqJ+BCM87/AbJTOcOFxcuwVWT5f2Uxr6scE=";
+    };
+    "@expo/cli/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "@expo/cli/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
+    "@expo/cli/form-data" = fetchurl {
+      name = "form-data@3.0.3";
+      url = "https://registry.npmjs.org/form-data/-/form-data-3.0.3.tgz";
+      hash = "sha256-voOVZkVuhfwfnDNO/KmBPJugKoef5gXpTUgFylYiEbQ=";
+    };
     "@expo/cli/glob" = fetchurl {
       name = "glob@10.4.5";
       url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
@@ -796,10 +856,95 @@
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
-    "@expo/cli/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
+    "@expo/cli/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "@expo/cli/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+    };
+    "@expo/cli/ora" = fetchurl {
+      name = "ora@3.4.0";
+      url = "https://registry.npmjs.org/ora/-/ora-3.4.0.tgz";
+      hash = "sha256-wcrc6uPesbaKGW9W2PHm7itA0dKVdoH0YE1+/fqxeak=";
+    };
+    "@expo/cli/ora/chalk" = fetchurl {
+      name = "chalk@2.4.2";
+      url = "https://registry.npmjs.org/chalk/-/chalk-2.4.2.tgz";
+      hash = "sha256-0IhOUuYWy6CN6te4SLBrhsLXonnqoXCRFUuyVyyFxnE=";
+    };
+    "@expo/cli/ora/chalk/ansi-styles" = fetchurl {
+      name = "ansi-styles@3.2.1";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz";
+      hash = "sha256-cxhiXhqmdoJYykclcrJUcR3krDXx7knEwakETB8CDfM=";
+    };
+    "@expo/cli/ora/chalk/ansi-styles/color-convert" = fetchurl {
+      name = "color-convert@1.9.3";
+      url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
+      hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
+    };
+    "@expo/cli/ora/chalk/ansi-styles/color-convert/color-name" = fetchurl {
+      name = "color-name@1.1.3";
+      url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
+      hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
+    };
+    "@expo/cli/ora/chalk/escape-string-regexp" = fetchurl {
+      name = "escape-string-regexp@1.0.5";
+      url = "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz";
+      hash = "sha256-5Qx5LnZ2PQx0UGKXrdd5dVlnypu9KI4md5Zqa3OUw0c=";
+    };
+    "@expo/cli/ora/chalk/supports-color" = fetchurl {
+      name = "supports-color@5.5.0";
+      url = "https://registry.npmjs.org/supports-color/-/supports-color-5.5.0.tgz";
+      hash = "sha256-BYoyrSRPz0tKckDD7Jr8FP94w/m+umkZImlUYMmk4Ko=";
+    };
+    "@expo/cli/ora/chalk/supports-color/has-flag" = fetchurl {
+      name = "has-flag@3.0.0";
+      url = "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz";
+      hash = "sha256-7UtxMiDcIq4C0GPCECJe4idKeQXJzX2wQbpu9RGp4Oo=";
+    };
+    "@expo/cli/ora/cli-cursor" = fetchurl {
+      name = "cli-cursor@2.1.0";
+      url = "https://registry.npmjs.org/cli-cursor/-/cli-cursor-2.1.0.tgz";
+      hash = "sha256-/yb75vuLFLC5qwhJEr5YeffUDGLodBMyZ6qdMcm4mgw=";
+    };
+    "@expo/cli/ora/cli-cursor/restore-cursor" = fetchurl {
+      name = "restore-cursor@2.0.0";
+      url = "https://registry.npmjs.org/restore-cursor/-/restore-cursor-2.0.0.tgz";
+      hash = "sha256-mYnJrjzQ7+lu7oKiDlituBLOQb5kIkQlV0vS+S3XaqM=";
+    };
+    "@expo/cli/ora/cli-cursor/restore-cursor/onetime" = fetchurl {
+      name = "onetime@2.0.1";
+      url = "https://registry.npmjs.org/onetime/-/onetime-2.0.1.tgz";
+      hash = "sha256-2QsFufSuuRddDvh01gczrz/xWbzlbgseiA2Lx4Jnv34=";
+    };
+    "@expo/cli/ora/cli-cursor/restore-cursor/onetime/mimic-fn" = fetchurl {
+      name = "mimic-fn@1.2.0";
+      url = "https://registry.npmjs.org/mimic-fn/-/mimic-fn-1.2.0.tgz";
+      hash = "sha256-sZMf16Zd0ymGhK36biE8mQetAcOoEnjx+jvQa0zGazo=";
+    };
+    "@expo/cli/ora/log-symbols" = fetchurl {
+      name = "log-symbols@2.2.0";
+      url = "https://registry.npmjs.org/log-symbols/-/log-symbols-2.2.0.tgz";
+      hash = "sha256-zcj/M5rm2dobMJ+q5N6bD+t+/IgEix5dHLtRpwIbnAs=";
+    };
+    "@expo/cli/ora/strip-ansi" = fetchurl {
+      name = "strip-ansi@5.2.0";
+      url = "https://registry.npmjs.org/strip-ansi/-/strip-ansi-5.2.0.tgz";
+      hash = "sha256-+6TDC6dmOunClsAH7wANP9DISZgmzq308STIuDDXfVI=";
+    };
+    "@expo/cli/ora/strip-ansi/ansi-regex" = fetchurl {
+      name = "ansi-regex@4.1.1";
+      url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-4.1.1.tgz";
+      hash = "sha256-gSJYDMaI2CqiIi/sf3EHdKI3Qjsc/qnu3JPt2q5T3sI=";
+    };
+    "@expo/cli/qrcode-terminal" = fetchurl {
+      name = "qrcode-terminal@0.11.0";
+      url = "https://registry.npmjs.org/qrcode-terminal/-/qrcode-terminal-0.11.0.tgz";
+      hash = "sha256-kjsGPt6ZFAbeyYSKT1OahykKE2s54RKlOOiUFGgp/co=";
     };
     "@expo/cli/semver" = fetchurl {
       name = "semver@7.6.3";
@@ -807,9 +952,9 @@
       hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
     "@expo/cli/ws" = fetchurl {
-      name = "ws@8.18.0";
-      url = "https://registry.npmjs.org/ws/-/ws-8.18.0.tgz";
-      hash = "sha256-oIIh8oUUcslEygF42JqYiMf0P72ZmK/Ip+xv5BfEyiA=";
+      name = "ws@8.18.1";
+      url = "https://registry.npmjs.org/ws/-/ws-8.18.1.tgz";
+      hash = "sha256-1DybgsiOWE7KOvYK07wktGkNsVdgzCApeqIPJuWB3pY=";
     };
     "@expo/code-signing-certificates" = fetchurl {
       name = "@expo/code-signing-certificates@0.0.5";
@@ -817,14 +962,19 @@
       hash = "sha256-QSwF4lS8mzrs6O3DmNA05hjQM7U6EGmIvlqur3G1Ceo=";
     };
     "@expo/config" = fetchurl {
-      name = "@expo/config@10.0.10";
-      url = "https://registry.npmjs.org/@expo/config/-/config-10.0.10.tgz";
-      hash = "sha256-YhHfvRkqgo7F5R9YGHG5ai6M7ONTSnzOT+pZNNYbj4o=";
+      name = "@expo/config@10.0.11";
+      url = "https://registry.npmjs.org/@expo/config/-/config-10.0.11.tgz";
+      hash = "sha256-IGGmgFPenAWd6+zAzYT84xnBTZwBPd4ZPRv0armY1jY=";
     };
     "@expo/config-plugins" = fetchurl {
-      name = "@expo/config-plugins@9.0.15";
-      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.15.tgz";
-      hash = "sha256-kPqCbkqe+mUIptH85i4RGMB0m8PRHNyjT1qaL2ESSVc=";
+      name = "@expo/config-plugins@9.0.12";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.12.tgz";
+      hash = "sha256-egArEgInouZTWOJFyIBa4CnEdwBVLyytrc6qpvg0t5s=";
+    };
+    "@expo/config-plugins/@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.2";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
+      hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
     };
     "@expo/config-plugins/glob" = fetchurl {
       name = "glob@10.4.5";
@@ -836,25 +986,30 @@
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
-    "@expo/config-plugins/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
-    };
     "@expo/config-plugins/semver" = fetchurl {
       name = "semver@7.6.3";
       url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
       hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
     "@expo/config-types" = fetchurl {
-      name = "@expo/config-types@52.0.4";
-      url = "https://registry.npmjs.org/@expo/config-types/-/config-types-52.0.4.tgz";
-      hash = "sha256-YpsYnnJChYnSttTJoFJfELR1TD7rBN/eQUR9IRlnZN4=";
+      name = "@expo/config-types@52.0.5";
+      url = "https://registry.npmjs.org/@expo/config-types/-/config-types-52.0.5.tgz";
+      hash = "sha256-TGty2bETSlzQA4Mi21KJQEiH89hYA1+184iywjhAG2M=";
     };
     "@expo/config/@babel/code-frame" = fetchurl {
       name = "@babel/code-frame@7.10.4";
       url = "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.10.4.tgz";
       hash = "sha256-Fwqt9YWVgDaj8ErdUqYkWBAKGFJFTZ4VP7EzytuNGiA=";
+    };
+    "@expo/config/@expo/config-plugins" = fetchurl {
+      name = "@expo/config-plugins@9.0.17";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.17.tgz";
+      hash = "sha256-6+56bhLdCkEGbFGzIIOfI8CpWbP860by469UCwegsNg=";
+    };
+    "@expo/config/@expo/config-plugins/@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.2";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
+      hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
     };
     "@expo/config/glob" = fetchurl {
       name = "glob@10.4.5";
@@ -865,11 +1020,6 @@
       name = "minimatch@9.0.5";
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
-    };
-    "@expo/config/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
     };
     "@expo/config/semver" = fetchurl {
       name = "semver@7.6.3";
@@ -896,20 +1046,125 @@
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
-    "@expo/devcert/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
+    "@expo/devcert/sudo-prompt" = fetchurl {
+      name = "sudo-prompt@8.2.5";
+      url = "https://registry.npmjs.org/sudo-prompt/-/sudo-prompt-8.2.5.tgz";
+      hash = "sha256-HAM7WaOAiMPaj1fvcu2Iq2+vcKEkmAExEfRXSr8vBB0=";
+    };
+    "@expo/eas-build-job" = fetchurl {
+      name = "@expo/eas-build-job@1.0.173";
+      url = "https://registry.npmjs.org/@expo/eas-build-job/-/eas-build-job-1.0.173.tgz";
+      hash = "sha256-4FVQcdHJdW8arKRhN+T/NTF2eNEKwYo/QPI1bfHn6FA=";
+    };
+    "@expo/eas-build-job/joi" = fetchurl {
+      name = "joi@17.13.3";
+      url = "https://registry.npmjs.org/joi/-/joi-17.13.3.tgz";
+      hash = "sha256-GFF4IKzKt0aEPBmjxDU7DdgkIr1OxeROhrcPJcrBWRU=";
+    };
+    "@expo/eas-build-job/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "@expo/eas-json" = fetchurl {
+      name = "@expo/eas-json@16.1.0";
+      url = "https://registry.npmjs.org/@expo/eas-json/-/eas-json-16.1.0.tgz";
+      hash = "sha256-D2uHavmRkaVxtDlfmUCx/v3teGv8yzXFqpG7M4rNGgQ=";
+    };
+    "@expo/eas-json/@babel/code-frame" = fetchurl {
+      name = "@babel/code-frame@7.23.5";
+      url = "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.23.5.tgz";
+      hash = "sha256-JYjsVAaZ+oAiWU4g4F+m7ZoB7TWv06dnneo479r7F8s=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk" = fetchurl {
+      name = "chalk@2.4.2";
+      url = "https://registry.npmjs.org/chalk/-/chalk-2.4.2.tgz";
+      hash = "sha256-0IhOUuYWy6CN6te4SLBrhsLXonnqoXCRFUuyVyyFxnE=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk/ansi-styles" = fetchurl {
+      name = "ansi-styles@3.2.1";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz";
+      hash = "sha256-cxhiXhqmdoJYykclcrJUcR3krDXx7knEwakETB8CDfM=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk/ansi-styles/color-convert" = fetchurl {
+      name = "color-convert@1.9.3";
+      url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
+      hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk/ansi-styles/color-convert/color-name" = fetchurl {
+      name = "color-name@1.1.3";
+      url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
+      hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk/escape-string-regexp" = fetchurl {
+      name = "escape-string-regexp@1.0.5";
+      url = "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz";
+      hash = "sha256-5Qx5LnZ2PQx0UGKXrdd5dVlnypu9KI4md5Zqa3OUw0c=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk/supports-color" = fetchurl {
+      name = "supports-color@5.5.0";
+      url = "https://registry.npmjs.org/supports-color/-/supports-color-5.5.0.tgz";
+      hash = "sha256-BYoyrSRPz0tKckDD7Jr8FP94w/m+umkZImlUYMmk4Ko=";
+    };
+    "@expo/eas-json/@babel/code-frame/chalk/supports-color/has-flag" = fetchurl {
+      name = "has-flag@3.0.0";
+      url = "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz";
+      hash = "sha256-7UtxMiDcIq4C0GPCECJe4idKeQXJzX2wQbpu9RGp4Oo=";
+    };
+    "@expo/eas-json/fs-extra" = fetchurl {
+      name = "fs-extra@11.2.0";
+      url = "https://registry.npmjs.org/fs-extra/-/fs-extra-11.2.0.tgz";
+      hash = "sha256-OHrPJDnVVBwKhVosSpAyBnzZKlkrLb5+NJ4yNQoN0pM=";
+    };
+    "@expo/eas-json/fs-extra/jsonfile" = fetchurl {
+      name = "jsonfile@6.1.0";
+      url = "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz";
+      hash = "sha256-C9ju0zqSET/YF2sTk6WpGPcluzT9dvmxUBsy4pv4WbM=";
+    };
+    "@expo/eas-json/fs-extra/universalify" = fetchurl {
+      name = "universalify@2.0.1";
+      url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
+      hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
+    };
+    "@expo/eas-json/semver" = fetchurl {
+      name = "semver@7.5.2";
+      url = "https://registry.npmjs.org/semver/-/semver-7.5.2.tgz";
+      hash = "sha256-MveCkMEiRiBkSfmhjPP3+rRIKPBsF0SLfolU/1TOCpo=";
+    };
+    "@expo/eas-json/semver/lru-cache" = fetchurl {
+      name = "lru-cache@6.0.0";
+      url = "https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz";
+      hash = "sha256-XOQN6wMc9paPODJQKmj40mvgl2TcT4/AeVei/X6M314=";
+    };
+    "@expo/eas-json/tslib" = fetchurl {
+      name = "tslib@2.4.1";
+      url = "https://registry.npmjs.org/tslib/-/tslib-2.4.1.tgz";
+      hash = "sha256-jK7bsu8S5GHt4BHb2BlCumyoCbv3RLl/xOscbMQW+Zo=";
     };
     "@expo/env" = fetchurl {
-      name = "@expo/env@0.4.2";
-      url = "https://registry.npmjs.org/@expo/env/-/env-0.4.2.tgz";
-      hash = "sha256-PaRbUAr2jKIiyX9Q7lCX1nBq7HjE33T10SGuUFV2Tb0=";
+      name = "@expo/env@1.0.0";
+      url = "https://registry.npmjs.org/@expo/env/-/env-1.0.0.tgz";
+      hash = "sha256-v4/IE1/pqzTfeADj81W1Z0ra8zFwJGkwCmjAgSZJKUQ=";
+    };
+    "@expo/env/dotenv" = fetchurl {
+      name = "dotenv@16.4.7";
+      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.4.7.tgz";
+      hash = "sha256-/q+jmJEiNcS4Eq9yEoCl3sfdyx5IEuHsj7xuT95LxNA=";
     };
     "@expo/fingerprint" = fetchurl {
       name = "@expo/fingerprint@0.11.11";
       url = "https://registry.npmjs.org/@expo/fingerprint/-/fingerprint-0.11.11.tgz";
       hash = "sha256-fLLoEP1WIEcSuw7c4tFcBe74HQ61n5+B3OIbI3I9ezc=";
+    };
+    "@expo/fingerprint/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "@expo/fingerprint/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
     };
     "@expo/fingerprint/semver" = fetchurl {
       name = "semver@7.6.3";
@@ -956,10 +1211,25 @@
       url = "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.10.4.tgz";
       hash = "sha256-Fwqt9YWVgDaj8ErdUqYkWBAKGFJFTZ4VP7EzytuNGiA=";
     };
+    "@expo/logger" = fetchurl {
+      name = "@expo/logger@1.0.117";
+      url = "https://registry.npmjs.org/@expo/logger/-/logger-1.0.117.tgz";
+      hash = "sha256-bwiHLhQ3okyzXW9jMLd4yfD7Og/O9M7d/EHAII/JGuo=";
+    };
     "@expo/metro-config" = fetchurl {
-      name = "@expo/metro-config@0.19.11";
-      url = "https://registry.npmjs.org/@expo/metro-config/-/metro-config-0.19.11.tgz";
-      hash = "sha256-TtuYXwhVI+dnMrF9jNVLJ29prSTegP5JcPz1pVvcfzk=";
+      name = "@expo/metro-config@0.19.12";
+      url = "https://registry.npmjs.org/@expo/metro-config/-/metro-config-0.19.12.tgz";
+      hash = "sha256-CyBpnf8u4WriFpLNbPoCe39muVqZy00q869pzS7c0og=";
+    };
+    "@expo/metro-config/@expo/env" = fetchurl {
+      name = "@expo/env@0.4.2";
+      url = "https://registry.npmjs.org/@expo/env/-/env-0.4.2.tgz";
+      hash = "sha256-PaRbUAr2jKIiyX9Q7lCX1nBq7HjE33T10SGuUFV2Tb0=";
+    };
+    "@expo/metro-config/@expo/env/dotenv" = fetchurl {
+      name = "dotenv@16.4.7";
+      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.4.7.tgz";
+      hash = "sha256-/q+jmJEiNcS4Eq9yEoCl3sfdyx5IEuHsj7xuT95LxNA=";
     };
     "@expo/metro-config/fs-extra" = fetchurl {
       name = "fs-extra@9.1.0";
@@ -986,25 +1256,35 @@
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
-    "@expo/metro-config/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
+    "@expo/metro-config/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "@expo/metro-config/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
     };
     "@expo/metro-runtime" = fetchurl {
       name = "@expo/metro-runtime@4.0.1";
       url = "https://registry.npmjs.org/@expo/metro-runtime/-/metro-runtime-4.0.1.tgz";
       hash = "sha256-TS/DNIpHpQsyC39DghalSrlGHq9wcLOazbVGEqZmHTk=";
     };
+    "@expo/multipart-body-parser" = fetchurl {
+      name = "@expo/multipart-body-parser@2.0.0";
+      url = "https://registry.npmjs.org/@expo/multipart-body-parser/-/multipart-body-parser-2.0.0.tgz";
+      hash = "sha256-Z1aFQ6NmJ8GvZ7NKrmHuHhGUoKX1PXs9E9rjl8cRmXU=";
+    };
     "@expo/osascript" = fetchurl {
-      name = "@expo/osascript@2.1.6";
-      url = "https://registry.npmjs.org/@expo/osascript/-/osascript-2.1.6.tgz";
-      hash = "sha256-c6oaSeyJ5ShW5yGQI8PvXvaO6R4hm3NhFGBye1nXazk=";
+      name = "@expo/osascript@2.1.4";
+      url = "https://registry.npmjs.org/@expo/osascript/-/osascript-2.1.4.tgz";
+      hash = "sha256-6RhxbLi5ghd0C91MICGNY51lFJ3H2CyY0XfzAxXnMKE=";
     };
     "@expo/package-manager" = fetchurl {
-      name = "@expo/package-manager@1.7.2";
-      url = "https://registry.npmjs.org/@expo/package-manager/-/package-manager-1.7.2.tgz";
-      hash = "sha256-OzoQ1mFtDaqhINhTQKGlsw9UrMUE+uhn2J4en0/MRHs=";
+      name = "@expo/package-manager@1.7.0";
+      url = "https://registry.npmjs.org/@expo/package-manager/-/package-manager-1.7.0.tgz";
+      hash = "sha256-jfj79bByMlrfAkhXdqapGJ0YB59w9t45LRh0O60x2DA=";
     };
     "@expo/package-manager/ora" = fetchurl {
       name = "ora@3.4.0";
@@ -1046,6 +1326,31 @@
       url = "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz";
       hash = "sha256-7UtxMiDcIq4C0GPCECJe4idKeQXJzX2wQbpu9RGp4Oo=";
     };
+    "@expo/package-manager/ora/cli-cursor" = fetchurl {
+      name = "cli-cursor@2.1.0";
+      url = "https://registry.npmjs.org/cli-cursor/-/cli-cursor-2.1.0.tgz";
+      hash = "sha256-/yb75vuLFLC5qwhJEr5YeffUDGLodBMyZ6qdMcm4mgw=";
+    };
+    "@expo/package-manager/ora/cli-cursor/restore-cursor" = fetchurl {
+      name = "restore-cursor@2.0.0";
+      url = "https://registry.npmjs.org/restore-cursor/-/restore-cursor-2.0.0.tgz";
+      hash = "sha256-mYnJrjzQ7+lu7oKiDlituBLOQb5kIkQlV0vS+S3XaqM=";
+    };
+    "@expo/package-manager/ora/cli-cursor/restore-cursor/onetime" = fetchurl {
+      name = "onetime@2.0.1";
+      url = "https://registry.npmjs.org/onetime/-/onetime-2.0.1.tgz";
+      hash = "sha256-2QsFufSuuRddDvh01gczrz/xWbzlbgseiA2Lx4Jnv34=";
+    };
+    "@expo/package-manager/ora/cli-cursor/restore-cursor/onetime/mimic-fn" = fetchurl {
+      name = "mimic-fn@1.2.0";
+      url = "https://registry.npmjs.org/mimic-fn/-/mimic-fn-1.2.0.tgz";
+      hash = "sha256-sZMf16Zd0ymGhK36biE8mQetAcOoEnjx+jvQa0zGazo=";
+    };
+    "@expo/package-manager/ora/log-symbols" = fetchurl {
+      name = "log-symbols@2.2.0";
+      url = "https://registry.npmjs.org/log-symbols/-/log-symbols-2.2.0.tgz";
+      hash = "sha256-zcj/M5rm2dobMJ+q5N6bD+t+/IgEix5dHLtRpwIbnAs=";
+    };
     "@expo/package-manager/ora/strip-ansi" = fetchurl {
       name = "strip-ansi@5.2.0";
       url = "https://registry.npmjs.org/strip-ansi/-/strip-ansi-5.2.0.tgz";
@@ -1056,20 +1361,105 @@
       url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-4.1.1.tgz";
       hash = "sha256-gSJYDMaI2CqiIi/sf3EHdKI3Qjsc/qnu3JPt2q5T3sI=";
     };
-    "@expo/package-manager/sudo-prompt" = fetchurl {
-      name = "sudo-prompt@9.1.1";
-      url = "https://registry.npmjs.org/sudo-prompt/-/sudo-prompt-9.1.1.tgz";
-      hash = "sha256-/nTqg1Wnjwupd8LbtXcAseglr0U2RpmcjVbzsdzuXKA=";
+    "@expo/pkcs12" = fetchurl {
+      name = "@expo/pkcs12@0.1.3";
+      url = "https://registry.npmjs.org/@expo/pkcs12/-/pkcs12-0.1.3.tgz";
+      hash = "sha256-iIEbY4SK9tiZ5bt7JQTem8dqMBVVWo0IByD7Oi0+MYg=";
     };
     "@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.0";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.0.tgz";
+      hash = "sha256-vBlrHbG4R/ERDG6Mn8l3IvOwqLUqmviC9nb/KBQAcrY=";
+    };
+    "@expo/plugin-help" = fetchurl {
+      name = "@expo/plugin-help@5.1.23";
+      url = "https://registry.npmjs.org/@expo/plugin-help/-/plugin-help-5.1.23.tgz";
+      hash = "sha256-PX9JXLKTn15uqyVpPKgmcutYFCX3LaXLNMgGjlV9oks=";
+    };
+    "@expo/plugin-help/@oclif/core" = fetchurl {
+      name = "@oclif/core@2.16.0";
+      url = "https://registry.npmjs.org/@oclif/core/-/core-2.16.0.tgz";
+      hash = "sha256-8otll1Z0uvh+pyn9HBu15XjtETnFNrmNEbfA667XWxM=";
+    };
+    "@expo/plugin-help/@oclif/core/ansi-styles" = fetchurl {
+      name = "ansi-styles@4.3.0";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz";
+      hash = "sha256-LFOaRthatgMxg5l0NNLZpcos7vwStNuQIvVkeEzXmH8=";
+    };
+    "@expo/plugin-help/@oclif/core/supports-color" = fetchurl {
+      name = "supports-color@8.1.1";
+      url = "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz";
+      hash = "sha256-6mnZtYAeEJky+fErVJnAbeP96TYRmiHFlBsnWdQ2T7A=";
+    };
+    "@expo/plugin-warn-if-update-available" = fetchurl {
+      name = "@expo/plugin-warn-if-update-available@2.5.1";
+      url = "https://registry.npmjs.org/@expo/plugin-warn-if-update-available/-/plugin-warn-if-update-available-2.5.1.tgz";
+      hash = "sha256-o/YdWxleFFmJVWT4NnxmMUh7NoZ358AS/5X9Qc8Cwuk=";
+    };
+    "@expo/plugin-warn-if-update-available/@oclif/core" = fetchurl {
+      name = "@oclif/core@2.16.0";
+      url = "https://registry.npmjs.org/@oclif/core/-/core-2.16.0.tgz";
+      hash = "sha256-8otll1Z0uvh+pyn9HBu15XjtETnFNrmNEbfA667XWxM=";
+    };
+    "@expo/plugin-warn-if-update-available/@oclif/core/ansi-styles" = fetchurl {
+      name = "ansi-styles@4.3.0";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz";
+      hash = "sha256-LFOaRthatgMxg5l0NNLZpcos7vwStNuQIvVkeEzXmH8=";
+    };
+    "@expo/plugin-warn-if-update-available/@oclif/core/supports-color" = fetchurl {
+      name = "supports-color@8.1.1";
+      url = "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz";
+      hash = "sha256-6mnZtYAeEJky+fErVJnAbeP96TYRmiHFlBsnWdQ2T7A=";
+    };
+    "@expo/plugin-warn-if-update-available/fs-extra" = fetchurl {
+      name = "fs-extra@10.1.0";
+      url = "https://registry.npmjs.org/fs-extra/-/fs-extra-10.1.0.tgz";
+      hash = "sha256-UKpnhS6Ga7BrNcI/g/0H/CGwbCGslig5VtBICSKXH+o=";
+    };
+    "@expo/plugin-warn-if-update-available/fs-extra/jsonfile" = fetchurl {
+      name = "jsonfile@6.1.0";
+      url = "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz";
+      hash = "sha256-C9ju0zqSET/YF2sTk6WpGPcluzT9dvmxUBsy4pv4WbM=";
+    };
+    "@expo/plugin-warn-if-update-available/fs-extra/universalify" = fetchurl {
+      name = "universalify@2.0.1";
+      url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
+      hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
+    };
+    "@expo/plugin-warn-if-update-available/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "@expo/prebuild-config" = fetchurl {
+      name = "@expo/prebuild-config@8.0.17";
+      url = "https://registry.npmjs.org/@expo/prebuild-config/-/prebuild-config-8.0.17.tgz";
+      hash = "sha256-MCWjaEt1PjmtXRn82GPoA86NTg8uzrI8g7ZgmDom4oQ=";
+    };
+    "@expo/prebuild-config/@expo/config-plugins" = fetchurl {
+      name = "@expo/config-plugins@9.0.17";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.17.tgz";
+      hash = "sha256-6+56bhLdCkEGbFGzIIOfI8CpWbP860by469UCwegsNg=";
+    };
+    "@expo/prebuild-config/@expo/config-plugins/@expo/plist" = fetchurl {
       name = "@expo/plist@0.2.2";
       url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
       hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
     };
-    "@expo/prebuild-config" = fetchurl {
-      name = "@expo/prebuild-config@8.0.27";
-      url = "https://registry.npmjs.org/@expo/prebuild-config/-/prebuild-config-8.0.27.tgz";
-      hash = "sha256-BqSz70oxEJVtWAZIBmPQOxeQ5WjDj9+kR0HJiHuRmBs=";
+    "@expo/prebuild-config/@expo/config-plugins/glob" = fetchurl {
+      name = "glob@10.4.5";
+      url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
+      hash = "sha256-tKQWTGgX4f2wPzBvWzDLWtL0ZtcQdbHo4l69I7nmKAk=";
+    };
+    "@expo/prebuild-config/@expo/config-plugins/glob/minimatch" = fetchurl {
+      name = "minimatch@9.0.5";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
+      hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
+    };
+    "@expo/prebuild-config/@react-native/normalize-colors" = fetchurl {
+      name = "@react-native/normalize-colors@0.76.2";
+      url = "https://registry.npmjs.org/@react-native/normalize-colors/-/normalize-colors-0.76.2.tgz";
+      hash = "sha256-4RTTIlHQbZZaHROeIY4TAjOJuZYsGcNG8ZfTbXvn5Uc=";
     };
     "@expo/prebuild-config/fs-extra" = fetchurl {
       name = "fs-extra@9.1.0";
@@ -1091,10 +1481,20 @@
       url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
       hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
+    "@expo/results" = fetchurl {
+      name = "@expo/results@1.0.0";
+      url = "https://registry.npmjs.org/@expo/results/-/results-1.0.0.tgz";
+      hash = "sha256-oVTqiMkPxb+OQGtWH39kdPFVj+CZgzY2CEZgZtDAUXk=";
+    };
     "@expo/rudder-sdk-node" = fetchurl {
       name = "@expo/rudder-sdk-node@1.1.1";
       url = "https://registry.npmjs.org/@expo/rudder-sdk-node/-/rudder-sdk-node-1.1.1.tgz";
       hash = "sha256-vSu0O7TPU19g/TnmSLBjROfHCyOD2fATlrbjx6LYqwo=";
+    };
+    "@expo/rudder-sdk-node/node-fetch" = fetchurl {
+      name = "node-fetch@2.7.0";
+      url = "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz";
+      hash = "sha256-pwNIZpsB22AvrxQOmE5hsBxDgPm0v15GC3lgkCQSgys=";
     };
     "@expo/rudder-sdk-node/uuid" = fetchurl {
       name = "uuid@8.3.2";
@@ -1107,14 +1507,44 @@
       hash = "sha256-tD8ngZQU+CjhFPHLjYZrZGT6dRTTa1GOcR0+BPGMdOY=";
     };
     "@expo/server" = fetchurl {
-      name = "@expo/server@0.5.1";
-      url = "https://registry.npmjs.org/@expo/server/-/server-0.5.1.tgz";
-      hash = "sha256-t0tKj+SOS1Ora6kxcwSuhrEcxkS98YFOXLVC+O/lwNY=";
+      name = "@expo/server@0.5.3";
+      url = "https://registry.npmjs.org/@expo/server/-/server-0.5.3.tgz";
+      hash = "sha256-UddKGa/MnCflHP9fdV1ht6U1VSThLacnUtxclRYfTE8=";
     };
     "@expo/spawn-async" = fetchurl {
       name = "@expo/spawn-async@1.7.2";
       url = "https://registry.npmjs.org/@expo/spawn-async/-/spawn-async-1.7.2.tgz";
       hash = "sha256-S768fZDbxEMXao53dGisPW4+8+epZnMfOZMr31VFk0s=";
+    };
+    "@expo/steps" = fetchurl {
+      name = "@expo/steps@1.0.173";
+      url = "https://registry.npmjs.org/@expo/steps/-/steps-1.0.173.tgz";
+      hash = "sha256-uH7kF//LveaNavI2Y/E3icLEH/Yu66qjUV7jmel7OfA=";
+    };
+    "@expo/steps/fs-extra" = fetchurl {
+      name = "fs-extra@11.2.0";
+      url = "https://registry.npmjs.org/fs-extra/-/fs-extra-11.2.0.tgz";
+      hash = "sha256-OHrPJDnVVBwKhVosSpAyBnzZKlkrLb5+NJ4yNQoN0pM=";
+    };
+    "@expo/steps/fs-extra/jsonfile" = fetchurl {
+      name = "jsonfile@6.1.0";
+      url = "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz";
+      hash = "sha256-C9ju0zqSET/YF2sTk6WpGPcluzT9dvmxUBsy4pv4WbM=";
+    };
+    "@expo/steps/fs-extra/universalify" = fetchurl {
+      name = "universalify@2.0.1";
+      url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
+      hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
+    };
+    "@expo/steps/joi" = fetchurl {
+      name = "joi@17.13.3";
+      url = "https://registry.npmjs.org/joi/-/joi-17.13.3.tgz";
+      hash = "sha256-GFF4IKzKt0aEPBmjxDU7DdgkIr1OxeROhrcPJcrBWRU=";
+    };
+    "@expo/timeago.js" = fetchurl {
+      name = "@expo/timeago.js@1.0.0";
+      url = "https://registry.npmjs.org/@expo/timeago.js/-/timeago.js-1.0.0.tgz";
+      hash = "sha256-Nlz2ZHQgzS1jBIssO87UVzIGVs8lMbghiewV0R1/cos=";
     };
     "@expo/vector-icons" = fetchurl {
       name = "@expo/vector-icons@14.0.4";
@@ -1122,9 +1552,9 @@
       hash = "sha256-cFIIJrD0rvPo4jYCpXEvPGj5HyhmMqWdUcQmm0Z8REU=";
     };
     "@expo/ws-tunnel" = fetchurl {
-      name = "@expo/ws-tunnel@1.0.4";
-      url = "https://registry.npmjs.org/@expo/ws-tunnel/-/ws-tunnel-1.0.4.tgz";
-      hash = "sha256-SWwJDbG6b8eQ7hUom9a2z4i1lPZeTLYU6qwFmdwYe1Q=";
+      name = "@expo/ws-tunnel@1.0.6";
+      url = "https://registry.npmjs.org/@expo/ws-tunnel/-/ws-tunnel-1.0.6.tgz";
+      hash = "sha256-0GEgXExT9VDhXMfbcB9KTAjxhIzVtsY9P8rP8GO+AIo=";
     };
     "@expo/xcpretty" = fetchurl {
       name = "@expo/xcpretty@4.3.2";
@@ -1157,9 +1587,9 @@
       hash = "sha256-7wLub3z4wWQNIEEJl6/ANoOa4CYCvJtICXiJb0ChFNA=";
     };
     "@floating-ui/react" = fetchurl {
-      name = "@floating-ui/react@0.27.4";
-      url = "https://registry.npmjs.org/@floating-ui/react/-/react-0.27.4.tgz";
-      hash = "sha256-x50axWvcxFRGPQj81qGdeMF99/tAIx6dxe29iatWJt0=";
+      name = "@floating-ui/react@0.27.5";
+      url = "https://registry.npmjs.org/@floating-ui/react/-/react-0.27.5.tgz";
+      hash = "sha256-RQRbKA2raYid0xX9hoiO86qsRjWjVbP1BlhfPuoFkPA=";
     };
     "@floating-ui/react-dom" = fetchurl {
       name = "@floating-ui/react-dom@2.1.2";
@@ -1195,6 +1625,16 @@
       name = "kdbush@4.0.2";
       url = "https://registry.npmjs.org/kdbush/-/kdbush-4.0.2.tgz";
       hash = "sha256-Kxy/u5aaSqyn6ww8eD6qDwzfqzwr53tCw7sfJtyKd7g=";
+    };
+    "@hapi/hoek" = fetchurl {
+      name = "@hapi/hoek@9.3.0";
+      url = "https://registry.npmjs.org/@hapi/hoek/-/hoek-9.3.0.tgz";
+      hash = "sha256-VX/x/0LRritdc/2nd9BtOH7het+eYNwXnpdQV8CvAGY=";
+    };
+    "@hapi/topo" = fetchurl {
+      name = "@hapi/topo@5.1.0";
+      url = "https://registry.npmjs.org/@hapi/topo/-/topo-5.1.0.tgz";
+      hash = "sha256-hj7sQGV8WHLteU+1yP3cvbEmpKU93pwDnP9yuX9/ljs=";
     };
     "@isaacs/cliui" = fetchurl {
       name = "@isaacs/cliui@8.0.2";
@@ -1265,16 +1705,6 @@
       name = "p-limit@2.3.0";
       url = "https://registry.npmjs.org/p-limit/-/p-limit-2.3.0.tgz";
       hash = "sha256-OEtFJAnP61xvqC3Gjr+kmLJHF7dPuNP+brK7iZCNspU=";
-    };
-    "@istanbuljs/load-nyc-config/js-yaml" = fetchurl {
-      name = "js-yaml@3.14.1";
-      url = "https://registry.npmjs.org/js-yaml/-/js-yaml-3.14.1.tgz";
-      hash = "sha256-k1pfWTml1fDRxNhee/i4pCtDLYaSqCvOYRcguNctvso=";
-    };
-    "@istanbuljs/load-nyc-config/js-yaml/argparse" = fetchurl {
-      name = "argparse@1.0.10";
-      url = "https://registry.npmjs.org/argparse/-/argparse-1.0.10.tgz";
-      hash = "sha256-f6oUnNeBG34R/INT3G5OnE3migL4Ihqo99wiEIMVrA0=";
     };
     "@istanbuljs/schema" = fetchurl {
       name = "@istanbuljs/schema@0.1.3";
@@ -1456,6 +1886,71 @@
       url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
       hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
+    "@oclif/core" = fetchurl {
+      name = "@oclif/core@1.26.2";
+      url = "https://registry.npmjs.org/@oclif/core/-/core-1.26.2.tgz";
+      hash = "sha256-ZcaD+sDN9SHEjte91YhM3HyblTGZk2IhuzABmKO0xv8=";
+    };
+    "@oclif/core/ansi-styles" = fetchurl {
+      name = "ansi-styles@4.3.0";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz";
+      hash = "sha256-LFOaRthatgMxg5l0NNLZpcos7vwStNuQIvVkeEzXmH8=";
+    };
+    "@oclif/core/fs-extra" = fetchurl {
+      name = "fs-extra@9.1.0";
+      url = "https://registry.npmjs.org/fs-extra/-/fs-extra-9.1.0.tgz";
+      hash = "sha256-PXD4odHsoSTGGAyNdIPNcIDIWG/3OTn5yjCGyYhf0To=";
+    };
+    "@oclif/core/fs-extra/jsonfile" = fetchurl {
+      name = "jsonfile@6.1.0";
+      url = "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz";
+      hash = "sha256-C9ju0zqSET/YF2sTk6WpGPcluzT9dvmxUBsy4pv4WbM=";
+    };
+    "@oclif/core/fs-extra/universalify" = fetchurl {
+      name = "universalify@2.0.1";
+      url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
+      hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
+    };
+    "@oclif/core/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "@oclif/core/supports-color" = fetchurl {
+      name = "supports-color@8.1.1";
+      url = "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz";
+      hash = "sha256-6mnZtYAeEJky+fErVJnAbeP96TYRmiHFlBsnWdQ2T7A=";
+    };
+    "@oclif/linewrap" = fetchurl {
+      name = "@oclif/linewrap@1.0.0";
+      url = "https://registry.npmjs.org/@oclif/linewrap/-/linewrap-1.0.0.tgz";
+      hash = "sha256-YTGpJoGGgY2clF6VhoUjWarWqBsJPfWgovcnnlU72ao=";
+    };
+    "@oclif/plugin-autocomplete" = fetchurl {
+      name = "@oclif/plugin-autocomplete@2.3.10";
+      url = "https://registry.npmjs.org/@oclif/plugin-autocomplete/-/plugin-autocomplete-2.3.10.tgz";
+      hash = "sha256-iK5INJ1r4WT11//ylmBhCjk3EU7jCSVuMe4CtCSfxOc=";
+    };
+    "@oclif/plugin-autocomplete/@oclif/core" = fetchurl {
+      name = "@oclif/core@2.16.0";
+      url = "https://registry.npmjs.org/@oclif/core/-/core-2.16.0.tgz";
+      hash = "sha256-8otll1Z0uvh+pyn9HBu15XjtETnFNrmNEbfA667XWxM=";
+    };
+    "@oclif/plugin-autocomplete/@oclif/core/ansi-styles" = fetchurl {
+      name = "ansi-styles@4.3.0";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz";
+      hash = "sha256-LFOaRthatgMxg5l0NNLZpcos7vwStNuQIvVkeEzXmH8=";
+    };
+    "@oclif/plugin-autocomplete/@oclif/core/supports-color" = fetchurl {
+      name = "supports-color@8.1.1";
+      url = "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz";
+      hash = "sha256-6mnZtYAeEJky+fErVJnAbeP96TYRmiHFlBsnWdQ2T7A=";
+    };
+    "@oclif/screen" = fetchurl {
+      name = "@oclif/screen@3.0.8";
+      url = "https://registry.npmjs.org/@oclif/screen/-/screen-3.0.8.tgz";
+      hash = "sha256-7qSE2nxsKLWTIzDXwIMXboBa1KsqqdH8Ggy1y7J8gEg=";
+    };
     "@pkgjs/parseargs" = fetchurl {
       name = "@pkgjs/parseargs@0.11.0";
       url = "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz";
@@ -1486,20 +1981,115 @@
       url = "https://registry.npmjs.org/@react-google-maps/marker-clusterer/-/marker-clusterer-2.20.0.tgz";
       hash = "sha256-0oUdHtnbfojTZf7d6G7n8dzpKHOziMv3Y52tjE41eR0=";
     };
-    "@react-native-async-storage/async-storage" = fetchurl {
-      name = "@react-native-async-storage/async-storage@2.1.2";
-      url = "https://registry.npmjs.org/@react-native-async-storage/async-storage/-/async-storage-2.1.2.tgz";
-      hash = "sha256-3deorBhKe5r9xorMOVDYSEcdX8Q1H8JIdEfTQuxSvlU=";
+    "@react-native-community/cli" = fetchurl {
+      name = "@react-native-community/cli@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli/-/cli-18.0.0.tgz";
+      hash = "sha256-UoABtElSmTtwEH0SIy0+B354/qjvvChDwj/mJYvBwgc=";
     };
-    "@react-native-community/cli-debugger-ui" = fetchurl {
-      name = "@react-native-community/cli-debugger-ui@12.3.6";
-      url = "https://registry.npmjs.org/@react-native-community/cli-debugger-ui/-/cli-debugger-ui-12.3.6.tgz";
-      hash = "sha256-f6TCr8+XAi8g/xjBlMaGv7ih4F2vSRrXi9ETVQeCETM=";
+    "@react-native-community/cli-clean" = fetchurl {
+      name = "@react-native-community/cli-clean@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-clean/-/cli-clean-18.0.0.tgz";
+      hash = "sha256-xVocsjTA3HlNbBT+Cg+9RD360B9OaArOfWF7wpBQOD8=";
+    };
+    "@react-native-community/cli-clean/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "@react-native-community/cli-clean/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
+    "@react-native-community/cli-config" = fetchurl {
+      name = "@react-native-community/cli-config@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-config/-/cli-config-18.0.0.tgz";
+      hash = "sha256-PfFKzxSm2APw+7OcD6BZEqfo7u9xbEE2NhCGPu38spk=";
+    };
+    "@react-native-community/cli-config-android" = fetchurl {
+      name = "@react-native-community/cli-config-android@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-config-android/-/cli-config-android-18.0.0.tgz";
+      hash = "sha256-F5T+QzRQDiUa2NxL3DoE3f5O/ReE5VtSNbxJrZUHUMM=";
+    };
+    "@react-native-community/cli-config-android/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "@react-native-community/cli-config-android/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
+    "@react-native-community/cli-config-apple" = fetchurl {
+      name = "@react-native-community/cli-config-apple@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-config-apple/-/cli-config-apple-18.0.0.tgz";
+      hash = "sha256-Rft5Bq9zLHil3kogmbY3WwKa3x2E7h8fqDmstyU/Vfg=";
+    };
+    "@react-native-community/cli-config-apple/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "@react-native-community/cli-config-apple/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
+    "@react-native-community/cli-config/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "@react-native-community/cli-config/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
+    "@react-native-community/cli-config/joi" = fetchurl {
+      name = "joi@17.13.3";
+      url = "https://registry.npmjs.org/joi/-/joi-17.13.3.tgz";
+      hash = "sha256-GFF4IKzKt0aEPBmjxDU7DdgkIr1OxeROhrcPJcrBWRU=";
+    };
+    "@react-native-community/cli-doctor" = fetchurl {
+      name = "@react-native-community/cli-doctor@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-doctor/-/cli-doctor-18.0.0.tgz";
+      hash = "sha256-gG/gAHxN98N4qJ5319Ss8tXGgxi9TwsX/q14/opOIX0=";
+    };
+    "@react-native-community/cli-doctor/envinfo" = fetchurl {
+      name = "envinfo@7.14.0";
+      url = "https://registry.npmjs.org/envinfo/-/envinfo-7.14.0.tgz";
+      hash = "sha256-RXwI6c1oY8TIO2lopBBHJ0jaQWLUA0oso2U37BioG7o=";
+    };
+    "@react-native-community/cli-doctor/ora" = fetchurl {
+      name = "ora@5.4.1";
+      url = "https://registry.npmjs.org/ora/-/ora-5.4.1.tgz";
+      hash = "sha256-gezJoLxqRIdqJKAcqJVfGhKYV4VzN+DoFgbLrQvgp5g=";
+    };
+    "@react-native-community/cli-doctor/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "@react-native-community/cli-platform-android" = fetchurl {
+      name = "@react-native-community/cli-platform-android@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-platform-android/-/cli-platform-android-18.0.0.tgz";
+      hash = "sha256-kLwU3rnE2S23wppbZadY2SfyBwrKfYJo6fyoB1tjQqY=";
+    };
+    "@react-native-community/cli-platform-apple" = fetchurl {
+      name = "@react-native-community/cli-platform-apple@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-platform-apple/-/cli-platform-apple-18.0.0.tgz";
+      hash = "sha256-mDlYQO/7NGystsqWvPiuAqKVTi1/CUMCJHb3FS0JbJU=";
+    };
+    "@react-native-community/cli-platform-ios" = fetchurl {
+      name = "@react-native-community/cli-platform-ios@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-platform-ios/-/cli-platform-ios-18.0.0.tgz";
+      hash = "sha256-J5Dfil993iRdjjkJ7uUWQhGuJss6UjitasAVFrpS/BY=";
     };
     "@react-native-community/cli-server-api" = fetchurl {
-      name = "@react-native-community/cli-server-api@12.3.6";
-      url = "https://registry.npmjs.org/@react-native-community/cli-server-api/-/cli-server-api-12.3.6.tgz";
-      hash = "sha256-01e7SzGwvfSDtsWzORXwNKOw8OqYDxkzS/32uB0pUc8=";
+      name = "@react-native-community/cli-server-api@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-server-api/-/cli-server-api-18.0.0.tgz";
+      hash = "sha256-Sx7f9WCfgC01AvRPNdlbiCkJmCx5Xl6YxDYxhO0CsMw=";
     };
     "@react-native-community/cli-server-api/pretty-format" = fetchurl {
       name = "pretty-format@26.6.2";
@@ -1526,60 +2116,40 @@
       url = "https://registry.npmjs.org/react-is/-/react-is-17.0.2.tgz";
       hash = "sha256-mxhQwFtPwI6bgUogEoGhA6dlGsRlANzntr7dCGWWPrE=";
     };
-    "@react-native-community/cli-server-api/ws" = fetchurl {
-      name = "ws@7.5.10";
-      url = "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz";
-      hash = "sha256-l0YOrCGJ2uny7LVUyN9xfsVqZP6Rku1Kp5UUrnZy2i0=";
-    };
     "@react-native-community/cli-tools" = fetchurl {
-      name = "@react-native-community/cli-tools@12.3.6";
-      url = "https://registry.npmjs.org/@react-native-community/cli-tools/-/cli-tools-12.3.6.tgz";
-      hash = "sha256-Zut5XijnmvHCYMqAIYcE5upq7uJvIOK7BJNKXyjwkPw=";
+      name = "@react-native-community/cli-tools@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-tools/-/cli-tools-18.0.0.tgz";
+      hash = "sha256-/Z0mOtzCz2/VtkRaFoYPx/QRz+ht5g5UM2haivA8obU=";
     };
     "@react-native-community/cli-tools/mime" = fetchurl {
       name = "mime@2.6.0";
       url = "https://registry.npmjs.org/mime/-/mime-2.6.0.tgz";
       hash = "sha256-swEap+ov1KqFgnU9WYgx/oaHyf/aTrRFZqcKMvnNtjY=";
     };
-    "@react-native-community/cli-tools/open" = fetchurl {
-      name = "open@6.4.0";
-      url = "https://registry.npmjs.org/open/-/open-6.4.0.tgz";
-      hash = "sha256-PVOCGkWseEDnK33OmpiSw4t+YYYVfYUxWE1RuDMhXHg=";
-    };
-    "@react-native-community/cli-tools/open/is-wsl" = fetchurl {
-      name = "is-wsl@1.1.0";
-      url = "https://registry.npmjs.org/is-wsl/-/is-wsl-1.1.0.tgz";
-      hash = "sha256-kO1S1FdFyOMAmMDEdaCAPe6LfuCVJ4TOtQ14MDacfNs=";
-    };
     "@react-native-community/cli-tools/ora" = fetchurl {
       name = "ora@5.4.1";
       url = "https://registry.npmjs.org/ora/-/ora-5.4.1.tgz";
       hash = "sha256-gezJoLxqRIdqJKAcqJVfGhKYV4VzN+DoFgbLrQvgp5g=";
     };
-    "@react-native-community/cli-tools/ora/cli-cursor" = fetchurl {
-      name = "cli-cursor@3.1.0";
-      url = "https://registry.npmjs.org/cli-cursor/-/cli-cursor-3.1.0.tgz";
-      hash = "sha256-tc8OTcU7hLTa8PP21g4x6wf32/sPCKkIzKam1st+mEw=";
-    };
-    "@react-native-community/cli-tools/ora/cli-cursor/restore-cursor" = fetchurl {
-      name = "restore-cursor@3.1.0";
-      url = "https://registry.npmjs.org/restore-cursor/-/restore-cursor-3.1.0.tgz";
-      hash = "sha256-CUhxa7MfTLAoV6N7U5y+Kq0knVGC8RSidARxYGTj7Ck=";
-    };
-    "@react-native-community/cli-tools/ora/log-symbols" = fetchurl {
-      name = "log-symbols@4.1.0";
-      url = "https://registry.npmjs.org/log-symbols/-/log-symbols-4.1.0.tgz";
-      hash = "sha256-MucGqsEbK6TA6WR6Omc4vNnrZhW/itnxVygujtlwEyM=";
-    };
     "@react-native-community/cli-tools/semver" = fetchurl {
-      name = "semver@7.7.1";
-      url = "https://registry.npmjs.org/semver/-/semver-7.7.1.tgz";
-      hash = "sha256-Dxu6Zt/NN/UsYqM6USTi8vccltvIAge4MP/LyM1bXeU=";
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
-    "@react-native-community/cli-tools/sudo-prompt" = fetchurl {
-      name = "sudo-prompt@9.2.1";
-      url = "https://registry.npmjs.org/sudo-prompt/-/sudo-prompt-9.2.1.tgz";
-      hash = "sha256-7W4gl5nCOp+ZvqQCnAFeB3GJEUpvuxEYAQxTsFoEvOg=";
+    "@react-native-community/cli-types" = fetchurl {
+      name = "@react-native-community/cli-types@18.0.0";
+      url = "https://registry.npmjs.org/@react-native-community/cli-types/-/cli-types-18.0.0.tgz";
+      hash = "sha256-/bnM5nEdHxJJU48YXZuLdQzjl91sLacJLdgLxGgdNE8=";
+    };
+    "@react-native-community/cli-types/joi" = fetchurl {
+      name = "joi@17.13.3";
+      url = "https://registry.npmjs.org/joi/-/joi-17.13.3.tgz";
+      hash = "sha256-GFF4IKzKt0aEPBmjxDU7DdgkIr1OxeROhrcPJcrBWRU=";
+    };
+    "@react-native-community/cli/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
     "@react-native/assets-registry" = fetchurl {
       name = "@react-native/assets-registry@0.76.7";
@@ -1621,6 +2191,11 @@
       url = "https://registry.npmjs.org/@react-native/community-cli-plugin/-/community-cli-plugin-0.76.7.tgz";
       hash = "sha256-UITDrZT9oZRMBT0xwqFxy0R+COCY611TstF9kVJp+7Y=";
     };
+    "@react-native/community-cli-plugin/node-fetch" = fetchurl {
+      name = "node-fetch@2.7.0";
+      url = "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz";
+      hash = "sha256-pwNIZpsB22AvrxQOmE5hsBxDgPm0v15GC3lgkCQSgys=";
+    };
     "@react-native/community-cli-plugin/semver" = fetchurl {
       name = "semver@7.6.3";
       url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
@@ -1645,6 +2220,11 @@
       name = "ms@2.0.0";
       url = "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz";
       hash = "sha256-NiFSq4hkGB/DNZo8RA7sWM4+GPdzsN3k2IqE/hPXPss=";
+    };
+    "@react-native/dev-middleware/open" = fetchurl {
+      name = "open@7.4.2";
+      url = "https://registry.npmjs.org/open/-/open-7.4.2.tgz";
+      hash = "sha256-lUN+uYBGugIlwGFBKBH9erk7kuR6vSMkICGxROuOsbc=";
     };
     "@react-native/gradle-plugin" = fetchurl {
       name = "@react-native/gradle-plugin@0.76.7";
@@ -1677,84 +2257,59 @@
       hash = "sha256-e6ULrtYWvHRcjIgXS4JEIVMtT8wACcgWAiKT1ajQRt8=";
     };
     "@react-navigation/bottom-tabs" = fetchurl {
-      name = "@react-navigation/bottom-tabs@7.2.0";
-      url = "https://registry.npmjs.org/@react-navigation/bottom-tabs/-/bottom-tabs-7.2.0.tgz";
-      hash = "sha256-TfGgT8of7qSltHhmfnaWkSWnJaOx23ZERR/vyhplZMU=";
+      name = "@react-navigation/bottom-tabs@7.3.3";
+      url = "https://registry.npmjs.org/@react-navigation/bottom-tabs/-/bottom-tabs-7.3.3.tgz";
+      hash = "sha256-Ze3G68SO5MXruQWgylSFm8BglHi89+eFSgKy7WM+1Tc=";
     };
     "@react-navigation/core" = fetchurl {
-      name = "@react-navigation/core@7.3.1";
-      url = "https://registry.npmjs.org/@react-navigation/core/-/core-7.3.1.tgz";
-      hash = "sha256-bnmbrKZuuqHDK9Yctv+UZRbkO34sygKiIn/vhOfzcvc=";
+      name = "@react-navigation/core@7.7.0";
+      url = "https://registry.npmjs.org/@react-navigation/core/-/core-7.7.0.tgz";
+      hash = "sha256-Zl8ouJqh/7lwmZDNhnRamvIPIK31TAgB5BAu6HwCURs=";
     };
     "@react-navigation/elements" = fetchurl {
-      name = "@react-navigation/elements@2.2.5";
-      url = "https://registry.npmjs.org/@react-navigation/elements/-/elements-2.2.5.tgz";
-      hash = "sha256-CtFjnow6jc4GKE1t1/d+owmSI+9m7lP6+uP58aMDLIU=";
+      name = "@react-navigation/elements@2.3.1";
+      url = "https://registry.npmjs.org/@react-navigation/elements/-/elements-2.3.1.tgz";
+      hash = "sha256-cus91YVCWi9pYqqIUu1CfGJ9GUWWBBCr5eWsbI7u6fo=";
     };
     "@react-navigation/native" = fetchurl {
-      name = "@react-navigation/native@7.0.14";
-      url = "https://registry.npmjs.org/@react-navigation/native/-/native-7.0.14.tgz";
-      hash = "sha256-Ea3+QWE02xJ9Iacmxv5Pydic2jBAdP5+qN040wils9U=";
+      name = "@react-navigation/native@7.0.19";
+      url = "https://registry.npmjs.org/@react-navigation/native/-/native-7.0.19.tgz";
+      hash = "sha256-NIDAT9qQi8FqXK/2SEyW8Zmp6AblDf3D5CZfpyG+qnI=";
     };
     "@react-navigation/native-stack" = fetchurl {
-      name = "@react-navigation/native-stack@7.2.0";
-      url = "https://registry.npmjs.org/@react-navigation/native-stack/-/native-stack-7.2.0.tgz";
-      hash = "sha256-p4AyMXG3x5L+HWEI5IFxkT0+uHANPsxAWjmyi4jNfs4=";
+      name = "@react-navigation/native-stack@7.3.3";
+      url = "https://registry.npmjs.org/@react-navigation/native-stack/-/native-stack-7.3.3.tgz";
+      hash = "sha256-APMxoR0bKnP7uaGqFQQQXXrHNJuQOlHpVHv4PuUFxiM=";
     };
     "@react-navigation/routers" = fetchurl {
-      name = "@react-navigation/routers@7.1.2";
-      url = "https://registry.npmjs.org/@react-navigation/routers/-/routers-7.1.2.tgz";
-      hash = "sha256-gmV8pxgnxcRBVdSIaQdWpBiUk5ro76uC5Bztdzi6mjo=";
+      name = "@react-navigation/routers@7.3.1";
+      url = "https://registry.npmjs.org/@react-navigation/routers/-/routers-7.3.1.tgz";
+      hash = "sha256-gO831jv0M9rdS5kKu7ZDasQWl6Y4Dj8NLYJJ3u22b1U=";
     };
-    "@remix-run/node" = fetchurl {
-      name = "@remix-run/node@2.15.3";
-      url = "https://registry.npmjs.org/@remix-run/node/-/node-2.15.3.tgz";
-      hash = "sha256-jfg16UNyfEEJv83GIsQH5Spg6MH1yb6bGBUVjO2ztu8=";
-    };
-    "@remix-run/router" = fetchurl {
-      name = "@remix-run/router@1.22.0";
-      url = "https://registry.npmjs.org/@remix-run/router/-/router-1.22.0.tgz";
-      hash = "sha256-9MM7LKTU7dZP93u8u9Bs68liEKJgZjfUsOFV2Jp6wts=";
-    };
-    "@remix-run/server-runtime" = fetchurl {
-      name = "@remix-run/server-runtime@2.15.3";
-      url = "https://registry.npmjs.org/@remix-run/server-runtime/-/server-runtime-2.15.3.tgz";
-      hash = "sha256-1RveNYd5b1nS2feIxTnKFMPzvkdNpPbANtT7dBz2ZJ4=";
-    };
-    "@remix-run/server-runtime/source-map" = fetchurl {
-      name = "source-map@0.7.4";
-      url = "https://registry.npmjs.org/source-map/-/source-map-0.7.4.tgz";
-      hash = "sha256-Zd6n4olj7wreWkemkh00eC+fs1hjBF74YE7JBnOUfT0=";
-    };
-    "@remix-run/web-blob" = fetchurl {
-      name = "@remix-run/web-blob@3.1.0";
-      url = "https://registry.npmjs.org/@remix-run/web-blob/-/web-blob-3.1.0.tgz";
-      hash = "sha256-3mtcmEgSSz/WlVBaPyvGfrKu1vQJFlheTsoxjuLKvIA=";
-    };
-    "@remix-run/web-fetch" = fetchurl {
-      name = "@remix-run/web-fetch@4.4.2";
-      url = "https://registry.npmjs.org/@remix-run/web-fetch/-/web-fetch-4.4.2.tgz";
-      hash = "sha256-+xZnxaftJb+8ghF8SY5ySrJdGnjVd/U8Q4NeUJUfw2Y=";
-    };
-    "@remix-run/web-file" = fetchurl {
-      name = "@remix-run/web-file@3.1.0";
-      url = "https://registry.npmjs.org/@remix-run/web-file/-/web-file-3.1.0.tgz";
-      hash = "sha256-CiHkByKja/6FSzuzxd1LxHht+zMCI3weA/N4PAr2xA0=";
-    };
-    "@remix-run/web-form-data" = fetchurl {
-      name = "@remix-run/web-form-data@3.1.0";
-      url = "https://registry.npmjs.org/@remix-run/web-form-data/-/web-form-data-3.1.0.tgz";
-      hash = "sha256-3l9pBdNX4lVGr933vzREDbqDqU2mN/m7/TQgu/Zwies=";
-    };
-    "@remix-run/web-stream" = fetchurl {
-      name = "@remix-run/web-stream@1.1.0";
-      url = "https://registry.npmjs.org/@remix-run/web-stream/-/web-stream-1.1.0.tgz";
-      hash = "sha256-ulrBDwuI+fKIljl3DpE6fs4YWMyuaX1sE+AwU0i7z4s=";
+    "@segment/ajv-human-errors" = fetchurl {
+      name = "@segment/ajv-human-errors@2.15.0";
+      url = "https://registry.npmjs.org/@segment/ajv-human-errors/-/ajv-human-errors-2.15.0.tgz";
+      hash = "sha256-VZuNKyYEt50JHFHsnvhQ2OHd2fvHJifQVOt4Fz/iLrE=";
     };
     "@segment/loosely-validate-event" = fetchurl {
       name = "@segment/loosely-validate-event@2.0.0";
       url = "https://registry.npmjs.org/@segment/loosely-validate-event/-/loosely-validate-event-2.0.0.tgz";
       hash = "sha256-41TLYnppgSVEsBxWHogy3u9Rt0MRDk7N8/uBRBR1UWM=";
+    };
+    "@sideway/address" = fetchurl {
+      name = "@sideway/address@4.1.5";
+      url = "https://registry.npmjs.org/@sideway/address/-/address-4.1.5.tgz";
+      hash = "sha256-nxpxX8A83puJyAoSeleJQPlkWbnZRX4JUb5uzpVN9tc=";
+    };
+    "@sideway/formula" = fetchurl {
+      name = "@sideway/formula@3.0.1";
+      url = "https://registry.npmjs.org/@sideway/formula/-/formula-3.0.1.tgz";
+      hash = "sha256-4Umam6bmSm6CEDLnqkCryF3go7N4No/hR/BYI+dnMj4=";
+    };
+    "@sideway/pinpoint" = fetchurl {
+      name = "@sideway/pinpoint@2.0.0";
+      url = "https://registry.npmjs.org/@sideway/pinpoint/-/pinpoint-2.0.0.tgz";
+      hash = "sha256-GEHfMA4rjg/yMKOXt+/mZbc9vL4QK0gm4d/QWeTHKmY=";
     };
     "@sinclair/typebox" = fetchurl {
       name = "@sinclair/typebox@0.27.8";
@@ -1772,479 +2327,479 @@
       hash = "sha256-Q3a2X5lwhaZXoVim2z52uKQCD7vtsA66jO2fBT9C7YY=";
     };
     "@tamagui/accordion" = fetchurl {
-      name = "@tamagui/accordion@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/accordion/-/accordion-1.125.16.tgz";
-      hash = "sha256-fPAiHzu6UGNWcuDBcOnkEBrnGLRSATAczuOOZFMYknM=";
+      name = "@tamagui/accordion@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/accordion/-/accordion-1.125.31.tgz";
+      hash = "sha256-iu5YaB2sYRdH4kTP4fC9V1QXWWzDgxKyaM4Bf617Z9c=";
     };
     "@tamagui/adapt" = fetchurl {
-      name = "@tamagui/adapt@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/adapt/-/adapt-1.125.16.tgz";
-      hash = "sha256-qF5s5AIw4ttXt0KeGlirdKz0MEiEWVXpVaCFBYzeFOM=";
+      name = "@tamagui/adapt@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/adapt/-/adapt-1.125.31.tgz";
+      hash = "sha256-WLGhVBvgdk/HNcy2eO4AUlrZ+q7wpdKmufc9A27JAKQ=";
     };
     "@tamagui/alert-dialog" = fetchurl {
-      name = "@tamagui/alert-dialog@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/alert-dialog/-/alert-dialog-1.125.16.tgz";
-      hash = "sha256-kwk5NwL1gqiv4b0O6T3Cz9eyCpwwwfxYQy7K5uyQORU=";
+      name = "@tamagui/alert-dialog@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/alert-dialog/-/alert-dialog-1.125.31.tgz";
+      hash = "sha256-kR6QgUDmjDKMxRx2eGWfrjDyYXbqMnUw9wiLZGMLa5Q=";
     };
     "@tamagui/animate" = fetchurl {
-      name = "@tamagui/animate@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/animate/-/animate-1.125.16.tgz";
-      hash = "sha256-SODr9/lxEhCfu1OdFaV7RAuEvSk9q75ElDp6T47Hj04=";
+      name = "@tamagui/animate@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/animate/-/animate-1.125.31.tgz";
+      hash = "sha256-+wi/vI5xbuyHRzPGfiwPbezNH6TCm+R4rPbyU7lHVc4=";
     };
     "@tamagui/animate-presence" = fetchurl {
-      name = "@tamagui/animate-presence@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/animate-presence/-/animate-presence-1.125.16.tgz";
-      hash = "sha256-ipp70muLpCwHLUYxCmbNT/x+i3asS4XF2SyxAQepSWw=";
+      name = "@tamagui/animate-presence@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/animate-presence/-/animate-presence-1.125.31.tgz";
+      hash = "sha256-vqG1Uf2auiKPfR6Pxg0qCk5EngOKJjpvgmEsahB69SY=";
     };
     "@tamagui/animations-css" = fetchurl {
-      name = "@tamagui/animations-css@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/animations-css/-/animations-css-1.125.16.tgz";
-      hash = "sha256-HLXZYRTe6UqIxzFto7l1Zr9HI1GUpi/nWGOrifxxPjU=";
+      name = "@tamagui/animations-css@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/animations-css/-/animations-css-1.125.31.tgz";
+      hash = "sha256-FUjs8rIgParIabI3RFGcagr4E/BJCMEeemwsWrA1G7U=";
     };
     "@tamagui/animations-moti" = fetchurl {
-      name = "@tamagui/animations-moti@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/animations-moti/-/animations-moti-1.125.16.tgz";
-      hash = "sha256-cHh3gz/G6OnT7kAk7qCBqAVKQ7WFNk0Proj0wevsmvQ=";
+      name = "@tamagui/animations-moti@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/animations-moti/-/animations-moti-1.125.31.tgz";
+      hash = "sha256-Vmvfwa1H2sAGcY//i7mPLoAVL2fUcDoHNCKO9j7WJqY=";
     };
     "@tamagui/animations-react-native" = fetchurl {
-      name = "@tamagui/animations-react-native@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/animations-react-native/-/animations-react-native-1.125.16.tgz";
-      hash = "sha256-M1TUzwdTHzMc7IJFoRghOgKs8YoC1wW6DUM3mR27UrA=";
+      name = "@tamagui/animations-react-native@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/animations-react-native/-/animations-react-native-1.125.31.tgz";
+      hash = "sha256-OjNVBFUg6O2oWRYi089L/GExyKQZmbSQ+PwWQg/NvTY=";
     };
     "@tamagui/aria-hidden" = fetchurl {
-      name = "@tamagui/aria-hidden@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/aria-hidden/-/aria-hidden-1.125.16.tgz";
-      hash = "sha256-tyvyU+Q8w+2d/Ykux52jXssGVjPcrkG3Hy+NOS4yJgM=";
+      name = "@tamagui/aria-hidden@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/aria-hidden/-/aria-hidden-1.125.31.tgz";
+      hash = "sha256-9Qk7dUDCKKQOFSlbI1ncpEdMHqGd0dbM8jllF++LBkg=";
     };
     "@tamagui/avatar" = fetchurl {
-      name = "@tamagui/avatar@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/avatar/-/avatar-1.125.16.tgz";
-      hash = "sha256-fkMgD/+xr0Sr59H6aNw3V6vP/fOfBMEJ4lPebGKnK5M=";
+      name = "@tamagui/avatar@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/avatar/-/avatar-1.125.31.tgz";
+      hash = "sha256-KTxQyLZjsj/tKtg4vs90dpqMyMAjh1f82nd2DTzy60o=";
     };
     "@tamagui/button" = fetchurl {
-      name = "@tamagui/button@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/button/-/button-1.125.16.tgz";
-      hash = "sha256-b7RqI6WoDU0a4DMF5CVqHThgNT82q0HMBPCkK+JBFRs=";
+      name = "@tamagui/button@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/button/-/button-1.125.31.tgz";
+      hash = "sha256-n+6hWyfsqdjg+BGPFr38vQVfW7fIgrZq11GaN9KsPkA=";
     };
     "@tamagui/card" = fetchurl {
-      name = "@tamagui/card@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/card/-/card-1.125.16.tgz";
-      hash = "sha256-NawEb6jWS0Hxj3kKn6RtqvokxfPt9n0HcNbNlmpSMj8=";
+      name = "@tamagui/card@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/card/-/card-1.125.31.tgz";
+      hash = "sha256-mLWhc0g+M5eL6xOYmkZ4IMNigKEpBB458MjnzQAbFVU=";
     };
     "@tamagui/checkbox" = fetchurl {
-      name = "@tamagui/checkbox@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/checkbox/-/checkbox-1.125.16.tgz";
-      hash = "sha256-uLyyGgkoqBJVNpGoyKAcE0xLGnZ8ibWzveCRgeZENjs=";
+      name = "@tamagui/checkbox@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/checkbox/-/checkbox-1.125.31.tgz";
+      hash = "sha256-sMassqnjexuDB/cis1/f9f/p3rGCEv8kP4wTg3bWZkI=";
     };
     "@tamagui/checkbox-headless" = fetchurl {
-      name = "@tamagui/checkbox-headless@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/checkbox-headless/-/checkbox-headless-1.125.16.tgz";
-      hash = "sha256-HjubcJCJiPvTUCfDFtzbnI4pGfeb4ZeMrS7Z5ejVfpk=";
+      name = "@tamagui/checkbox-headless@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/checkbox-headless/-/checkbox-headless-1.125.31.tgz";
+      hash = "sha256-rZQEzpOWbHUM0HQxYfWYCbYUH8SCTbbuDFOFPXeowsQ=";
     };
     "@tamagui/collapsible" = fetchurl {
-      name = "@tamagui/collapsible@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/collapsible/-/collapsible-1.125.16.tgz";
-      hash = "sha256-up59qlLiQM5XnX/aYA6uQecLPm7OsGgn3TbeUHc02ic=";
+      name = "@tamagui/collapsible@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/collapsible/-/collapsible-1.125.31.tgz";
+      hash = "sha256-liIyqRKihQOM7yktQNSwoGakAUypypF7u2tqzm0F040=";
     };
     "@tamagui/collection" = fetchurl {
-      name = "@tamagui/collection@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/collection/-/collection-1.125.16.tgz";
-      hash = "sha256-OuPZ5WHs3iO0vQuL3LqGSZuD4AZvg17Uvh6fo2IUJqM=";
+      name = "@tamagui/collection@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/collection/-/collection-1.125.31.tgz";
+      hash = "sha256-x6KGUmFQVIgWneO3EKZ9di+FQJclnTeFHRFn7oeAzf8=";
     };
     "@tamagui/colors" = fetchurl {
-      name = "@tamagui/colors@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/colors/-/colors-1.125.16.tgz";
-      hash = "sha256-/1ux6GIqz8+bgypuUrJR1UpltE5yacARIIN7VDvp2/c=";
+      name = "@tamagui/colors@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/colors/-/colors-1.125.31.tgz";
+      hash = "sha256-bekGq1oJumFXU0mH8Uwac8bV5SbHF5HyF3iHhmJVkeA=";
     };
     "@tamagui/compose-refs" = fetchurl {
-      name = "@tamagui/compose-refs@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/compose-refs/-/compose-refs-1.125.16.tgz";
-      hash = "sha256-TJbjq8ypjJ/z4VXdGOFYBIqcjLnpxuquCEe3UcD1VBM=";
+      name = "@tamagui/compose-refs@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/compose-refs/-/compose-refs-1.125.31.tgz";
+      hash = "sha256-lHwQIfw9oSLFFmp24hcyc7TYMQx00+qUiN2Wg8AjviY=";
     };
     "@tamagui/config" = fetchurl {
-      name = "@tamagui/config@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/config/-/config-1.125.16.tgz";
-      hash = "sha256-PTBeNX27C205xb0t8ERYu99E7AgkNPurBZCaQRVPqv4=";
+      name = "@tamagui/config@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/config/-/config-1.125.31.tgz";
+      hash = "sha256-UtYVI/6fcOr1hAf3F4VhSWZrUPboOkDoaUMz45NyWlE=";
     };
     "@tamagui/constants" = fetchurl {
-      name = "@tamagui/constants@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/constants/-/constants-1.125.16.tgz";
-      hash = "sha256-z7K3AIvG+nVPwassLexs71QtcEhpoOMix0am5ebl7Jg=";
+      name = "@tamagui/constants@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/constants/-/constants-1.125.31.tgz";
+      hash = "sha256-BdBidqJoCxL4PHbvESuh2FRPRcmikSZvkURlyIvpjZI=";
     };
     "@tamagui/core" = fetchurl {
-      name = "@tamagui/core@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/core/-/core-1.125.16.tgz";
-      hash = "sha256-3R/U5H3qNG/8jqBoeZx8o+zcFYXKLab1S7FVYsMDN+w=";
+      name = "@tamagui/core@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/core/-/core-1.125.31.tgz";
+      hash = "sha256-pUQ324QykyTobp257T92v92pSiktzF8CMwyM9HJtP9Q=";
     };
     "@tamagui/create-context" = fetchurl {
-      name = "@tamagui/create-context@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/create-context/-/create-context-1.125.16.tgz";
-      hash = "sha256-Xco53PC2plzSNLrOGVXBYVDdUDsf742wftlUjwkGeVY=";
+      name = "@tamagui/create-context@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/create-context/-/create-context-1.125.31.tgz";
+      hash = "sha256-xQs3TbYZlwvGe7XqqmMmGJsGKpmdNkIv/p5kpL+gMUI=";
     };
     "@tamagui/create-theme" = fetchurl {
-      name = "@tamagui/create-theme@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/create-theme/-/create-theme-1.125.16.tgz";
-      hash = "sha256-QJF9P6sQ6w7rHYbaRIrZCdZLM10cU3YfLRzsDcW5J5s=";
+      name = "@tamagui/create-theme@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/create-theme/-/create-theme-1.125.31.tgz";
+      hash = "sha256-uqJof9iixFsVmABYojJv2i6eosQ3F5V9V3bhESPu5mY=";
     };
     "@tamagui/cubic-bezier-animator" = fetchurl {
-      name = "@tamagui/cubic-bezier-animator@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/cubic-bezier-animator/-/cubic-bezier-animator-1.125.16.tgz";
-      hash = "sha256-jits1iB7Tpr4m0ZTB8IcyR0o7GcNrZDuSg2K+ljWb7M=";
+      name = "@tamagui/cubic-bezier-animator@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/cubic-bezier-animator/-/cubic-bezier-animator-1.125.31.tgz";
+      hash = "sha256-bRIR7eNseBUaAPcjLgJZxmUzeY2/4u2e72VX8zThiu8=";
     };
     "@tamagui/dialog" = fetchurl {
-      name = "@tamagui/dialog@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/dialog/-/dialog-1.125.16.tgz";
-      hash = "sha256-DtbEt5iw7EVq4LVYjH6ET/gyjb0DF6VaYJdyNeQJIag=";
+      name = "@tamagui/dialog@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/dialog/-/dialog-1.125.31.tgz";
+      hash = "sha256-gN4SjbKHt+N+aijgl00RK00HTXDRtQj7g0z7Y5YAXQQ=";
     };
     "@tamagui/dismissable" = fetchurl {
-      name = "@tamagui/dismissable@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/dismissable/-/dismissable-1.125.16.tgz";
-      hash = "sha256-JJ+gWyXyR8zbOngtY+OL2TO/TV8hYAZI27iQl2QUd3Q=";
+      name = "@tamagui/dismissable@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/dismissable/-/dismissable-1.125.31.tgz";
+      hash = "sha256-z79Qgrajzr9ZQVaJQUfU8o5/4mbcarJYGDwZ66sW0IQ=";
     };
     "@tamagui/elements" = fetchurl {
-      name = "@tamagui/elements@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/elements/-/elements-1.125.16.tgz";
-      hash = "sha256-QjnmKw1PfXxpdSInEZmSdfQzzR93IAqsKEXtfe3tlCY=";
+      name = "@tamagui/elements@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/elements/-/elements-1.125.31.tgz";
+      hash = "sha256-SrGFOqK18uoVYloHWakZmtEpNYos++6CoSNyU5IoJgU=";
     };
     "@tamagui/fake-react-native" = fetchurl {
-      name = "@tamagui/fake-react-native@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/fake-react-native/-/fake-react-native-1.125.16.tgz";
-      hash = "sha256-K+wRXUwf1s4MFvbz0y1JD7S0aHqGyJAtyzbx9rXQYzk=";
+      name = "@tamagui/fake-react-native@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/fake-react-native/-/fake-react-native-1.125.31.tgz";
+      hash = "sha256-kCpHsf8o25O7x1VO6zMYfgUDCJG9IRMQyuVnNHGdwHw=";
     };
     "@tamagui/floating" = fetchurl {
-      name = "@tamagui/floating@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/floating/-/floating-1.125.16.tgz";
-      hash = "sha256-hyZ/nrjVmPCwZV7ab+XY9TqLh6/DOY8tTpordVRxls8=";
+      name = "@tamagui/floating@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/floating/-/floating-1.125.31.tgz";
+      hash = "sha256-wMecXycrP2bftfwiMjRL6LXWbgu/cS36BPYyL1tSbSs=";
     };
     "@tamagui/focus-scope" = fetchurl {
-      name = "@tamagui/focus-scope@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/focus-scope/-/focus-scope-1.125.16.tgz";
-      hash = "sha256-UTaTlZ4iXS6D7p92G4PiRp3hi8F6JxZBCEFjfGVnAxc=";
+      name = "@tamagui/focus-scope@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/focus-scope/-/focus-scope-1.125.31.tgz";
+      hash = "sha256-2NqGObZIH7Xy8LCo6Rz7pOfMFsLZ3Xsmq46BarXELy8=";
     };
     "@tamagui/focusable" = fetchurl {
-      name = "@tamagui/focusable@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/focusable/-/focusable-1.125.16.tgz";
-      hash = "sha256-PsclcIr+2XnsoZDPU9CHTD27hKs8srgrHJ2JuFvxJv4=";
+      name = "@tamagui/focusable@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/focusable/-/focusable-1.125.31.tgz";
+      hash = "sha256-NP+TDWLSRYUA2j2C4xm9PldHVYAHZsjwSzpz8q5YpMg=";
     };
     "@tamagui/font-inter" = fetchurl {
-      name = "@tamagui/font-inter@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/font-inter/-/font-inter-1.125.16.tgz";
-      hash = "sha256-/sT1EL0o51rDYptlGg7BeRDyaeXl2cxbI5UbIM3qwQA=";
+      name = "@tamagui/font-inter@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/font-inter/-/font-inter-1.125.31.tgz";
+      hash = "sha256-enh/MzEx3Cv2pQO43d7IJUZcnaNtxL0RbMBZbWe40yo=";
     };
     "@tamagui/font-silkscreen" = fetchurl {
-      name = "@tamagui/font-silkscreen@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/font-silkscreen/-/font-silkscreen-1.125.16.tgz";
-      hash = "sha256-VDh7Cl38ZaR3Wbju9nxG4drIJhgkajv5s32rmuE9TbE=";
+      name = "@tamagui/font-silkscreen@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/font-silkscreen/-/font-silkscreen-1.125.31.tgz";
+      hash = "sha256-sCs3FIpV8LQeMJHNotq1rYnJ61DqDh8OIMG3Ct72KpI=";
     };
     "@tamagui/font-size" = fetchurl {
-      name = "@tamagui/font-size@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/font-size/-/font-size-1.125.16.tgz";
-      hash = "sha256-GZkleduT5U1/St7uZ/JM6ZkElIriReSG4CpUMg05xlI=";
+      name = "@tamagui/font-size@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/font-size/-/font-size-1.125.31.tgz";
+      hash = "sha256-N0vkQhs9xxJfuENY1N2tajOVKXT2AY4N64jXkM5jfiA=";
     };
     "@tamagui/form" = fetchurl {
-      name = "@tamagui/form@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/form/-/form-1.125.16.tgz";
-      hash = "sha256-lUvMjx4jy1Ale+6LEX5qYv7he2BBvDPmBjFolg0OgGo=";
+      name = "@tamagui/form@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/form/-/form-1.125.31.tgz";
+      hash = "sha256-BKPVXjNDN8WNY+TOLleNcsQt0hpqr0i/HnuWy5GGd1M=";
     };
     "@tamagui/get-button-sized" = fetchurl {
-      name = "@tamagui/get-button-sized@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/get-button-sized/-/get-button-sized-1.125.16.tgz";
-      hash = "sha256-Xs5Q6oZZR8W2mStAfhPM1Ev6+H/elDoy6+nOSWS/h98=";
+      name = "@tamagui/get-button-sized@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/get-button-sized/-/get-button-sized-1.125.31.tgz";
+      hash = "sha256-nLLrguo/1DuQIEQ0+NlhIMe7MBXQ3ivDN8qh9H71/mo=";
     };
     "@tamagui/get-font-sized" = fetchurl {
-      name = "@tamagui/get-font-sized@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/get-font-sized/-/get-font-sized-1.125.16.tgz";
-      hash = "sha256-aUfOPfeLT7BS6CJ2Szalyls5JWVl/aa7pOhHSarccdY=";
+      name = "@tamagui/get-font-sized@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/get-font-sized/-/get-font-sized-1.125.31.tgz";
+      hash = "sha256-ArptShbk754yBpaBnYSclbLZjaCU2GTcQmYAUFi7f44=";
     };
     "@tamagui/get-token" = fetchurl {
-      name = "@tamagui/get-token@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/get-token/-/get-token-1.125.16.tgz";
-      hash = "sha256-Kjf9O56ORFq26gqN9j7bdl/T8LHdWcfzzH6RILYjGlc=";
+      name = "@tamagui/get-token@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/get-token/-/get-token-1.125.31.tgz";
+      hash = "sha256-rzjje2Hmcgv7L2lzYI8dVUvnB+oXsq/FFEW9vF0mwNM=";
     };
     "@tamagui/group" = fetchurl {
-      name = "@tamagui/group@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/group/-/group-1.125.16.tgz";
-      hash = "sha256-Eib+BNvsteNTUDpAKW+7NNA/GMQYt+CcMM4fgYyt0Oc=";
+      name = "@tamagui/group@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/group/-/group-1.125.31.tgz";
+      hash = "sha256-tlFPSxzFcpXoNw4BTChYR/aiKwVUrc2QDiH92SS7pL0=";
     };
     "@tamagui/helpers" = fetchurl {
-      name = "@tamagui/helpers@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/helpers/-/helpers-1.125.16.tgz";
-      hash = "sha256-W0ldqQaJTMl7ADRbujqJYv979nGNXnOTOJpm171BLxU=";
+      name = "@tamagui/helpers@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/helpers/-/helpers-1.125.31.tgz";
+      hash = "sha256-03XUGGN1lo0C4DusyOj/M/IpanqUk1detzEMxWiYJmw=";
     };
     "@tamagui/helpers-tamagui" = fetchurl {
-      name = "@tamagui/helpers-tamagui@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/helpers-tamagui/-/helpers-tamagui-1.125.16.tgz";
-      hash = "sha256-9AXYK6z6MZbQuN6Ba++uNK1JcTq6v6A/65pGCbdGuqE=";
+      name = "@tamagui/helpers-tamagui@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/helpers-tamagui/-/helpers-tamagui-1.125.31.tgz";
+      hash = "sha256-14E0Hi3yThkKvyI0YqCyKiPzouGuYUyjWWMqqQygsdw=";
     };
     "@tamagui/image" = fetchurl {
-      name = "@tamagui/image@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/image/-/image-1.125.16.tgz";
-      hash = "sha256-srtJW11S4+eGmvnUMD01bN3GnGhUjiui3nyvMLxMo8g=";
+      name = "@tamagui/image@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/image/-/image-1.125.31.tgz";
+      hash = "sha256-7Qv2R69aAXyqVuAB7F5g4IMhqAQxmne9d1ODeEaoY0M=";
     };
     "@tamagui/label" = fetchurl {
-      name = "@tamagui/label@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/label/-/label-1.125.16.tgz";
-      hash = "sha256-gbxh5/otYeh6BBVWgIbOf3U7YLBNvjCOByt0xp0rW4M=";
+      name = "@tamagui/label@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/label/-/label-1.125.31.tgz";
+      hash = "sha256-2oeLZIloM6xpZlAxjQiiIORabiDHKRmegt9QuWlHqsg=";
     };
     "@tamagui/linear-gradient" = fetchurl {
-      name = "@tamagui/linear-gradient@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/linear-gradient/-/linear-gradient-1.125.16.tgz";
-      hash = "sha256-aKn50Me0m1Id90OmVDLPTlIO30e1JaBwzk6oCFfMws4=";
+      name = "@tamagui/linear-gradient@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/linear-gradient/-/linear-gradient-1.125.31.tgz";
+      hash = "sha256-37mnwwhodntC3W/tOYEuvFFkyvLG0WYyL4JfuY0OV/4=";
     };
     "@tamagui/list-item" = fetchurl {
-      name = "@tamagui/list-item@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/list-item/-/list-item-1.125.16.tgz";
-      hash = "sha256-gzbFgQdyopXyf5/nJIvfvFHaYKyB/DAxhl0LapvABCw=";
+      name = "@tamagui/list-item@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/list-item/-/list-item-1.125.31.tgz";
+      hash = "sha256-2oWyavSCzC7jHVQRYE+2lm5VUIc4W7ahBHS3I+DEJZs=";
     };
     "@tamagui/normalize-css-color" = fetchurl {
-      name = "@tamagui/normalize-css-color@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/normalize-css-color/-/normalize-css-color-1.125.16.tgz";
-      hash = "sha256-1LcbYML9MZLPfCDigWXFqFTxXreXzG40EThv9InRY3I=";
+      name = "@tamagui/normalize-css-color@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/normalize-css-color/-/normalize-css-color-1.125.31.tgz";
+      hash = "sha256-hZXJJKw5v1pQ1pURCyeRzGe+wpj18ygBc8y/hYRgCdg=";
     };
     "@tamagui/polyfill-dev" = fetchurl {
-      name = "@tamagui/polyfill-dev@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/polyfill-dev/-/polyfill-dev-1.125.16.tgz";
-      hash = "sha256-dhfl2pjlngh5q1PAlACLTduIdcBYfuXTJr5qGn9Dtnc=";
+      name = "@tamagui/polyfill-dev@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/polyfill-dev/-/polyfill-dev-1.125.31.tgz";
+      hash = "sha256-JNdAerxG5xrLq2QraheuqkgxcNBktlsyBJHMBZN4Z8Y=";
     };
     "@tamagui/popover" = fetchurl {
-      name = "@tamagui/popover@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/popover/-/popover-1.125.16.tgz";
-      hash = "sha256-dEXKJ2gaXp465+U3dMNo/Qscm/9I6EPoit9u/5D3Jl8=";
+      name = "@tamagui/popover@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/popover/-/popover-1.125.31.tgz";
+      hash = "sha256-q7+gQGpmX8ZPGip3b8Z9D5bstbn8lCWz36nHwpcYCuQ=";
     };
     "@tamagui/popper" = fetchurl {
-      name = "@tamagui/popper@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/popper/-/popper-1.125.16.tgz";
-      hash = "sha256-+vQVUzYr38IK1m06mcTRjOHf22bk2PKEfp0LG/pQZ/s=";
+      name = "@tamagui/popper@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/popper/-/popper-1.125.31.tgz";
+      hash = "sha256-dxnY3toqZX8CEkde6cKFGu+o49JBTb65mDCrSoT4HVA=";
     };
     "@tamagui/portal" = fetchurl {
-      name = "@tamagui/portal@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/portal/-/portal-1.125.16.tgz";
-      hash = "sha256-ovhWKsgJHrdWaROZDRK0qtrkN3wR6+1+uTBMAvwX0WA=";
+      name = "@tamagui/portal@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/portal/-/portal-1.125.31.tgz";
+      hash = "sha256-UAz7qfq4lpaWOI4B8jX5pA/UonO8hPmzCPmKJB1uBdw=";
     };
     "@tamagui/progress" = fetchurl {
-      name = "@tamagui/progress@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/progress/-/progress-1.125.16.tgz";
-      hash = "sha256-kw0wJt49KwInC8Hf1z3ZcM8pLNATpjWyLGL5twWlgzc=";
+      name = "@tamagui/progress@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/progress/-/progress-1.125.31.tgz";
+      hash = "sha256-vb9tObAk6wp9BvgKZmQi2qilS9ey6Gz0VG3DH4L9WqY=";
     };
     "@tamagui/radio-group" = fetchurl {
-      name = "@tamagui/radio-group@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/radio-group/-/radio-group-1.125.16.tgz";
-      hash = "sha256-qSVesnfgGARRpzNPSBmsMRIUgYeGp8LZII8ZzJKnaVs=";
+      name = "@tamagui/radio-group@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/radio-group/-/radio-group-1.125.31.tgz";
+      hash = "sha256-8fSCUZqrHIbOkDWTZ+fdERerab3Jsoo7YMWl7dXGpMk=";
     };
     "@tamagui/radio-headless" = fetchurl {
-      name = "@tamagui/radio-headless@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/radio-headless/-/radio-headless-1.125.16.tgz";
-      hash = "sha256-p5W0C0zFCMIVnG6z/3t+fclLKCRMu6dG8qFU3hXmfRk=";
+      name = "@tamagui/radio-headless@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/radio-headless/-/radio-headless-1.125.31.tgz";
+      hash = "sha256-SlOT+3uKEIsFxo5O4nexUBj+bfnwwB4PX+7wSLyOnuU=";
     };
     "@tamagui/react-native-media-driver" = fetchurl {
-      name = "@tamagui/react-native-media-driver@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/react-native-media-driver/-/react-native-media-driver-1.125.16.tgz";
-      hash = "sha256-En5EsF6rbt4tbu/xzflMPNXUWj4BnB86RWtzUTp4yT8=";
+      name = "@tamagui/react-native-media-driver@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/react-native-media-driver/-/react-native-media-driver-1.125.31.tgz";
+      hash = "sha256-Um8v3+nwBcwoVl5FUytxaVkYMpeI/DBM5JKA6qMaBPE=";
     };
     "@tamagui/react-native-use-pressable" = fetchurl {
-      name = "@tamagui/react-native-use-pressable@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/react-native-use-pressable/-/react-native-use-pressable-1.125.16.tgz";
-      hash = "sha256-TQvdD4leM4PARmzlxSE2gO8As3bQpufOf0vXc2xiCgA=";
+      name = "@tamagui/react-native-use-pressable@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/react-native-use-pressable/-/react-native-use-pressable-1.125.31.tgz";
+      hash = "sha256-gJ5eWqB91k1Z8kmJmiXsjqK1u6zANOZyLx79TLlS6dc=";
     };
     "@tamagui/react-native-use-responder-events" = fetchurl {
-      name = "@tamagui/react-native-use-responder-events@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/react-native-use-responder-events/-/react-native-use-responder-events-1.125.16.tgz";
-      hash = "sha256-yWO7ToJAaefxhzXZZhWte+VEEExnrVbPGj6wK61bSI4=";
+      name = "@tamagui/react-native-use-responder-events@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/react-native-use-responder-events/-/react-native-use-responder-events-1.125.31.tgz";
+      hash = "sha256-VuK7mW0x5pzsUNdvkzYFBmnvtmQqavUwbhxBISsNV7o=";
     };
     "@tamagui/remove-scroll" = fetchurl {
-      name = "@tamagui/remove-scroll@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/remove-scroll/-/remove-scroll-1.125.16.tgz";
-      hash = "sha256-TYeKXfTGqEqjPDPjBXoh2GuC8NDLox0xnWueYk3JITY=";
+      name = "@tamagui/remove-scroll@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/remove-scroll/-/remove-scroll-1.125.31.tgz";
+      hash = "sha256-oRuXCstnmutHlHfydJ45ASJNcrLCRA/GqhvTpZ52vLg=";
     };
     "@tamagui/roving-focus" = fetchurl {
-      name = "@tamagui/roving-focus@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/roving-focus/-/roving-focus-1.125.16.tgz";
-      hash = "sha256-ViaEGfuVP3/4GyDbNPbCqqdIj2mYDuuLBKFBefKjreQ=";
+      name = "@tamagui/roving-focus@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/roving-focus/-/roving-focus-1.125.31.tgz";
+      hash = "sha256-OozlzQ9DrsOOzGFkjprupElnjiTHRYw/vCNzePx3Jcs=";
     };
     "@tamagui/scroll-view" = fetchurl {
-      name = "@tamagui/scroll-view@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/scroll-view/-/scroll-view-1.125.16.tgz";
-      hash = "sha256-MT34ThCPgHBqlIKUAc321LjafSSOjgCreJZW/30yE/8=";
+      name = "@tamagui/scroll-view@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/scroll-view/-/scroll-view-1.125.31.tgz";
+      hash = "sha256-3FYai7Cvj+W2SLtFV5DM4/ocSlSdpFyPlkfbeIUqDqk=";
     };
     "@tamagui/select" = fetchurl {
-      name = "@tamagui/select@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/select/-/select-1.125.16.tgz";
-      hash = "sha256-rFsI1T5tkBuoPJdpGqBUc0IiSVU5rv4CQAW6QAEccF0=";
+      name = "@tamagui/select@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/select/-/select-1.125.31.tgz";
+      hash = "sha256-QkkxyjULvWkIkrYpbdTZWx5McZjlPZp76+CawANQ8oE=";
     };
     "@tamagui/separator" = fetchurl {
-      name = "@tamagui/separator@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/separator/-/separator-1.125.16.tgz";
-      hash = "sha256-mZB7F+TYuR7S+NPqbKPSsmGNLk4qOuJvcMnTePcWLv0=";
+      name = "@tamagui/separator@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/separator/-/separator-1.125.31.tgz";
+      hash = "sha256-YWeArkj09Vp4HmBsK8n+mIyRb03EWKAnTMV+O3yp5iM=";
     };
     "@tamagui/shapes" = fetchurl {
-      name = "@tamagui/shapes@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/shapes/-/shapes-1.125.16.tgz";
-      hash = "sha256-Z7MxrJeKBtNHE6ormtCmS76RKkvTzkEpJIxk4Aj1jsY=";
+      name = "@tamagui/shapes@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/shapes/-/shapes-1.125.31.tgz";
+      hash = "sha256-LM4v9bDxKzF7NrX/3u/gVvGPekzPvIFSaz0w1jrftHs=";
     };
     "@tamagui/sheet" = fetchurl {
-      name = "@tamagui/sheet@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/sheet/-/sheet-1.125.16.tgz";
-      hash = "sha256-0JUZ+n3m6K7Wh9gs6bXWgoZkjyIwhI6hP43KMJQ3tQc=";
+      name = "@tamagui/sheet@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/sheet/-/sheet-1.125.31.tgz";
+      hash = "sha256-GMtng4RqNMOttqFjEd9Qfv5seP1jMFtDZsRl4WlDMBo=";
     };
     "@tamagui/shorthands" = fetchurl {
-      name = "@tamagui/shorthands@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/shorthands/-/shorthands-1.125.16.tgz";
-      hash = "sha256-838Krn3NcvO/9GZ4T9XS80xwzJ05NZc6mUQuwA4I7yE=";
+      name = "@tamagui/shorthands@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/shorthands/-/shorthands-1.125.31.tgz";
+      hash = "sha256-v4Pye2bVusLMZg3frRjPulsmY3i362DHgsFlFErSen0=";
     };
     "@tamagui/simple-hash" = fetchurl {
-      name = "@tamagui/simple-hash@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/simple-hash/-/simple-hash-1.125.16.tgz";
-      hash = "sha256-BX3BnzXb4ON1a/K4rTNREw8kjzFOVRh/oBQgc64AmsI=";
+      name = "@tamagui/simple-hash@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/simple-hash/-/simple-hash-1.125.31.tgz";
+      hash = "sha256-SXIsqCMTKLw4HP+dBRAP69ULkLIw8/jodTpdzZKUFMs=";
     };
     "@tamagui/slider" = fetchurl {
-      name = "@tamagui/slider@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/slider/-/slider-1.125.16.tgz";
-      hash = "sha256-x4ypXcFA6iyZ2QePBim6jwSzOEdDw+WTGMGtzYfTqTM=";
+      name = "@tamagui/slider@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/slider/-/slider-1.125.31.tgz";
+      hash = "sha256-6tN2QYGgz3MCVgbsW5sdnko8KbsEs1g3/LBgLJQ9JlY=";
     };
     "@tamagui/stacks" = fetchurl {
-      name = "@tamagui/stacks@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/stacks/-/stacks-1.125.16.tgz";
-      hash = "sha256-MwfkQ3KhmMmQUolQsg501JL4fDZ7sgU5gcVKUP0YNRw=";
+      name = "@tamagui/stacks@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/stacks/-/stacks-1.125.31.tgz";
+      hash = "sha256-8abT7XU+EFoK7WlOyEzI1UT/Kj9BTySnq8+K2ZxmvhQ=";
     };
     "@tamagui/start-transition" = fetchurl {
-      name = "@tamagui/start-transition@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/start-transition/-/start-transition-1.125.16.tgz";
-      hash = "sha256-Ye+8gU/4noN6bcuoXdN6kIHCp5I0PQ5QwZY8Rz+I30E=";
+      name = "@tamagui/start-transition@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/start-transition/-/start-transition-1.125.31.tgz";
+      hash = "sha256-zha/mEFmfBz6CocvMXOrbhtQyUjFD+8Vd54O9Wx3EXM=";
     };
     "@tamagui/switch" = fetchurl {
-      name = "@tamagui/switch@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/switch/-/switch-1.125.16.tgz";
-      hash = "sha256-rso/JtAOkWfm4nBvBpG5Qmi9e/XMH95vek50QL6j1BQ=";
+      name = "@tamagui/switch@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/switch/-/switch-1.125.31.tgz";
+      hash = "sha256-NTiWcUnoliFn0S2H5ASAPf647QTJapW1nRpE3S5VL6Y=";
     };
     "@tamagui/switch-headless" = fetchurl {
-      name = "@tamagui/switch-headless@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/switch-headless/-/switch-headless-1.125.16.tgz";
-      hash = "sha256-mqACo0zdwcoR0jsmp+8yp+P2SAN8D/o0Pw51VS3QRas=";
+      name = "@tamagui/switch-headless@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/switch-headless/-/switch-headless-1.125.31.tgz";
+      hash = "sha256-gq/mZBV3/rCFRQArnBylAk0WW9USR+Km+fymaU6xfGs=";
     };
     "@tamagui/tabs" = fetchurl {
-      name = "@tamagui/tabs@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/tabs/-/tabs-1.125.16.tgz";
-      hash = "sha256-pVqUy1kqZbS4DQyahVVhBn5oAj+UNf3yhefnY1IYu4w=";
+      name = "@tamagui/tabs@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/tabs/-/tabs-1.125.31.tgz";
+      hash = "sha256-9wye6XezFkre3QuxlwySClNja/Fx2FuuKuIINHo7u+c=";
     };
     "@tamagui/text" = fetchurl {
-      name = "@tamagui/text@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/text/-/text-1.125.16.tgz";
-      hash = "sha256-wvnaFqgoggOHcwtwrDf8kOE+JnyV27IOh/28FYnYzEI=";
+      name = "@tamagui/text@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/text/-/text-1.125.31.tgz";
+      hash = "sha256-I/Wpuvmp8G1NwlKcozOuQ3TQCw62LTp6M1pXHhEoiJQ=";
     };
     "@tamagui/theme" = fetchurl {
-      name = "@tamagui/theme@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/theme/-/theme-1.125.16.tgz";
-      hash = "sha256-pPlPuCAnouGA7RMwvRNt5+6y5nt/c51OdiKujAHEK0Y=";
+      name = "@tamagui/theme@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/theme/-/theme-1.125.31.tgz";
+      hash = "sha256-H1Kp/09XX6Qbe7glf3ffrXbhnyyAlDkBTaG3nrAUZFM=";
     };
     "@tamagui/theme-builder" = fetchurl {
-      name = "@tamagui/theme-builder@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/theme-builder/-/theme-builder-1.125.16.tgz";
-      hash = "sha256-+/53WErChUpYoVpjxWAxNJgQKLLksj1QRcnaEh3t5R0=";
+      name = "@tamagui/theme-builder@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/theme-builder/-/theme-builder-1.125.31.tgz";
+      hash = "sha256-l8g0wn/YPKDzj7M/Voem/dtBVm2rsRGYR4sleG1XdWw=";
     };
     "@tamagui/themes" = fetchurl {
-      name = "@tamagui/themes@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/themes/-/themes-1.125.16.tgz";
-      hash = "sha256-CPDNqe0nWbop8s3I1JA6Fc4MzVt+F4txUKYmP9vWgQI=";
+      name = "@tamagui/themes@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/themes/-/themes-1.125.31.tgz";
+      hash = "sha256-Tgnu6JHqhnYV6P2+xleiFXFtx0PivMmCAMntHDITRj4=";
     };
     "@tamagui/timer" = fetchurl {
-      name = "@tamagui/timer@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/timer/-/timer-1.125.16.tgz";
-      hash = "sha256-pS0n4YiKVGKyNiHcprLNAH9sM7yxTjaPpIIyd/GnfSA=";
+      name = "@tamagui/timer@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/timer/-/timer-1.125.31.tgz";
+      hash = "sha256-R1wS5hYtjGnCSvOZN0G1gIL+cuOvFdl9rOsbKOdZswA=";
     };
     "@tamagui/toggle-group" = fetchurl {
-      name = "@tamagui/toggle-group@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/toggle-group/-/toggle-group-1.125.16.tgz";
-      hash = "sha256-ByZh7a8fdzU2Xfsy7KQS/GXaTP9eAq9p+e2zyu/Ss78=";
+      name = "@tamagui/toggle-group@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/toggle-group/-/toggle-group-1.125.31.tgz";
+      hash = "sha256-eGr/ZW5LSv1iRXMGeeYH/FvHAQbFUjBRWw6S2CxnFPo=";
     };
     "@tamagui/tooltip" = fetchurl {
-      name = "@tamagui/tooltip@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/tooltip/-/tooltip-1.125.16.tgz";
-      hash = "sha256-wD+91ZPKRWYPo4rwvQ3IKNYj9UpMzKj9swVdPUpomR0=";
+      name = "@tamagui/tooltip@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/tooltip/-/tooltip-1.125.31.tgz";
+      hash = "sha256-Rlc4MpW9e2CyRqE7UMWp/75s7ebZ01F4m1rAF1Qxwmg=";
     };
     "@tamagui/types" = fetchurl {
-      name = "@tamagui/types@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/types/-/types-1.125.16.tgz";
-      hash = "sha256-pSCCpkl0XWQh3tjoatkO+j38rFLXR+hPX0fVpKdhssY=";
+      name = "@tamagui/types@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/types/-/types-1.125.31.tgz";
+      hash = "sha256-V15dykbxB1sM+Ysx5saBKg+zBvvv1CEUFzNM0tjiFms=";
     };
     "@tamagui/use-callback-ref" = fetchurl {
-      name = "@tamagui/use-callback-ref@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-callback-ref/-/use-callback-ref-1.125.16.tgz";
-      hash = "sha256-MitbkF4MnoDmBbsBKkn3NBZzoXfrnIUJ4NOegkkPNFY=";
+      name = "@tamagui/use-callback-ref@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-callback-ref/-/use-callback-ref-1.125.31.tgz";
+      hash = "sha256-xBC5uVOzg+5gK1LcK1iOIwaMGztyLxYeCjJecQfvZUs=";
     };
     "@tamagui/use-constant" = fetchurl {
-      name = "@tamagui/use-constant@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-constant/-/use-constant-1.125.16.tgz";
-      hash = "sha256-STxZLbIOyDTfTxBGBqeArt8PlBlhU6tnxpRxuVPOSs0=";
+      name = "@tamagui/use-constant@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-constant/-/use-constant-1.125.31.tgz";
+      hash = "sha256-z1WBOBLOV6uhKUo68rZ+DU/NlxWs+UryWv6OCpPJWhE=";
     };
     "@tamagui/use-controllable-state" = fetchurl {
-      name = "@tamagui/use-controllable-state@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-controllable-state/-/use-controllable-state-1.125.16.tgz";
-      hash = "sha256-eNbBUCEv0FuOTIrmCUMmoa4fWw3TPWbSbxWXtcF6wlA=";
+      name = "@tamagui/use-controllable-state@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-controllable-state/-/use-controllable-state-1.125.31.tgz";
+      hash = "sha256-Ayx/XRYVBl50t9Y5u3YqBee35DeffLgYgnK9DUmUeKc=";
     };
     "@tamagui/use-debounce" = fetchurl {
-      name = "@tamagui/use-debounce@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-debounce/-/use-debounce-1.125.16.tgz";
-      hash = "sha256-9gv2HWK2z/giEHnm0yHiCCUW+snZ3DHJ25ZcB6RjRmo=";
+      name = "@tamagui/use-debounce@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-debounce/-/use-debounce-1.125.31.tgz";
+      hash = "sha256-+o/5gqu65KS0lDsm0aqFAl2Od1dCrQtErKVqKH3580I=";
     };
     "@tamagui/use-did-finish-ssr" = fetchurl {
-      name = "@tamagui/use-did-finish-ssr@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-did-finish-ssr/-/use-did-finish-ssr-1.125.16.tgz";
-      hash = "sha256-FxqTBQY9KSo2wf0nfA5yVbcCxIGaqbziIS6rhFDv9aM=";
+      name = "@tamagui/use-did-finish-ssr@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-did-finish-ssr/-/use-did-finish-ssr-1.125.31.tgz";
+      hash = "sha256-Oxuv/2v2/eLnVZ5MYvaZN5XyUqygP6vNlD1Bxfzc23k=";
     };
     "@tamagui/use-direction" = fetchurl {
-      name = "@tamagui/use-direction@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-direction/-/use-direction-1.125.16.tgz";
-      hash = "sha256-DJTd4tVaOj29CWmH513VlVAL3bOEhD7lpwwCM1cKjPo=";
+      name = "@tamagui/use-direction@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-direction/-/use-direction-1.125.31.tgz";
+      hash = "sha256-akLHu8XqYzIecUukULqFCJRS9t07bXwbNbxXUNCsJq8=";
     };
     "@tamagui/use-escape-keydown" = fetchurl {
-      name = "@tamagui/use-escape-keydown@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-escape-keydown/-/use-escape-keydown-1.125.16.tgz";
-      hash = "sha256-IkVpe13hTlg8xVFBrDA+V9Vih6T7Uix8mZwUGDAQbi4=";
+      name = "@tamagui/use-escape-keydown@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-escape-keydown/-/use-escape-keydown-1.125.31.tgz";
+      hash = "sha256-ApT0dftedMqpwxI6wUN44UI101d8PX/Ig6N4BJeJke4=";
     };
     "@tamagui/use-event" = fetchurl {
-      name = "@tamagui/use-event@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-event/-/use-event-1.125.16.tgz";
-      hash = "sha256-hkdTnPgW4/QGWZHL197H7KIGglfRjDzRIU2uzSVUGd4=";
+      name = "@tamagui/use-event@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-event/-/use-event-1.125.31.tgz";
+      hash = "sha256-H0DkGjGH+pfi7RjkarlEFcX4ZVCG7cO9t07UfLrYiHs=";
     };
     "@tamagui/use-force-update" = fetchurl {
-      name = "@tamagui/use-force-update@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-force-update/-/use-force-update-1.125.16.tgz";
-      hash = "sha256-h+R4R72EtI88HftGd3PSXvPILCl68UYn00F9hYcQPmE=";
+      name = "@tamagui/use-force-update@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-force-update/-/use-force-update-1.125.31.tgz";
+      hash = "sha256-8EP9/S6xD4SacMhK8+Pa/i92MyG2p3X1WUYIPc3efbQ=";
     };
     "@tamagui/use-keyboard-visible" = fetchurl {
-      name = "@tamagui/use-keyboard-visible@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-keyboard-visible/-/use-keyboard-visible-1.125.16.tgz";
-      hash = "sha256-JJN2RcCPSO0HFuPU6xvwqp1tZ8I1fWMWx/johs1hNyQ=";
+      name = "@tamagui/use-keyboard-visible@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-keyboard-visible/-/use-keyboard-visible-1.125.31.tgz";
+      hash = "sha256-8w3Yhfhqsi9NNUb3XEcWjWYObmVwMOa8hihLxoohbRc=";
     };
     "@tamagui/use-presence" = fetchurl {
-      name = "@tamagui/use-presence@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-presence/-/use-presence-1.125.16.tgz";
-      hash = "sha256-NWMtdPvkQ3Rh+AnV5th1FKK1ABgJM1Jl0Mev+r1XahM=";
+      name = "@tamagui/use-presence@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-presence/-/use-presence-1.125.31.tgz";
+      hash = "sha256-GlbS3vrZ0l/JCbXtU3SFdwWtD0ZM8uH8pS+Soehbs6U=";
     };
     "@tamagui/use-previous" = fetchurl {
-      name = "@tamagui/use-previous@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-previous/-/use-previous-1.125.16.tgz";
-      hash = "sha256-q3vOgUb+Hvd+EbtsOXgaMONt1aLP6eEmtvOa8Evbp+0=";
+      name = "@tamagui/use-previous@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-previous/-/use-previous-1.125.31.tgz";
+      hash = "sha256-ZNfA+vdHqEuIhK6wI0dxoexVgH4dy1UT75cyXzXytCY=";
     };
     "@tamagui/use-window-dimensions" = fetchurl {
-      name = "@tamagui/use-window-dimensions@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/use-window-dimensions/-/use-window-dimensions-1.125.16.tgz";
-      hash = "sha256-kI42LOwiJHCsLvSLhMqHDpsbdX/5ELdCTRljfOP7jQw=";
+      name = "@tamagui/use-window-dimensions@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/use-window-dimensions/-/use-window-dimensions-1.125.31.tgz";
+      hash = "sha256-B8h/xKRVsvsJfOVz0YgNBW5CQh1Nhm9IT4WMCYaLxfI=";
     };
     "@tamagui/visually-hidden" = fetchurl {
-      name = "@tamagui/visually-hidden@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/visually-hidden/-/visually-hidden-1.125.16.tgz";
-      hash = "sha256-xbGkpFuSQcZ2UU/HYmBdhjXtFvWSHFC3YYmwKxrXJPE=";
+      name = "@tamagui/visually-hidden@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/visually-hidden/-/visually-hidden-1.125.31.tgz";
+      hash = "sha256-Fne+VVeELn5lOydGHjt9CyNZZGhSQBJCfxbW09NEQRc=";
     };
     "@tamagui/web" = fetchurl {
-      name = "@tamagui/web@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/web/-/web-1.125.16.tgz";
-      hash = "sha256-S69s0xdVUe+NJ+XbC7QBn8ehlsEvmUZqlCCWI+Z9820=";
+      name = "@tamagui/web@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/web/-/web-1.125.31.tgz";
+      hash = "sha256-frYKznUGj9EYMtJIrgM73dYN79KtvRJOHR1zrcUjJBU=";
     };
     "@tamagui/z-index-stack" = fetchurl {
-      name = "@tamagui/z-index-stack@1.125.16";
-      url = "https://registry.npmjs.org/@tamagui/z-index-stack/-/z-index-stack-1.125.16.tgz";
-      hash = "sha256-bTYS/YCjUKbasP0MAL0rbAUpYJ0Ioh+oQgjHRGoJ3Zg=";
+      name = "@tamagui/z-index-stack@1.125.31";
+      url = "https://registry.npmjs.org/@tamagui/z-index-stack/-/z-index-stack-1.125.31.tgz";
+      hash = "sha256-8hAd46FEBVzVlIDUcevwYJiwpSRKinEcms9BX72PiNE=";
     };
     "@teovilla/react-native-web-maps" = fetchurl {
       name = "@teovilla/react-native-web-maps@0.9.5";
@@ -2255,6 +2810,26 @@
       name = "@tootallnate/once@2.0.0";
       url = "https://registry.npmjs.org/@tootallnate/once/-/once-2.0.0.tgz";
       hash = "sha256-z9Em4x/AVJxBYm0ziGR/PZCqpICFCp783qhhR1z+e78=";
+    };
+    "@tsconfig/node10" = fetchurl {
+      name = "@tsconfig/node10@1.0.11";
+      url = "https://registry.npmjs.org/@tsconfig/node10/-/node10-1.0.11.tgz";
+      hash = "sha256-UGDEz6/uiAzMBRpGJWc6UfMOT4Hxi1gWDwpJZFt/Ezg=";
+    };
+    "@tsconfig/node12" = fetchurl {
+      name = "@tsconfig/node12@1.0.11";
+      url = "https://registry.npmjs.org/@tsconfig/node12/-/node12-1.0.11.tgz";
+      hash = "sha256-p7+xNye4i1w/kMNcdGM/LVr+XxZxwgtmtvG+DlBamJI=";
+    };
+    "@tsconfig/node14" = fetchurl {
+      name = "@tsconfig/node14@1.0.3";
+      url = "https://registry.npmjs.org/@tsconfig/node14/-/node14-1.0.3.tgz";
+      hash = "sha256-I32NgND36Mqmpz1MOtCbcxbUYR2VjuSKUeHLNq1at50=";
+    };
+    "@tsconfig/node16" = fetchurl {
+      name = "@tsconfig/node16@1.0.4";
+      url = "https://registry.npmjs.org/@tsconfig/node16/-/node16-1.0.4.tgz";
+      hash = "sha256-7WcsYiR1jOo+63IlKLtihSNt5kYJ2Sh7AigTnGQ9EAY=";
     };
     "@types/babel__core" = fetchurl {
       name = "@types/babel__core@7.20.5";
@@ -2272,14 +2847,19 @@
       hash = "sha256-pnwsGeAoGZbS993MQfVhq/95btHLByduutaYLbtnp8E=";
     };
     "@types/babel__traverse" = fetchurl {
-      name = "@types/babel__traverse@7.20.6";
-      url = "https://registry.npmjs.org/@types/babel__traverse/-/babel__traverse-7.20.6.tgz";
-      hash = "sha256-CPmQZ25uEFgfmgvXMR08VsraQpfAWr2eDdV9UpOeSlM=";
+      name = "@types/babel__traverse@7.20.7";
+      url = "https://registry.npmjs.org/@types/babel__traverse/-/babel__traverse-7.20.7.tgz";
+      hash = "sha256-VKX4WBxKv8urPuLnVRwIKrDXco6aNkMStmNfOAdEeTE=";
     };
-    "@types/cookie" = fetchurl {
-      name = "@types/cookie@0.6.0";
-      url = "https://registry.npmjs.org/@types/cookie/-/cookie-0.6.0.tgz";
-      hash = "sha256-90id2Ke5qRabAzrksuFuWfvfWdNGnfChGFD/4VwYfpQ=";
+    "@types/bunyan" = fetchurl {
+      name = "@types/bunyan@1.8.11";
+      url = "https://registry.npmjs.org/@types/bunyan/-/bunyan-1.8.11.tgz";
+      hash = "sha256-WQ+Ifn49KFjTvRmTIzZDS/+IA9z7wVJOZuDQltgYxQA=";
+    };
+    "@types/cli-progress" = fetchurl {
+      name = "@types/cli-progress@3.11.6";
+      url = "https://registry.npmjs.org/@types/cli-progress/-/cli-progress-3.11.6.tgz";
+      hash = "sha256-5T1oY6dykQ3+cFAd1169XygzwgfTzOKDlP0eNm4/76Y=";
     };
     "@types/eslint" = fetchurl {
       name = "@types/eslint@9.6.1";
@@ -2292,9 +2872,9 @@
       hash = "sha256-vX24lV4b/VRsAFIsvCHLaAKO00HfruQDqMqG+x+7XOo=";
     };
     "@types/estree" = fetchurl {
-      name = "@types/estree@1.0.6";
-      url = "https://registry.npmjs.org/@types/estree/-/estree-1.0.6.tgz";
-      hash = "sha256-tGsOoSD1musivazfFSnYCV8YBVjn0xZftN6IjqTojfM=";
+      name = "@types/estree@1.0.7";
+      url = "https://registry.npmjs.org/@types/estree/-/estree-1.0.7.tgz";
+      hash = "sha256-5qd61A7tV3HMQ7IYHL65/UnoChvtbbA5Z3jVh5eOTXA=";
     };
     "@types/geojson" = fetchurl {
       name = "@types/geojson@7946.0.16";
@@ -2347,9 +2927,9 @@
       hash = "sha256-Etyx3P9wmb/wZj/CIFUbpT/PI8E2oiN14yO7ZibZVyQ=";
     };
     "@types/node" = fetchurl {
-      name = "@types/node@22.13.1";
-      url = "https://registry.npmjs.org/@types/node/-/node-22.13.1.tgz";
-      hash = "sha256-PEhgCHTZxr+qAgfZ/ElL08sZ6By/aB4wtopBgWwYH4A=";
+      name = "@types/node@22.13.14";
+      url = "https://registry.npmjs.org/@types/node/-/node-22.13.14.tgz";
+      hash = "sha256-TmbD1HIc/TA/Ny8Lc7s8ux6EUqtauhDRrVNDl8Zpavk=";
     };
     "@types/node-forge" = fetchurl {
       name = "@types/node-forge@1.3.11";
@@ -2362,19 +2942,9 @@
       hash = "sha256-NRRbWH7crN2r0Swzhos1jA899BkRtRADD+4YDI+6pVk=";
     };
     "@types/react" = fetchurl {
-      name = "@types/react@18.3.18";
-      url = "https://registry.npmjs.org/@types/react/-/react-18.3.18.tgz";
-      hash = "sha256-kZ2ZUQ7YEsMAKvYCgc+tJz1FA7Q2jsBwc4O+SkqGQbU=";
-    };
-    "@types/react-native" = fetchurl {
-      name = "@types/react-native@0.70.19";
-      url = "https://registry.npmjs.org/@types/react-native/-/react-native-0.70.19.tgz";
-      hash = "sha256-4eu4uMO7cd3qHB6y2bBvikY0NGPGlSZ+BzjZ/4qaifs=";
-    };
-    "@types/react-native-vector-icons" = fetchurl {
-      name = "@types/react-native-vector-icons@6.4.18";
-      url = "https://registry.npmjs.org/@types/react-native-vector-icons/-/react-native-vector-icons-6.4.18.tgz";
-      hash = "sha256-VdFqarXdf1GFnsobwaEIhmwpyURBq06YrEHdT9l4/5U=";
+      name = "@types/react@18.3.20";
+      url = "https://registry.npmjs.org/@types/react/-/react-18.3.20.tgz";
+      hash = "sha256-EaYUNgfAFxpVW5ho8UEF4vLw/KqaWWnuKO5V8z30Vx8=";
     };
     "@types/react-test-renderer" = fetchurl {
       name = "@types/react-test-renderer@18.3.1";
@@ -2402,19 +2972,24 @@
       hash = "sha256-23Yt8fRZ16lAGs4CZJwi2e21JhTUjXPtMXP7HYtPW8A=";
     };
     "@urql/core" = fetchurl {
-      name = "@urql/core@5.1.0";
-      url = "https://registry.npmjs.org/@urql/core/-/core-5.1.0.tgz";
-      hash = "sha256-274LUA7oS7yhOeNxLZX0hpYo9oUIyuB+1nXUJC9Pql8=";
+      name = "@urql/core@4.0.11";
+      url = "https://registry.npmjs.org/@urql/core/-/core-4.0.11.tgz";
+      hash = "sha256-WSlzcfjCv2l8dLuFgKXtCEHLXQna6oZbNELs0UQgX60=";
     };
     "@urql/exchange-retry" = fetchurl {
-      name = "@urql/exchange-retry@1.3.0";
-      url = "https://registry.npmjs.org/@urql/exchange-retry/-/exchange-retry-1.3.0.tgz";
-      hash = "sha256-Nnkfy+6ARtDQWkUA9ugtyrz22Ui3RJR8MXL36JqogIQ=";
+      name = "@urql/exchange-retry@1.2.0";
+      url = "https://registry.npmjs.org/@urql/exchange-retry/-/exchange-retry-1.2.0.tgz";
+      hash = "sha256-Cz17BmKF/cK2/H23CViatelmagzmoOAHanfnIrwWRGs=";
     };
-    "@web3-storage/multipart-parser" = fetchurl {
-      name = "@web3-storage/multipart-parser@1.0.0";
-      url = "https://registry.npmjs.org/@web3-storage/multipart-parser/-/multipart-parser-1.0.0.tgz";
-      hash = "sha256-MCMjlDyQzbTwFWDG2z1v/b098+jVxyrWoZOXyd5y/jc=";
+    "@urql/exchange-retry/@urql/core" = fetchurl {
+      name = "@urql/core@5.1.1";
+      url = "https://registry.npmjs.org/@urql/core/-/core-5.1.1.tgz";
+      hash = "sha256-bdl6Ja92Km7OzxNadIV3YJJm+VWv5G16ilLCZhepJLo=";
+    };
+    "@vscode/sudo-prompt" = fetchurl {
+      name = "@vscode/sudo-prompt@9.3.1";
+      url = "https://registry.npmjs.org/@vscode/sudo-prompt/-/sudo-prompt-9.3.1.tgz";
+      hash = "sha256-EheS8Ps7n/IaqRBiF+spNacnRyVZjvThUEUaSliX4Qk=";
     };
     "@webassemblyjs/ast" = fetchurl {
       name = "@webassemblyjs/ast@1.14.1";
@@ -2506,11 +3081,6 @@
       url = "https://registry.npmjs.org/@xtuc/long/-/long-4.2.2.tgz";
       hash = "sha256-fIvSbLC5qoz364/bq49MFoYptX7H36vMfWMSt6dI9mA=";
     };
-    "@zxing/text-encoding" = fetchurl {
-      name = "@zxing/text-encoding@0.9.0";
-      url = "https://registry.npmjs.org/@zxing/text-encoding/-/text-encoding-0.9.0.tgz";
-      hash = "sha256-hdVaETw0KYBCx+PMZrIEbGGLdJzW7LIGuK745ulpf6E=";
-    };
     "abab" = fetchurl {
       name = "abab@2.0.6";
       url = "https://registry.npmjs.org/abab/-/abab-2.0.6.tgz";
@@ -2526,10 +3096,15 @@
       url = "https://registry.npmjs.org/accepts/-/accepts-1.3.8.tgz";
       hash = "sha256-vxiayj+CeCKfxxUmuNXSuuQunrLa5JkvLTqUTTLQbXU=";
     };
+    "accepts/negotiator" = fetchurl {
+      name = "negotiator@0.6.3";
+      url = "https://registry.npmjs.org/negotiator/-/negotiator-0.6.3.tgz";
+      hash = "sha256-kS5oe6D36U+OMj4p4wfbShg4YpOZ/2NUEq4qXTl2UhM=";
+    };
     "acorn" = fetchurl {
-      name = "acorn@8.14.0";
-      url = "https://registry.npmjs.org/acorn/-/acorn-8.14.0.tgz";
-      hash = "sha256-BMH1VF5OkUDiiLtWtMu8T/1zAhPmMxMw4rzvxklGIQQ=";
+      name = "acorn@8.14.1";
+      url = "https://registry.npmjs.org/acorn/-/acorn-8.14.1.tgz";
+      hash = "sha256-6cp/mTloOgfXRWVjarjMKfX7yIaj56VK8iwvng9Zkw8=";
     };
     "acorn-globals" = fetchurl {
       name = "acorn-globals@7.0.1";
@@ -2556,15 +3131,25 @@
       url = "https://registry.npmjs.org/aggregate-error/-/aggregate-error-3.1.0.tgz";
       hash = "sha256-AzYMuLWrpCXGnt5y5GW714RxBCCQSMlSALa0MsmLIFs=";
     };
+    "aggregate-error/clean-stack" = fetchurl {
+      name = "clean-stack@2.2.0";
+      url = "https://registry.npmjs.org/clean-stack/-/clean-stack-2.2.0.tgz";
+      hash = "sha256-BWw3Zgq4xv9g5bJbiDJBwzVHj+6cGrHsTBW/iRz1VlU=";
+    };
     "ajv" = fetchurl {
-      name = "ajv@8.17.1";
-      url = "https://registry.npmjs.org/ajv/-/ajv-8.17.1.tgz";
-      hash = "sha256-8J2ueLjMmE2/F466kqexm/+eX3yZBQjzrwv48Rh3Awg=";
+      name = "ajv@8.11.0";
+      url = "https://registry.npmjs.org/ajv/-/ajv-8.11.0.tgz";
+      hash = "sha256-0qC/ggfHdpXyIQXQk3lYPyGEDv9tYthF7cf9oq7Mj6I=";
     };
     "ajv-formats" = fetchurl {
       name = "ajv-formats@2.1.1";
       url = "https://registry.npmjs.org/ajv-formats/-/ajv-formats-2.1.1.tgz";
       hash = "sha256-siAGHPtNYHfxtpawVpDubr+B73b+FFEN4jRxlgf3vcc=";
+    };
+    "ajv-formats/ajv" = fetchurl {
+      name = "ajv@8.17.1";
+      url = "https://registry.npmjs.org/ajv/-/ajv-8.17.1.tgz";
+      hash = "sha256-8J2ueLjMmE2/F466kqexm/+eX3yZBQjzrwv48Rh3Awg=";
     };
     "ajv-keywords" = fetchurl {
       name = "ajv-keywords@5.1.0";
@@ -2586,6 +3171,51 @@
       url = "https://registry.npmjs.org/type-fest/-/type-fest-0.21.3.tgz";
       hash = "sha256-E1zX8buMQ3re1EyevDSTvM96DVUcWNJRcnQusQfp/dE=";
     };
+    "ansi-fragments" = fetchurl {
+      name = "ansi-fragments@0.2.1";
+      url = "https://registry.npmjs.org/ansi-fragments/-/ansi-fragments-0.2.1.tgz";
+      hash = "sha256-KnBTnwKjNWL5VugLBJ9/ngYJgEBmBEL9E1DV8o1rAOQ=";
+    };
+    "ansi-fragments/slice-ansi" = fetchurl {
+      name = "slice-ansi@2.1.0";
+      url = "https://registry.npmjs.org/slice-ansi/-/slice-ansi-2.1.0.tgz";
+      hash = "sha256-RBROwjAr/97hMx7FkwIsmFHlaCxnd9oHF+No7wGUewg=";
+    };
+    "ansi-fragments/slice-ansi/ansi-styles" = fetchurl {
+      name = "ansi-styles@3.2.1";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz";
+      hash = "sha256-cxhiXhqmdoJYykclcrJUcR3krDXx7knEwakETB8CDfM=";
+    };
+    "ansi-fragments/slice-ansi/ansi-styles/color-convert" = fetchurl {
+      name = "color-convert@1.9.3";
+      url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
+      hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
+    };
+    "ansi-fragments/slice-ansi/ansi-styles/color-convert/color-name" = fetchurl {
+      name = "color-name@1.1.3";
+      url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
+      hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
+    };
+    "ansi-fragments/slice-ansi/astral-regex" = fetchurl {
+      name = "astral-regex@1.0.0";
+      url = "https://registry.npmjs.org/astral-regex/-/astral-regex-1.0.0.tgz";
+      hash = "sha256-Uao6ecZVgYTWieUOmimh/b250TkwzZZcIZtKRe/22rU=";
+    };
+    "ansi-fragments/slice-ansi/is-fullwidth-code-point" = fetchurl {
+      name = "is-fullwidth-code-point@2.0.0";
+      url = "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-2.0.0.tgz";
+      hash = "sha256-TNDQ7e5r8yi2QWYgVNaen6+RJivu5vFY65dCIM6roGs=";
+    };
+    "ansi-fragments/strip-ansi" = fetchurl {
+      name = "strip-ansi@5.2.0";
+      url = "https://registry.npmjs.org/strip-ansi/-/strip-ansi-5.2.0.tgz";
+      hash = "sha256-+6TDC6dmOunClsAH7wANP9DISZgmzq308STIuDDXfVI=";
+    };
+    "ansi-fragments/strip-ansi/ansi-regex" = fetchurl {
+      name = "ansi-regex@4.1.1";
+      url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-4.1.1.tgz";
+      hash = "sha256-gSJYDMaI2CqiIi/sf3EHdKI3Qjsc/qnu3JPt2q5T3sI=";
+    };
     "ansi-regex" = fetchurl {
       name = "ansi-regex@5.0.1";
       url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz";
@@ -2595,6 +3225,11 @@
       name = "ansi-styles@5.2.0";
       url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-5.2.0.tgz";
       hash = "sha256-Td2TYEISebssLEupG8QaVRVmMiNDLQkVj544BfnUoF8=";
+    };
+    "ansicolors" = fetchurl {
+      name = "ansicolors@0.3.2";
+      url = "https://registry.npmjs.org/ansicolors/-/ansicolors-0.3.2.tgz";
+      hash = "sha256-uOJgq0XAEEn2pYAptyOTW87wyyjmKIjkEvIXv9TiKO8=";
     };
     "any-promise" = fetchurl {
       name = "any-promise@1.3.0";
@@ -2651,10 +3286,25 @@
       url = "https://registry.npmjs.org/asap/-/asap-2.0.6.tgz";
       hash = "sha256-WrRAdkz0bY1Hg9PxFzwCaeS/nr8BOuWp1LwBl82JzN4=";
     };
+    "asn1" = fetchurl {
+      name = "asn1@0.2.6";
+      url = "https://registry.npmjs.org/asn1/-/asn1-0.2.6.tgz";
+      hash = "sha256-F8pv/xnj9oGuMQvaOSYrmWi1e+43cacwgYdy2DqP4lA=";
+    };
     "ast-types" = fetchurl {
       name = "ast-types@0.15.2";
       url = "https://registry.npmjs.org/ast-types/-/ast-types-0.15.2.tgz";
       hash = "sha256-oH+6zDpux3kxyOnZZlr2/DPc95rh0Hn2GwOmuPEhmTU=";
+    };
+    "astral-regex" = fetchurl {
+      name = "astral-regex@2.0.0";
+      url = "https://registry.npmjs.org/astral-regex/-/astral-regex-2.0.0.tgz";
+      hash = "sha256-C+n+5HkuLVeV+YKnbj6Y+MrwP8G8Vykktg1GM4bb4ec=";
+    };
+    "async" = fetchurl {
+      name = "async@3.2.6";
+      url = "https://registry.npmjs.org/async/-/async-3.2.6.tgz";
+      hash = "sha256-a7Rc+6CM0u6jnrPObqqUETBw/hN+wL1KnxIr6aAlDm8=";
     };
     "async-limiter" = fetchurl {
       name = "async-limiter@1.0.1";
@@ -2671,10 +3321,10 @@
       url = "https://registry.npmjs.org/at-least-node/-/at-least-node-1.0.0.tgz";
       hash = "sha256-cu0naD3StoxIp+456WqJL4YhlWsXw7Vg2mgrmUBYg/o=";
     };
-    "available-typed-arrays" = fetchurl {
-      name = "available-typed-arrays@1.0.7";
-      url = "https://registry.npmjs.org/available-typed-arrays/-/available-typed-arrays-1.0.7.tgz";
-      hash = "sha256-ixQOD6P+3j2B0d/8xADJdV1ziOikrdIoSH9eIMnPeGM=";
+    "b4a" = fetchurl {
+      name = "b4a@1.6.7";
+      url = "https://registry.npmjs.org/b4a/-/b4a-1.6.7.tgz";
+      hash = "sha256-kF4AFQGZ3HTZGeCNX98VZdxBHbrPR6v/QKxPZv2r/x4=";
     };
     "babel-core" = fetchurl {
       name = "babel-core@7.0.0-bridge.0";
@@ -2702,9 +3352,9 @@
       hash = "sha256-fy9S3tENaDfyQ1AfB7XPP1ZjUy963wHT2WX5WpZ2ezU=";
     };
     "babel-plugin-polyfill-corejs2" = fetchurl {
-      name = "babel-plugin-polyfill-corejs2@0.4.12";
-      url = "https://registry.npmjs.org/babel-plugin-polyfill-corejs2/-/babel-plugin-polyfill-corejs2-0.4.12.tgz";
-      hash = "sha256-LHGaMd3+AT72joAqW5p45huYX1sL4dQvWKLFb1Bfing=";
+      name = "babel-plugin-polyfill-corejs2@0.4.13";
+      url = "https://registry.npmjs.org/babel-plugin-polyfill-corejs2/-/babel-plugin-polyfill-corejs2-0.4.13.tgz";
+      hash = "sha256-kHFJIR+IZWBuwNWAcbbSNCIzl5EgyITc0oCAZC0OiW8=";
     };
     "babel-plugin-polyfill-corejs3" = fetchurl {
       name = "babel-plugin-polyfill-corejs3@0.11.1";
@@ -2712,9 +3362,9 @@
       hash = "sha256-s32hsLvuOOX3pK61PFi7yj2Wb4Z092Waxb7vHfc+VZ4=";
     };
     "babel-plugin-polyfill-regenerator" = fetchurl {
-      name = "babel-plugin-polyfill-regenerator@0.6.3";
-      url = "https://registry.npmjs.org/babel-plugin-polyfill-regenerator/-/babel-plugin-polyfill-regenerator-0.6.3.tgz";
-      hash = "sha256-ej2/4pe3Kk3MyLazWIb5kLb7Yp/nsiYzvePKXla61BM=";
+      name = "babel-plugin-polyfill-regenerator@0.6.4";
+      url = "https://registry.npmjs.org/babel-plugin-polyfill-regenerator/-/babel-plugin-polyfill-regenerator-0.6.4.tgz";
+      hash = "sha256-p6lw6SKwWLcrzfxgxm+v9cFHyZjCWYK/S1YXoF6jSMc=";
     };
     "babel-plugin-react-native-web" = fetchurl {
       name = "babel-plugin-react-native-web@0.19.13";
@@ -2751,6 +3401,11 @@
       url = "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz";
       hash = "sha256-2FT3q90MeoEgzzgeCtX5csvQJV9dmHQkvWcsjE/OvME=";
     };
+    "bare-events" = fetchurl {
+      name = "bare-events@2.5.4";
+      url = "https://registry.npmjs.org/bare-events/-/bare-events-2.5.4.tgz";
+      hash = "sha256-2oF91pK7uen8U2V9v2ilcLrmqSemr4eSXKgCT8GGRbA=";
+    };
     "base-64" = fetchurl {
       name = "base-64@1.0.0";
       url = "https://registry.npmjs.org/base-64/-/base-64-1.0.0.tgz";
@@ -2786,6 +3441,26 @@
       url = "https://registry.npmjs.org/bl/-/bl-4.1.0.tgz";
       hash = "sha256-g965Ca0YKcqZDlsIUoEN0fRAL6XjoAl4+xagXEmlp8s=";
     };
+    "body-parser" = fetchurl {
+      name = "body-parser@1.20.3";
+      url = "https://registry.npmjs.org/body-parser/-/body-parser-1.20.3.tgz";
+      hash = "sha256-1kD6v0RWqhWoeeo2zfYFYWSkQJjGVN/gqFItHTpLboY=";
+    };
+    "body-parser/debug" = fetchurl {
+      name = "debug@2.6.9";
+      url = "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz";
+      hash = "sha256-NK5IxmaY8fgeKi5uMi806KiLCYaj+nt0u16hTA7bHJg=";
+    };
+    "body-parser/debug/ms" = fetchurl {
+      name = "ms@2.0.0";
+      url = "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz";
+      hash = "sha256-NiFSq4hkGB/DNZo8RA7sWM4+GPdzsN3k2IqE/hPXPss=";
+    };
+    "body-parser/qs" = fetchurl {
+      name = "qs@6.13.0";
+      url = "https://registry.npmjs.org/qs/-/qs-6.13.0.tgz";
+      hash = "sha256-q//qu97cjkZsG9dSJ+FM63bnf2G+R1387g07vm3WCP0=";
+    };
     "bplist-creator" = fetchurl {
       name = "bplist-creator@0.0.7";
       url = "https://registry.npmjs.org/bplist-creator/-/bplist-creator-0.0.7.tgz";
@@ -2797,9 +3472,9 @@
       hash = "sha256-Hvp10YW0opgTZRsZroOedBDUmp4lQZXq3Z3Zz/gUrdo=";
     };
     "brace-expansion" = fetchurl {
-      name = "brace-expansion@1.1.11";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
-      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+      name = "brace-expansion@2.0.1";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
+      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
     };
     "braces" = fetchurl {
       name = "braces@3.0.3";
@@ -2831,6 +3506,11 @@
       url = "https://registry.npmjs.org/buffer-alloc-unsafe/-/buffer-alloc-unsafe-1.1.0.tgz";
       hash = "sha256-ft1ZPwY9DkbY2sxPR9vgrHf8yhYb7qnI4ZSCk+pdgJI=";
     };
+    "buffer-equal-constant-time" = fetchurl {
+      name = "buffer-equal-constant-time@1.0.1";
+      url = "https://registry.npmjs.org/buffer-equal-constant-time/-/buffer-equal-constant-time-1.0.1.tgz";
+      hash = "sha256-j0VRWeNCED54VO1qTMc+26sUTYV5F8iO3v6oYvCf51o=";
+    };
     "buffer-fill" = fetchurl {
       name = "buffer-fill@1.0.0";
       url = "https://registry.npmjs.org/buffer-fill/-/buffer-fill-1.0.0.tgz";
@@ -2840,6 +3520,11 @@
       name = "buffer-from@1.1.2";
       url = "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz";
       hash = "sha256-nCsD1Z7Kj0Y6GSfgcnPdqod4X+P2FibEKwBVQOli40M=";
+    };
+    "bunyan" = fetchurl {
+      name = "bunyan@1.8.15";
+      url = "https://registry.npmjs.org/bunyan/-/bunyan-1.8.15.tgz";
+      hash = "sha256-aqW/8scRWPjqOT+5OL85FcvLLyt9XCRUKwEnKEXD/84=";
     };
     "bytes" = fetchurl {
       name = "bytes@3.1.2";
@@ -2851,6 +3536,11 @@
       url = "https://registry.npmjs.org/cacache/-/cacache-18.0.4.tgz";
       hash = "sha256-gchzU2eq7kW2IXgV2Gdo+vOOmw2MwvhOKEeYCGA4/A4=";
     };
+    "cacache/fs-minipass" = fetchurl {
+      name = "fs-minipass@3.0.3";
+      url = "https://registry.npmjs.org/fs-minipass/-/fs-minipass-3.0.3.tgz";
+      hash = "sha256-QT2Y3dWxTkrYJr4lQgjjs3as3LnK+3Kzl9wm3FlAalg=";
+    };
     "cacache/glob" = fetchurl {
       name = "glob@10.4.5";
       url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
@@ -2861,30 +3551,20 @@
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
-    "cacache/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
-    };
     "cacache/lru-cache" = fetchurl {
       name = "lru-cache@10.4.3";
       url = "https://registry.npmjs.org/lru-cache/-/lru-cache-10.4.3.tgz";
       hash = "sha256-DqF7UnvqqqxQTqenqquQ2wWB3JouEXv726RHifFUlu0=";
     };
-    "call-bind" = fetchurl {
-      name = "call-bind@1.0.8";
-      url = "https://registry.npmjs.org/call-bind/-/call-bind-1.0.8.tgz";
-      hash = "sha256-MOK9884AwBJSeuQWHfQUXL9MeX6fow5D/HMksuB7BSM=";
-    };
     "call-bind-apply-helpers" = fetchurl {
-      name = "call-bind-apply-helpers@1.0.1";
-      url = "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.1.tgz";
-      hash = "sha256-/Sqt4oiFOrk3YlAEBTWPhuZAcaxQAPM1oxs1NE6SvbU=";
+      name = "call-bind-apply-helpers@1.0.2";
+      url = "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz";
+      hash = "sha256-Bz6f+dur7fXBKAIKZ3OB6fkskBiNEYgwswp2VqfDfSw=";
     };
     "call-bound" = fetchurl {
-      name = "call-bound@1.0.3";
-      url = "https://registry.npmjs.org/call-bound/-/call-bound-1.0.3.tgz";
-      hash = "sha256-78FXNayVTmbyVUnq2nTI4OeU70ftkiJNBZmqe14R128=";
+      name = "call-bound@1.0.4";
+      url = "https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz";
+      hash = "sha256-MghvSS/t8bmzSBHy7lDKLMpT2lx4P3zV+TnT8ehrvTI=";
     };
     "caller-callsite" = fetchurl {
       name = "caller-callsite@2.0.0";
@@ -2917,9 +3597,14 @@
       hash = "sha256-aL5u5TLUq+b5frdGw6uKrCK7YNyAcUa97Lesehsz/D0=";
     };
     "caniuse-lite" = fetchurl {
-      name = "caniuse-lite@1.0.30001699";
-      url = "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001699.tgz";
-      hash = "sha256-ZjEIL+/srs1a1kcKfeeC/UKm7UTAYn41nu9ctDQWcfM=";
+      name = "caniuse-lite@1.0.30001707";
+      url = "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001707.tgz";
+      hash = "sha256-YbWMwCx687HRkZ2BxVLbZ+Bicktz6YM1qrdFUNHfp6s=";
+    };
+    "cardinal" = fetchurl {
+      name = "cardinal@2.1.1";
+      url = "https://registry.npmjs.org/cardinal/-/cardinal-2.1.1.tgz";
+      hash = "sha256-HMDFh5/yXmhxLD9OGx5hN7WDwTXCThZUUaFkJShPb74=";
     };
     "chalk" = fetchurl {
       name = "chalk@4.1.2";
@@ -2976,6 +3661,11 @@
       url = "https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz";
       hash = "sha256-HRcHTkGvb+jxyA34P0Ouql4cKDlFHyYTyuquTwJT2Bo=";
     };
+    "chromium-edge-launcher/rimraf" = fetchurl {
+      name = "rimraf@3.0.2";
+      url = "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz";
+      hash = "sha256-WHbCD9hHB7cFbsYczuGnHoD+wWV2UAEL1NrIKLuXf1I=";
+    };
     "ci-info" = fetchurl {
       name = "ci-info@3.9.0";
       url = "https://registry.npmjs.org/ci-info/-/ci-info-3.9.0.tgz";
@@ -2987,14 +3677,19 @@
       hash = "sha256-jEHst/KmycY7L+I9NDtuWraANtxlbneQudZd7OvOFUo=";
     };
     "clean-stack" = fetchurl {
-      name = "clean-stack@2.2.0";
-      url = "https://registry.npmjs.org/clean-stack/-/clean-stack-2.2.0.tgz";
-      hash = "sha256-BWw3Zgq4xv9g5bJbiDJBwzVHj+6cGrHsTBW/iRz1VlU=";
+      name = "clean-stack@3.0.1";
+      url = "https://registry.npmjs.org/clean-stack/-/clean-stack-3.0.1.tgz";
+      hash = "sha256-IyKCeC00+JElebAT8nVB3+7XyLFNWWj3eYWTGPIHmdU=";
     };
     "cli-cursor" = fetchurl {
-      name = "cli-cursor@2.1.0";
-      url = "https://registry.npmjs.org/cli-cursor/-/cli-cursor-2.1.0.tgz";
-      hash = "sha256-/yb75vuLFLC5qwhJEr5YeffUDGLodBMyZ6qdMcm4mgw=";
+      name = "cli-cursor@3.1.0";
+      url = "https://registry.npmjs.org/cli-cursor/-/cli-cursor-3.1.0.tgz";
+      hash = "sha256-tc8OTcU7hLTa8PP21g4x6wf32/sPCKkIzKam1st+mEw=";
+    };
+    "cli-progress" = fetchurl {
+      name = "cli-progress@3.12.0";
+      url = "https://registry.npmjs.org/cli-progress/-/cli-progress-3.12.0.tgz";
+      hash = "sha256-MKsQBi1piRTdDVmrGYuun2YlVx41wucqDFl9iQdYwRc=";
     };
     "cli-spinners" = fetchurl {
       name = "cli-spinners@2.9.2";
@@ -3056,6 +3751,11 @@
       url = "https://registry.npmjs.org/color2k/-/color2k-2.0.3.tgz";
       hash = "sha256-Plw11/7I25esbK+xm6XKkWfD9AVwXfGDj0xxUNxqlfI=";
     };
+    "colorette" = fetchurl {
+      name = "colorette@1.4.0";
+      url = "https://registry.npmjs.org/colorette/-/colorette-1.4.0.tgz";
+      hash = "sha256-5vPkfiZMv5Ee+gcVTeikAa5rAc6Ne6OgZKNbqhYbkm8=";
+    };
     "combined-stream" = fetchurl {
       name = "combined-stream@1.0.8";
       url = "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz";
@@ -3067,9 +3767,9 @@
       hash = "sha256-8QCPtJnRcsrtT49/6gwsSJEWpGqtjsPX7rTnlE+2510=";
     };
     "commander" = fetchurl {
-      name = "commander@12.1.0";
-      url = "https://registry.npmjs.org/commander/-/commander-12.1.0.tgz";
-      hash = "sha256-Vq/8bdr+SG+UtCiuKCPQWc9g1Nri8z6q8bHsQwb3MXM=";
+      name = "commander@9.5.0";
+      url = "https://registry.npmjs.org/commander/-/commander-9.5.0.tgz";
+      hash = "sha256-tklIv2jbOMJgAqGktjuOy5qA5JfjCP2sy7F5zwUUL1I=";
     };
     "comment-json" = fetchurl {
       name = "comment-json@4.2.5";
@@ -3091,11 +3791,6 @@
       url = "https://registry.npmjs.org/compressible/-/compressible-2.0.18.tgz";
       hash = "sha256-pXudjoIkpoBFOE5ZdTzTXkVe/gN+CQtqxGXTCgIgWdY=";
     };
-    "compressible/mime-db" = fetchurl {
-      name = "mime-db@1.53.0";
-      url = "https://registry.npmjs.org/mime-db/-/mime-db-1.53.0.tgz";
-      hash = "sha256-VpxJmUGpv60gLAeKIvb7xdGETmDSGxRf2X6GbRX5G2M=";
-    };
     "compression" = fetchurl {
       name = "compression@1.8.0";
       url = "https://registry.npmjs.org/compression/-/compression-1.8.0.tgz";
@@ -3110,11 +3805,6 @@
       name = "ms@2.0.0";
       url = "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz";
       hash = "sha256-NiFSq4hkGB/DNZo8RA7sWM4+GPdzsN3k2IqE/hPXPss=";
-    };
-    "compression/negotiator" = fetchurl {
-      name = "negotiator@0.6.4";
-      url = "https://registry.npmjs.org/negotiator/-/negotiator-0.6.4.tgz";
-      hash = "sha256-j8ctQDCsew1MUZM6GSJNcr66uNUdoZbLhj91TNdyshA=";
     };
     "concat-map" = fetchurl {
       name = "concat-map@0.0.1";
@@ -3136,25 +3826,20 @@
       url = "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz";
       hash = "sha256-NiFSq4hkGB/DNZo8RA7sWM4+GPdzsN3k2IqE/hPXPss=";
     };
+    "content-type" = fetchurl {
+      name = "content-type@1.0.5";
+      url = "https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz";
+      hash = "sha256-rDHQmEBfAkLdcSIY84oUpiAr1OsBBn2wXbdl2am9Esg=";
+    };
     "convert-source-map" = fetchurl {
       name = "convert-source-map@2.0.0";
       url = "https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz";
       hash = "sha256-F/clPsfk4J9oNxGS/e0rUkGlz4XmEOUFmx1J6Hj+GJg=";
     };
-    "cookie" = fetchurl {
-      name = "cookie@0.6.0";
-      url = "https://registry.npmjs.org/cookie/-/cookie-0.6.0.tgz";
-      hash = "sha256-OiP6iyPgTz8ejSTYN6pCtbaiv/6UUYE3MwNgo+87M2Y=";
-    };
-    "cookie-signature" = fetchurl {
-      name = "cookie-signature@1.2.2";
-      url = "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz";
-      hash = "sha256-TSu6rxwpnmDvDX35UrUq+Vsg1Wy8vURo1CEGUAg1U9M=";
-    };
     "core-js-compat" = fetchurl {
-      name = "core-js-compat@3.40.0";
-      url = "https://registry.npmjs.org/core-js-compat/-/core-js-compat-3.40.0.tgz";
-      hash = "sha256-8A/YItnFFv4B9VbRPA4LtdsDX1/vp0QZY8lpHzZn0HY=";
+      name = "core-js-compat@3.41.0";
+      url = "https://registry.npmjs.org/core-js-compat/-/core-js-compat-3.41.0.tgz";
+      hash = "sha256-y5CZOpUMfJDypiIoV01YrOcmBQyyRixD25m7G7GLd/U=";
     };
     "core-util-is" = fetchurl {
       name = "core-util-is@1.0.3";
@@ -3162,34 +3847,44 @@
       hash = "sha256-RDD9xx8s87XilxE7mmktotbP+Wz4TaAPDs715abnTQw=";
     };
     "cosmiconfig" = fetchurl {
-      name = "cosmiconfig@5.2.1";
-      url = "https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-5.2.1.tgz";
-      hash = "sha256-b/bO6C3FzaChE/DnfdM6ZCBc//KIBWahUWH+VnlQMwk=";
+      name = "cosmiconfig@9.0.0";
+      url = "https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-9.0.0.tgz";
+      hash = "sha256-HT/8VvlcDXYFHCdCiTMIz+IDvqDTij81SkzMhpysSHs=";
+    };
+    "cosmiconfig/env-paths" = fetchurl {
+      name = "env-paths@2.2.1";
+      url = "https://registry.npmjs.org/env-paths/-/env-paths-2.2.1.tgz";
+      hash = "sha256-WguJT0FYgJ/8QIxqknTLykNEcoAhKPbYDldV+tDmdp4=";
     };
     "cosmiconfig/js-yaml" = fetchurl {
-      name = "js-yaml@3.14.1";
-      url = "https://registry.npmjs.org/js-yaml/-/js-yaml-3.14.1.tgz";
-      hash = "sha256-k1pfWTml1fDRxNhee/i4pCtDLYaSqCvOYRcguNctvso=";
+      name = "js-yaml@4.1.0";
+      url = "https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.0.tgz";
+      hash = "sha256-Da4zJVnPIrIcJupw5zKv2DA/+ZQS+cPZ0gn6qIgs8so=";
     };
     "cosmiconfig/js-yaml/argparse" = fetchurl {
-      name = "argparse@1.0.10";
-      url = "https://registry.npmjs.org/argparse/-/argparse-1.0.10.tgz";
-      hash = "sha256-f6oUnNeBG34R/INT3G5OnE3migL4Ihqo99wiEIMVrA0=";
-    };
-    "cosmiconfig/parse-json" = fetchurl {
-      name = "parse-json@4.0.0";
-      url = "https://registry.npmjs.org/parse-json/-/parse-json-4.0.0.tgz";
-      hash = "sha256-eOEiXviY4x7mo6SYI1ZSXKwumYsYiLXxzwhtqy5g4Q0=";
+      name = "argparse@2.0.1";
+      url = "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz";
+      hash = "sha256-J5A4R/yCFeb8WjPoFJD3urpmQD+KreM3cbmIzKCXcow=";
     };
     "create-jest" = fetchurl {
       name = "create-jest@29.7.0";
       url = "https://registry.npmjs.org/create-jest/-/create-jest-29.7.0.tgz";
       hash = "sha256-zUu4Mk1vXhxqZNtD6iW4OXBb9XkhBBCztCgOofTLcVk=";
     };
+    "create-require" = fetchurl {
+      name = "create-require@1.1.1";
+      url = "https://registry.npmjs.org/create-require/-/create-require-1.1.1.tgz";
+      hash = "sha256-grUzwWji61wcfGyAewL4JOEN47uANPTmjVwcEdftonU=";
+    };
     "cross-fetch" = fetchurl {
       name = "cross-fetch@3.2.0";
       url = "https://registry.npmjs.org/cross-fetch/-/cross-fetch-3.2.0.tgz";
       hash = "sha256-t0vfyDYPtzKOMl5m4DRs64jSbv5m8CV+scCd++6b4rA=";
+    };
+    "cross-fetch/node-fetch" = fetchurl {
+      name = "node-fetch@2.7.0";
+      url = "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz";
+      hash = "sha256-pwNIZpsB22AvrxQOmE5hsBxDgPm0v15GC3lgkCQSgys=";
     };
     "cross-spawn" = fetchurl {
       name = "cross-spawn@7.0.6";
@@ -3241,20 +3936,45 @@
       url = "https://registry.npmjs.org/ctx-polyfill/-/ctx-polyfill-1.1.4.tgz";
       hash = "sha256-dsnH5K7sADiMiQlBtr+mXSLVfmQL8PPSnm27ghfFaac=";
     };
-    "data-uri-to-buffer" = fetchurl {
-      name = "data-uri-to-buffer@3.0.1";
-      url = "https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-3.0.1.tgz";
-      hash = "sha256-N4fpV2SxZlnFD5arSIn5o1S6PCc2ILHwrqP9rZ+9Tcw=";
-    };
     "data-urls" = fetchurl {
       name = "data-urls@3.0.2";
       url = "https://registry.npmjs.org/data-urls/-/data-urls-3.0.2.tgz";
       hash = "sha256-pUjVbBx1SkmJK806XHe0mZGrVFM4WGsi8In71/aOsJU=";
     };
+    "data-urls/whatwg-url" = fetchurl {
+      name = "whatwg-url@11.0.0";
+      url = "https://registry.npmjs.org/whatwg-url/-/whatwg-url-11.0.0.tgz";
+      hash = "sha256-yKJvAU32fBydfFVQMLWAai6LIoHPprtoTixHB/159iQ=";
+    };
+    "data-urls/whatwg-url/tr46" = fetchurl {
+      name = "tr46@3.0.0";
+      url = "https://registry.npmjs.org/tr46/-/tr46-3.0.0.tgz";
+      hash = "sha256-IvhmozDGbh+NBWjE92l0nuIBA3paU6YErtnfMFEhePI=";
+    };
+    "data-urls/whatwg-url/webidl-conversions" = fetchurl {
+      name = "webidl-conversions@7.0.0";
+      url = "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-7.0.0.tgz";
+      hash = "sha256-/U0SeBAY2Z4sxozy2ZchWgswF2GrJqwqFxEWlgQZ5FQ=";
+    };
+    "dateformat" = fetchurl {
+      name = "dateformat@4.6.3";
+      url = "https://registry.npmjs.org/dateformat/-/dateformat-4.6.3.tgz";
+      hash = "sha256-jfBlHN9GYvR/hNaxUxeFiA/gGb1hKAX9WDk1jOgXDGE=";
+    };
+    "dayjs" = fetchurl {
+      name = "dayjs@1.11.13";
+      url = "https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz";
+      hash = "sha256-vgOWwPkVg0IbaPmgNCJ/tVLrh9k+Wa3XddUzpl9w5H4=";
+    };
     "debug" = fetchurl {
       name = "debug@4.4.0";
       url = "https://registry.npmjs.org/debug/-/debug-4.4.0.tgz";
       hash = "sha256-/ZxPDKms0RAwmfA4dU6yH5RJdFb7mxlbGP1YL6aYLRw=";
+    };
+    "decamelize" = fetchurl {
+      name = "decamelize@1.2.0";
+      url = "https://registry.npmjs.org/decamelize/-/decamelize-1.2.0.tgz";
+      hash = "sha256-tK3v9RDjjDoCcDvLpy/748ZbWR8Tx4xqRZtegBo+KGQ=";
     };
     "decimal.js" = fetchurl {
       name = "decimal.js@10.5.0";
@@ -3346,11 +4066,6 @@
       url = "https://registry.npmjs.org/defaults/-/defaults-1.0.4.tgz";
       hash = "sha256-pt/gkNg3m7mvwGJWLkYXZ7JB/QLoWBmPIWF4Ujh0iR4=";
     };
-    "define-data-property" = fetchurl {
-      name = "define-data-property@1.1.4";
-      url = "https://registry.npmjs.org/define-data-property/-/define-data-property-1.1.4.tgz";
-      hash = "sha256-FjBK1z3xNkyoYjwoqJad4BzXGJtPmwVmj621mPEQ5NI=";
-    };
     "define-lazy-prop" = fetchurl {
       name = "define-lazy-prop@2.0.0";
       url = "https://registry.npmjs.org/define-lazy-prop/-/define-lazy-prop-2.0.0.tgz";
@@ -3360,6 +4075,11 @@
       name = "del@6.1.1";
       url = "https://registry.npmjs.org/del/-/del-6.1.1.tgz";
       hash = "sha256-cuy9kDviuaYBEwzhpQnODjnhiLdF3D2qzBJASMyRJP0=";
+    };
+    "del/rimraf" = fetchurl {
+      name = "rimraf@3.0.2";
+      url = "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz";
+      hash = "sha256-WHbCD9hHB7cFbsYczuGnHoD+wWV2UAEL1NrIKLuXf1I=";
     };
     "delayed-stream" = fetchurl {
       name = "delayed-stream@1.0.0";
@@ -3396,6 +4116,11 @@
       url = "https://registry.npmjs.org/didyoumean/-/didyoumean-1.2.2.tgz";
       hash = "sha256-zugUm6A+1E6DtshKEtcVPDNvBJco0q+VJIL+6FOMPTo=";
     };
+    "diff" = fetchurl {
+      name = "diff@7.0.0";
+      url = "https://registry.npmjs.org/diff/-/diff-7.0.0.tgz";
+      hash = "sha256-kRLnmAa9a+V4p6bxJNlnEdQGCwus1NS6xOlq59CPKsE=";
+    };
     "diff-sequences" = fetchurl {
       name = "diff-sequences@29.6.3";
       url = "https://registry.npmjs.org/diff-sequences/-/diff-sequences-29.6.3.tgz";
@@ -3421,35 +4146,140 @@
       url = "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-7.0.0.tgz";
       hash = "sha256-/U0SeBAY2Z4sxozy2ZchWgswF2GrJqwqFxEWlgQZ5FQ=";
     };
+    "domino" = fetchurl {
+      name = "domino@2.1.6";
+      url = "https://registry.npmjs.org/domino/-/domino-2.1.6.tgz";
+      hash = "sha256-M0PQA3/xLkhs9kputUVfJy+7ogX8yWeILYa7JO5t8Vk=";
+    };
     "dotenv" = fetchurl {
-      name = "dotenv@16.4.7";
-      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.4.7.tgz";
-      hash = "sha256-/q+jmJEiNcS4Eq9yEoCl3sfdyx5IEuHsj7xuT95LxNA=";
+      name = "dotenv@16.3.1";
+      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.3.1.tgz";
+      hash = "sha256-LkEBIzlTrpQ0ngiibfMzoDOXLougq/WoD05EHeGIyos=";
     };
     "dotenv-expand" = fetchurl {
       name = "dotenv-expand@11.0.7";
       url = "https://registry.npmjs.org/dotenv-expand/-/dotenv-expand-11.0.7.tgz";
       hash = "sha256-qByJbeYYG+2jllbEuYTtc1ixcvA1TA8qL4+dbZZW0mU=";
     };
+    "dotenv-expand/dotenv" = fetchurl {
+      name = "dotenv@16.4.7";
+      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.4.7.tgz";
+      hash = "sha256-/q+jmJEiNcS4Eq9yEoCl3sfdyx5IEuHsj7xuT95LxNA=";
+    };
+    "dtrace-provider" = fetchurl {
+      name = "dtrace-provider@0.8.8";
+      url = "https://registry.npmjs.org/dtrace-provider/-/dtrace-provider-0.8.8.tgz";
+      hash = "sha256-KSzFSfQk75TmeN7Q9qGVSVaBMwK2EKT0ZwZFA4xH/T8=";
+    };
     "dunder-proto" = fetchurl {
       name = "dunder-proto@1.0.1";
       url = "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz";
       hash = "sha256-7RNCIoyCwQ35khxZ1oTfUWoM1u0lth5fnWMwiVMmz9s=";
+    };
+    "eas-cli" = fetchurl {
+      name = "eas-cli@16.1.0";
+      url = "https://registry.npmjs.org/eas-cli/-/eas-cli-16.1.0.tgz";
+      hash = "sha256-UPNeOZA9Xjn3brBoqghdO6aLcMupbrWLZcjME2jVA6g=";
+    };
+    "eas-cli/@expo/config" = fetchurl {
+      name = "@expo/config@10.0.6";
+      url = "https://registry.npmjs.org/@expo/config/-/config-10.0.6.tgz";
+      hash = "sha256-duk47azExDD9Hf42wNCAg63Nu3FfY3haufe7fQ7h3SU=";
+    };
+    "eas-cli/@expo/config/@babel/code-frame" = fetchurl {
+      name = "@babel/code-frame@7.10.4";
+      url = "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.10.4.tgz";
+      hash = "sha256-Fwqt9YWVgDaj8ErdUqYkWBAKGFJFTZ4VP7EzytuNGiA=";
+    };
+    "eas-cli/@expo/config/@expo/config-plugins" = fetchurl {
+      name = "@expo/config-plugins@9.0.17";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.17.tgz";
+      hash = "sha256-6+56bhLdCkEGbFGzIIOfI8CpWbP860by469UCwegsNg=";
+    };
+    "eas-cli/@expo/config/@expo/config-plugins/@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.2";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
+      hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
+    };
+    "eas-cli/@expo/config/@expo/json-file" = fetchurl {
+      name = "@expo/json-file@9.0.2";
+      url = "https://registry.npmjs.org/@expo/json-file/-/json-file-9.0.2.tgz";
+      hash = "sha256-rHGiKrrD0pT0BWXXgzcNSxxakiugi9f8/Ug2hfTu+/c=";
+    };
+    "eas-cli/@expo/config/glob" = fetchurl {
+      name = "glob@10.4.5";
+      url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
+      hash = "sha256-tKQWTGgX4f2wPzBvWzDLWtL0ZtcQdbHo4l69I7nmKAk=";
+    };
+    "eas-cli/@expo/config/glob/minimatch" = fetchurl {
+      name = "minimatch@9.0.5";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
+      hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
+    };
+    "eas-cli/@expo/config/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "eas-cli/@expo/json-file" = fetchurl {
+      name = "@expo/json-file@8.3.3";
+      url = "https://registry.npmjs.org/@expo/json-file/-/json-file-8.3.3.tgz";
+      hash = "sha256-A4GCOZEapNZMtEO5aHl5xBkYGS828tt5cjB4r8VUSzA=";
+    };
+    "eas-cli/@expo/json-file/@babel/code-frame" = fetchurl {
+      name = "@babel/code-frame@7.10.4";
+      url = "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.10.4.tgz";
+      hash = "sha256-Fwqt9YWVgDaj8ErdUqYkWBAKGFJFTZ4VP7EzytuNGiA=";
+    };
+    "eas-cli/fs-extra" = fetchurl {
+      name = "fs-extra@11.2.0";
+      url = "https://registry.npmjs.org/fs-extra/-/fs-extra-11.2.0.tgz";
+      hash = "sha256-OHrPJDnVVBwKhVosSpAyBnzZKlkrLb5+NJ4yNQoN0pM=";
+    };
+    "eas-cli/fs-extra/jsonfile" = fetchurl {
+      name = "jsonfile@6.1.0";
+      url = "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz";
+      hash = "sha256-C9ju0zqSET/YF2sTk6WpGPcluzT9dvmxUBsy4pv4WbM=";
+    };
+    "eas-cli/fs-extra/universalify" = fetchurl {
+      name = "universalify@2.0.1";
+      url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
+      hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
+    };
+    "eas-cli/semver" = fetchurl {
+      name = "semver@7.5.4";
+      url = "https://registry.npmjs.org/semver/-/semver-7.5.4.tgz";
+      hash = "sha256-EmeNnBGY9KK1iSuqg2LG2IsKlTkO+vaa1wSQ9BmawcA=";
+    };
+    "eas-cli/semver/lru-cache" = fetchurl {
+      name = "lru-cache@6.0.0";
+      url = "https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz";
+      hash = "sha256-XOQN6wMc9paPODJQKmj40mvgl2TcT4/AeVei/X6M314=";
     };
     "eastasianwidth" = fetchurl {
       name = "eastasianwidth@0.2.0";
       url = "https://registry.npmjs.org/eastasianwidth/-/eastasianwidth-0.2.0.tgz";
       hash = "sha256-7M+hK72nH5+OCd560aTlVDaaa01D1/hghehQVahpTCc=";
     };
+    "ecdsa-sig-formatter" = fetchurl {
+      name = "ecdsa-sig-formatter@1.0.11";
+      url = "https://registry.npmjs.org/ecdsa-sig-formatter/-/ecdsa-sig-formatter-1.0.11.tgz";
+      hash = "sha256-SHy5Tf8kFHcsO7ZIpeTkHAPLvMZCY9CKVuNtc1/ISP4=";
+    };
     "ee-first" = fetchurl {
       name = "ee-first@1.1.1";
       url = "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz";
       hash = "sha256-UUjo634iKyoJEnYYu9tQM9r2Jiz8c10xAeqYYgEouZw=";
     };
+    "ejs" = fetchurl {
+      name = "ejs@3.1.10";
+      url = "https://registry.npmjs.org/ejs/-/ejs-3.1.10.tgz";
+      hash = "sha256-mQrWCXC0OfeeupytnljwOUcewAP1f04G5qmj/cnku5U=";
+    };
     "electron-to-chromium" = fetchurl {
-      name = "electron-to-chromium@1.5.97";
-      url = "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.97.tgz";
-      hash = "sha256-uMZNZx42bxbz2m6w47WGa5mjrOGJo3L5m/OlBK7fhTA=";
+      name = "electron-to-chromium@1.5.126";
+      url = "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.126.tgz";
+      hash = "sha256-dcJUEuYpkN0PWEMb4I1Z5oi2Nly2IfKUANf6uVJTecw=";
     };
     "emittery" = fetchurl {
       name = "emittery@0.13.1";
@@ -3486,10 +4316,30 @@
       url = "https://registry.npmjs.org/env-editor/-/env-editor-0.4.2.tgz";
       hash = "sha256-4Yvc0FgOh5URGvPvFlVT6occJNwcBICHc6HCKLQVfLY=";
     };
+    "env-paths" = fetchurl {
+      name = "env-paths@2.2.0";
+      url = "https://registry.npmjs.org/env-paths/-/env-paths-2.2.0.tgz";
+      hash = "sha256-Fos5T7ymDqgdyEsYJEZt+WJGuetNZxwlQfVfQIomS0w=";
+    };
+    "env-string" = fetchurl {
+      name = "env-string@1.0.1";
+      url = "https://registry.npmjs.org/env-string/-/env-string-1.0.1.tgz";
+      hash = "sha256-iEn9da/a8DeHiYBCx/gO6gL+34vALXVWXISyjsCRbnQ=";
+    };
+    "envinfo" = fetchurl {
+      name = "envinfo@7.11.0";
+      url = "https://registry.npmjs.org/envinfo/-/envinfo-7.11.0.tgz";
+      hash = "sha256-3nIsixNlQlzkYyAAIuOjnKGSzJXWXwtw4C8It7hVBDs=";
+    };
     "eol" = fetchurl {
       name = "eol@0.9.1";
       url = "https://registry.npmjs.org/eol/-/eol-0.9.1.tgz";
       hash = "sha256-lS7GKm0lIrBYD/gfQKSZxvkgMM7G863SmLXLBHn+eLM=";
+    };
+    "err-code" = fetchurl {
+      name = "err-code@2.0.3";
+      url = "https://registry.npmjs.org/err-code/-/err-code-2.0.3.tgz";
+      hash = "sha256-pWZPSgQVLx3PpRA1h5KEiVxeEEqhPZ4GJ1Z+rS6ySOI=";
     };
     "error-ex" = fetchurl {
       name = "error-ex@1.3.2";
@@ -3627,14 +4477,14 @@
       hash = "sha256-1CBHSSppI5V1owk3x11LN5MSzSpucgasNUwQs2IOFcE=";
     };
     "expo" = fetchurl {
-      name = "expo@52.0.37";
-      url = "https://registry.npmjs.org/expo/-/expo-52.0.37.tgz";
-      hash = "sha256-1ZUeqS1t59PMatXDeGW9udV2kSBi7j/fmLJm5Z214hk=";
+      name = "expo@52.0.41";
+      url = "https://registry.npmjs.org/expo/-/expo-52.0.41.tgz";
+      hash = "sha256-+49IHJ86jp57DDjX9m9tTUzKI+pXQsUmgjXqvtnJZrs=";
     };
     "expo-asset" = fetchurl {
-      name = "expo-asset@11.0.4";
-      url = "https://registry.npmjs.org/expo-asset/-/expo-asset-11.0.4.tgz";
-      hash = "sha256-T2rwow9LIPtt7o5DAS4ouB1cHqiFpL0zyZ33MFl3QnU=";
+      name = "expo-asset@11.0.5";
+      url = "https://registry.npmjs.org/expo-asset/-/expo-asset-11.0.5.tgz";
+      hash = "sha256-24t5hYutZtkBMTOz03VskfJUN4M4DzAO5xTYeJS8ipI=";
     };
     "expo-blur" = fetchurl {
       name = "expo-blur@14.0.3";
@@ -3642,14 +4492,24 @@
       hash = "sha256-wnlVWsfBQS78rnd1mgbPUMAdZ1W9TJTiAhHKU4IU54I=";
     };
     "expo-constants" = fetchurl {
-      name = "expo-constants@17.0.7";
-      url = "https://registry.npmjs.org/expo-constants/-/expo-constants-17.0.7.tgz";
-      hash = "sha256-eGPfMRQYygMB6RBwtSYrvow0MD9eLeI3kYRqo4VuCEo=";
+      name = "expo-constants@17.0.8";
+      url = "https://registry.npmjs.org/expo-constants/-/expo-constants-17.0.8.tgz";
+      hash = "sha256-YG4sLIsOuZLUuaFIokcQ9VUrjOegq/jvTCMWykLgsgg=";
+    };
+    "expo-constants/@expo/env" = fetchurl {
+      name = "@expo/env@0.4.2";
+      url = "https://registry.npmjs.org/@expo/env/-/env-0.4.2.tgz";
+      hash = "sha256-PaRbUAr2jKIiyX9Q7lCX1nBq7HjE33T10SGuUFV2Tb0=";
+    };
+    "expo-constants/@expo/env/dotenv" = fetchurl {
+      name = "dotenv@16.4.7";
+      url = "https://registry.npmjs.org/dotenv/-/dotenv-16.4.7.tgz";
+      hash = "sha256-/q+jmJEiNcS4Eq9yEoCl3sfdyx5IEuHsj7xuT95LxNA=";
     };
     "expo-file-system" = fetchurl {
-      name = "expo-file-system@18.0.11";
-      url = "https://registry.npmjs.org/expo-file-system/-/expo-file-system-18.0.11.tgz";
-      hash = "sha256-e5QCQrbqlF+hP9SB92UD1DrMccOaAh0xyE2QayG1hj8=";
+      name = "expo-file-system@18.0.12";
+      url = "https://registry.npmjs.org/expo-file-system/-/expo-file-system-18.0.12.tgz";
+      hash = "sha256-mHIr0zIeqoAQYOJhSSjjGbl9qfWITc9G/ZcksW5Lt+A=";
     };
     "expo-font" = fetchurl {
       name = "expo-font@13.0.4";
@@ -3686,6 +4546,16 @@
       url = "https://registry.npmjs.org/commander/-/commander-7.2.0.tgz";
       hash = "sha256-y7CJXjEwnQHycLqelKC+o4asqwFlZy9qFTnfizpkSPY=";
     };
+    "expo-modules-autolinking/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "expo-modules-autolinking/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
     "expo-modules-autolinking/fs-extra" = fetchurl {
       name = "fs-extra@9.1.0";
       url = "https://registry.npmjs.org/fs-extra/-/fs-extra-9.1.0.tgz";
@@ -3702,14 +4572,14 @@
       hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
     };
     "expo-modules-core" = fetchurl {
-      name = "expo-modules-core@2.2.2";
-      url = "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-2.2.2.tgz";
-      hash = "sha256-wrYgi9+8lXZlQqhghcTOt8yBVKg5HIRqboOFGadEaZs=";
+      name = "expo-modules-core@2.2.3";
+      url = "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-2.2.3.tgz";
+      hash = "sha256-qUVQrOj7fICoLAK6D5TGUoZ6qHmOd+IkAVK58UkvN5M=";
     };
     "expo-router" = fetchurl {
-      name = "expo-router@4.0.17";
-      url = "https://registry.npmjs.org/expo-router/-/expo-router-4.0.17.tgz";
-      hash = "sha256-PwTuY34hf8cOqetIxPcpgQBEWiAcHIahe5bI46a2KkA=";
+      name = "expo-router@4.0.19";
+      url = "https://registry.npmjs.org/expo-router/-/expo-router-4.0.19.tgz";
+      hash = "sha256-MeUZpLC6VeTo73jckctb0ba8OVQ8finxeb5QCLc9hVM=";
     };
     "expo-router/semver" = fetchurl {
       name = "semver@7.6.3";
@@ -3720,6 +4590,51 @@
       name = "expo-splash-screen@0.29.22";
       url = "https://registry.npmjs.org/expo-splash-screen/-/expo-splash-screen-0.29.22.tgz";
       hash = "sha256-MFU94wLs+D0LagVBRdQkS9sG5cWwQh94ALzsfEj5U7s=";
+    };
+    "expo-splash-screen/@expo/prebuild-config" = fetchurl {
+      name = "@expo/prebuild-config@8.0.29";
+      url = "https://registry.npmjs.org/@expo/prebuild-config/-/prebuild-config-8.0.29.tgz";
+      hash = "sha256-C0zKyWhhPjvFb8EL5KWb6OAJDZW9vHA3MJYuchzqiV8=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/@expo/config-plugins" = fetchurl {
+      name = "@expo/config-plugins@9.0.17";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.17.tgz";
+      hash = "sha256-6+56bhLdCkEGbFGzIIOfI8CpWbP860by469UCwegsNg=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/@expo/config-plugins/@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.2";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
+      hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/@expo/config-plugins/glob" = fetchurl {
+      name = "glob@10.4.5";
+      url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
+      hash = "sha256-tKQWTGgX4f2wPzBvWzDLWtL0ZtcQdbHo4l69I7nmKAk=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/@expo/config-plugins/glob/minimatch" = fetchurl {
+      name = "minimatch@9.0.5";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
+      hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/fs-extra" = fetchurl {
+      name = "fs-extra@9.1.0";
+      url = "https://registry.npmjs.org/fs-extra/-/fs-extra-9.1.0.tgz";
+      hash = "sha256-PXD4odHsoSTGGAyNdIPNcIDIWG/3OTn5yjCGyYhf0To=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/fs-extra/jsonfile" = fetchurl {
+      name = "jsonfile@6.1.0";
+      url = "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz";
+      hash = "sha256-C9ju0zqSET/YF2sTk6WpGPcluzT9dvmxUBsy4pv4WbM=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/fs-extra/universalify" = fetchurl {
+      name = "universalify@2.0.1";
+      url = "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz";
+      hash = "sha256-fQcxO7YYNqEvC6VIXmdnMzSj7pVeeu+zxLP8Wht7eGU=";
+    };
+    "expo-splash-screen/@expo/prebuild-config/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
     };
     "expo-status-bar" = fetchurl {
       name = "expo-status-bar@2.0.1";
@@ -3741,6 +4656,31 @@
       url = "https://registry.npmjs.org/expo-web-browser/-/expo-web-browser-14.0.2.tgz";
       hash = "sha256-Ea2xs/cGxCtfZFz+om+oYhSRPrs72/hYImDyI3KV9mg=";
     };
+    "expo/@expo/config-plugins" = fetchurl {
+      name = "@expo/config-plugins@9.0.17";
+      url = "https://registry.npmjs.org/@expo/config-plugins/-/config-plugins-9.0.17.tgz";
+      hash = "sha256-6+56bhLdCkEGbFGzIIOfI8CpWbP860by469UCwegsNg=";
+    };
+    "expo/@expo/config-plugins/@expo/plist" = fetchurl {
+      name = "@expo/plist@0.2.2";
+      url = "https://registry.npmjs.org/@expo/plist/-/plist-0.2.2.tgz";
+      hash = "sha256-Upokq95oQIrG8GVXBaGAT+VVvg1Fm0C6wVE+JgRmpiw=";
+    };
+    "expo/@expo/config-plugins/glob" = fetchurl {
+      name = "glob@10.4.5";
+      url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
+      hash = "sha256-tKQWTGgX4f2wPzBvWzDLWtL0ZtcQdbHo4l69I7nmKAk=";
+    };
+    "expo/@expo/config-plugins/glob/minimatch" = fetchurl {
+      name = "minimatch@9.0.5";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
+      hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
+    };
+    "expo/@expo/config-plugins/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
     "exponential-backoff" = fetchurl {
       name = "exponential-backoff@3.1.2";
       url = "https://registry.npmjs.org/exponential-backoff/-/exponential-backoff-3.1.2.tgz";
@@ -3751,10 +4691,15 @@
       url = "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz";
       hash = "sha256-sBmgmA8nY43D+Fg2sOR48YjgDXpuWFLAgZ+ob1bke48=";
     };
+    "fast-fifo" = fetchurl {
+      name = "fast-fifo@1.3.2";
+      url = "https://registry.npmjs.org/fast-fifo/-/fast-fifo-1.3.2.tgz";
+      hash = "sha256-px28lWiaBtE3KbOp9xCN7in3itYPUfxZhyl++OX2V0o=";
+    };
     "fast-glob" = fetchurl {
-      name = "fast-glob@3.3.3";
-      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
-      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+      name = "fast-glob@3.3.2";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.2.tgz";
+      hash = "sha256-lVHhfk6FUqHJvBarFOivu/VI+m6O3Jvw4aqZPJo4abg=";
     };
     "fast-glob/glob-parent" = fetchurl {
       name = "glob-parent@5.1.2";
@@ -3776,10 +4721,15 @@
       url = "https://registry.npmjs.org/fast-uri/-/fast-uri-3.0.6.tgz";
       hash = "sha256-jHEgRh2rBm8hN5VRhis4D623JOyQxKFJGBB5oFvx6Bw=";
     };
+    "fast-xml-parser" = fetchurl {
+      name = "fast-xml-parser@4.5.3";
+      url = "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-4.5.3.tgz";
+      hash = "sha256-RBgZwjoIGp2GSBPQZmnBZWiC07+v1cg9QfNTBIIpTSw=";
+    };
     "fastq" = fetchurl {
-      name = "fastq@1.19.0";
-      url = "https://registry.npmjs.org/fastq/-/fastq-1.19.0.tgz";
-      hash = "sha256-CRCET0Hpz2kOJiMK7XuA3BbxIGtK/K8zFCRcyqz/ArI=";
+      name = "fastq@1.19.1";
+      url = "https://registry.npmjs.org/fastq/-/fastq-1.19.1.tgz";
+      hash = "sha256-QrTED2w/heCOy1ebs0chKB3Wmfx4o2NhQEAnGxgzWBM=";
     };
     "fb-watchman" = fetchurl {
       name = "fb-watchman@2.0.2";
@@ -3810,6 +4760,21 @@
       name = "fetch-retry@4.1.1";
       url = "https://registry.npmjs.org/fetch-retry/-/fetch-retry-4.1.1.tgz";
       hash = "sha256-QShmGgLvUVXdUwHlQ+VFGWPrcGdBkq2y6K87z6dS3Lo=";
+    };
+    "figures" = fetchurl {
+      name = "figures@3.2.0";
+      url = "https://registry.npmjs.org/figures/-/figures-3.2.0.tgz";
+      hash = "sha256-bU9tOI40kJy1nLbqr6oCWFewLPKYsidmosuW/U3y7N8=";
+    };
+    "figures/escape-string-regexp" = fetchurl {
+      name = "escape-string-regexp@1.0.5";
+      url = "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz";
+      hash = "sha256-5Qx5LnZ2PQx0UGKXrdd5dVlnypu9KI4md5Zqa3OUw0c=";
+    };
+    "filelist" = fetchurl {
+      name = "filelist@1.0.4";
+      url = "https://registry.npmjs.org/filelist/-/filelist-1.0.4.tgz";
+      hash = "sha256-SSjlxbIhqhob6S33fmJZVgYWACWMHO1cahBdOYcc6CY=";
     };
     "fill-range" = fetchurl {
       name = "fill-range@7.1.1";
@@ -3912,24 +4877,19 @@
       hash = "sha256-1f/cXpN/jHsXa5kssoZXX0LD0XIzSRJ5SC3XfaLISsE=";
     };
     "flow-parser" = fetchurl {
-      name = "flow-parser@0.260.0";
-      url = "https://registry.npmjs.org/flow-parser/-/flow-parser-0.260.0.tgz";
-      hash = "sha256-4xf7rtias0OYvFOaML48yc++6Z5eFJfq/nXpFAYKHnA=";
+      name = "flow-parser@0.265.3";
+      url = "https://registry.npmjs.org/flow-parser/-/flow-parser-0.265.3.tgz";
+      hash = "sha256-am+bnAfyCRrU0P9HnGalVPMqHTc7FeiugLHTzkUqHno=";
     };
     "fontfaceobserver" = fetchurl {
       name = "fontfaceobserver@2.3.0";
       url = "https://registry.npmjs.org/fontfaceobserver/-/fontfaceobserver-2.3.0.tgz";
       hash = "sha256-baHcU7GJT02kKnPgp1wj9w+IoUHeOwUv60Q7YL4JVa8=";
     };
-    "for-each" = fetchurl {
-      name = "for-each@0.3.5";
-      url = "https://registry.npmjs.org/for-each/-/for-each-0.3.5.tgz";
-      hash = "sha256-S9LPyOZ0yTz3q7O9PW/Y44j6EDJL7AESI6j6TyhxhdE=";
-    };
     "foreground-child" = fetchurl {
-      name = "foreground-child@3.3.0";
-      url = "https://registry.npmjs.org/foreground-child/-/foreground-child-3.3.0.tgz";
-      hash = "sha256-+UulTr/bmM5iZnd7iKJJcPuCcv2sF5ziSylHlLnfbGg=";
+      name = "foreground-child@3.3.1";
+      url = "https://registry.npmjs.org/foreground-child/-/foreground-child-3.3.1.tgz";
+      hash = "sha256-r5zKW7BQBJytwBv0oBr1G/C8CaogmqbERYtFy1XBZz4=";
     };
     "foreground-child/signal-exit" = fetchurl {
       name = "signal-exit@4.1.0";
@@ -3937,9 +4897,9 @@
       hash = "sha256-nTtYqBHs9qZBU3OHKJJ0zRT1u5EqJ+Tx8qdBgryot5U=";
     };
     "form-data" = fetchurl {
-      name = "form-data@3.0.3";
-      url = "https://registry.npmjs.org/form-data/-/form-data-3.0.3.tgz";
-      hash = "sha256-voOVZkVuhfwfnDNO/KmBPJugKoef5gXpTUgFylYiEbQ=";
+      name = "form-data@4.0.0";
+      url = "https://registry.npmjs.org/form-data/-/form-data-4.0.0.tgz";
+      hash = "sha256-yVHHG1TrzVjXN9piodrs5y+5MKAGRyCLbkqyUatW2Bo=";
     };
     "framer-motion" = fetchurl {
       name = "framer-motion@6.5.1";
@@ -3967,14 +4927,24 @@
       hash = "sha256-AOxHc8xpU5pa/mF6hnyoRt/o6ezYvYg44ldaJLlesVg=";
     };
     "fs-minipass" = fetchurl {
-      name = "fs-minipass@3.0.3";
-      url = "https://registry.npmjs.org/fs-minipass/-/fs-minipass-3.0.3.tgz";
-      hash = "sha256-QT2Y3dWxTkrYJr4lQgjjs3as3LnK+3Kzl9wm3FlAalg=";
+      name = "fs-minipass@2.1.0";
+      url = "https://registry.npmjs.org/fs-minipass/-/fs-minipass-2.1.0.tgz";
+      hash = "sha256-/ZUrQMcNbOuHKfalEOJp9p69+Pem59PdA/chaJZsMwk=";
+    };
+    "fs-minipass/minipass" = fetchurl {
+      name = "minipass@3.3.6";
+      url = "https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz";
+      hash = "sha256-etKQdEOiGUeALI5Py7fs1vG2bz0Kg5CCNdk6IXTPnl0=";
     };
     "fs.realpath" = fetchurl {
       name = "fs.realpath@1.0.0";
       url = "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz";
       hash = "sha256-noDLhxMSWqU9+BopYm97gfJqm+HNQYQLPM3K5NUuj5w=";
+    };
+    "fsevents" = fetchurl {
+      name = "fsevents@2.3.3";
+      url = "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz";
+      hash = "sha256-x356XV/zHdes6nxE1KBFXgUozay9JKjLbIK2bSObWH4=";
     };
     "function-bind" = fetchurl {
       name = "function-bind@1.1.2";
@@ -3992,9 +4962,9 @@
       hash = "sha256-exPhyBlJ/0wbquSsTjSZBJLV6Khtq347kAJ7H1Emk18=";
     };
     "get-intrinsic" = fetchurl {
-      name = "get-intrinsic@1.2.7";
-      url = "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.2.7.tgz";
-      hash = "sha256-NCGjD7ZJa278TFcJYBb+qQyedlVj/kd2meHPbUM3vBI=";
+      name = "get-intrinsic@1.3.0";
+      url = "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz";
+      hash = "sha256-Zi4n5U4A/kb7sI+fSqywVONpXb5yzBS0NmE/vPt4BUQ=";
     };
     "get-nonce" = fetchurl {
       name = "get-nonce@1.0.1";
@@ -4041,6 +5011,16 @@
       url = "https://registry.npmjs.org/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz";
       hash = "sha256-H7U+7UeJz/Qg6OhdsWp9AUHWrM+R2urTyg5nCGSv0Kw=";
     };
+    "glob/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "glob/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+    };
     "globals" = fetchurl {
       name = "globals@11.12.0";
       url = "https://registry.npmjs.org/globals/-/globals-11.12.0.tgz";
@@ -4050,6 +5030,21 @@
       name = "globby@11.1.0";
       url = "https://registry.npmjs.org/globby/-/globby-11.1.0.tgz";
       hash = "sha256-hnTYE1hHdXzIF6onNpIBkw2Yk3Q7Bdbh8UQKLf6V6/Q=";
+    };
+    "globby/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "globby/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
+    "golden-fleece" = fetchurl {
+      name = "golden-fleece@1.0.9";
+      url = "https://registry.npmjs.org/golden-fleece/-/golden-fleece-1.0.9.tgz";
+      hash = "sha256-im1Ig8FzMdHzdNeRPUrPhIB1C9bQdLAbrtm/C3FauVE=";
     };
     "gopd" = fetchurl {
       name = "gopd@1.2.0";
@@ -4061,6 +5056,21 @@
       url = "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz";
       hash = "sha256-OWE3SqFh5v7YDW9Laq8vt+r9LJ5b406GWzdfARTdCZw=";
     };
+    "gradle-to-js" = fetchurl {
+      name = "gradle-to-js@2.0.1";
+      url = "https://registry.npmjs.org/gradle-to-js/-/gradle-to-js-2.0.1.tgz";
+      hash = "sha256-qihBYiMQvmh430cEptau0DMTYd1hUF22Q7UeB+iEBps=";
+    };
+    "graphql" = fetchurl {
+      name = "graphql@16.8.1";
+      url = "https://registry.npmjs.org/graphql/-/graphql-16.8.1.tgz";
+      hash = "sha256-xSri3/A5UwbeRgdP1c+42Zl2IP4ZVesJRDI/Of4Cnw8=";
+    };
+    "graphql-tag" = fetchurl {
+      name = "graphql-tag@2.12.6";
+      url = "https://registry.npmjs.org/graphql-tag/-/graphql-tag-2.12.6.tgz";
+      hash = "sha256-BLerQKdfO42USvSoUaWphf+a94oSyzJzHVKGW3rIZUs=";
+    };
     "has-flag" = fetchurl {
       name = "has-flag@4.0.0";
       url = "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz";
@@ -4070,11 +5080,6 @@
       name = "has-own-prop@2.0.0";
       url = "https://registry.npmjs.org/has-own-prop/-/has-own-prop-2.0.0.tgz";
       hash = "sha256-vrhetH2ozrH2rp1OqMTQxVJEPdISU+S0KCj5KuzgZe0=";
-    };
-    "has-property-descriptors" = fetchurl {
-      name = "has-property-descriptors@1.0.2";
-      url = "https://registry.npmjs.org/has-property-descriptors/-/has-property-descriptors-1.0.2.tgz";
-      hash = "sha256-Ahm72PMuJo7rbv/1Wixv8tUCCY9JxYP/AjstnVqL+oc=";
     };
     "has-symbols" = fetchurl {
       name = "has-symbols@1.1.0";
@@ -4136,6 +5141,16 @@
       url = "https://registry.npmjs.org/html-escaper/-/html-escaper-2.0.2.tgz";
       hash = "sha256-irdVFM+FFc9D97af72RblSxldwJlVOswbMTBezfG+tc=";
     };
+    "http-call" = fetchurl {
+      name = "http-call@5.3.0";
+      url = "https://registry.npmjs.org/http-call/-/http-call-5.3.0.tgz";
+      hash = "sha256-6TZDmmTmNBWybzLk8gNbgKjcFrM/pmfCcs0zV0S9Tvs=";
+    };
+    "http-call/parse-json" = fetchurl {
+      name = "parse-json@4.0.0";
+      url = "https://registry.npmjs.org/parse-json/-/parse-json-4.0.0.tgz";
+      hash = "sha256-eOEiXviY4x7mo6SYI1ZSXKwumYsYiLXxzwhtqy5g4Q0=";
+    };
     "http-errors" = fetchurl {
       name = "http-errors@2.0.0";
       url = "https://registry.npmjs.org/http-errors/-/http-errors-2.0.0.tgz";
@@ -4156,15 +5171,20 @@
       url = "https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz";
       hash = "sha256-vvnmn94iTgZ5B0GPngEhj9oAvepBAcM7BbVgRvQpNrg=";
     };
+    "hyperlinker" = fetchurl {
+      name = "hyperlinker@1.0.0";
+      url = "https://registry.npmjs.org/hyperlinker/-/hyperlinker-1.0.0.tgz";
+      hash = "sha256-l79Y3/OGRyCaEjRICGexToN+vJuE7sNgX2AEeSqLkcg=";
+    };
     "hyphenate-style-name" = fetchurl {
       name = "hyphenate-style-name@1.1.0";
       url = "https://registry.npmjs.org/hyphenate-style-name/-/hyphenate-style-name-1.1.0.tgz";
       hash = "sha256-wbWFwID6yW2XBNHnwkxDvjp8agzFCAI2B12znepf7uE=";
     };
     "iconv-lite" = fetchurl {
-      name = "iconv-lite@0.6.3";
-      url = "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz";
-      hash = "sha256-cSfsFI+ZTwMe/2WKUNwGKfYBB3WoICITsFJuxeMPyPQ=";
+      name = "iconv-lite@0.4.24";
+      url = "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.24.tgz";
+      hash = "sha256-V2xk8gmO1Ew9XkjXqdxlUScAwdapaacadNR02o5zRjU=";
     };
     "ieee754" = fetchurl {
       name = "ieee754@1.2.1";
@@ -4172,9 +5192,9 @@
       hash = "sha256-jvFLmzl+M524nbl4gftxT0kxnY8OsSdZAfRVZ7KPnaw=";
     };
     "ignore" = fetchurl {
-      name = "ignore@5.3.2";
-      url = "https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz";
-      hash = "sha256-jpZSIF9fyjbex44RZQ7ZmOY59XRGAOHb/AJM1ifu2L0=";
+      name = "ignore@5.3.0";
+      url = "https://registry.npmjs.org/ignore/-/ignore-5.3.0.tgz";
+      hash = "sha256-pVCK0emfGw/hdqISJS7UzOhvwu6VW0uLxg2Lk9wi1ww=";
     };
     "image-size" = fetchurl {
       name = "image-size@1.2.0";
@@ -4182,14 +5202,14 @@
       hash = "sha256-U981gLmhygRooViBHlIMagDqS7EnU+lC7Q6ZKSVjOdg=";
     };
     "import-fresh" = fetchurl {
-      name = "import-fresh@2.0.0";
-      url = "https://registry.npmjs.org/import-fresh/-/import-fresh-2.0.0.tgz";
-      hash = "sha256-SzP+rTatNGTKLPaDOvzZ8VB9suBvts78Yirzfo2q0/o=";
+      name = "import-fresh@3.3.1";
+      url = "https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.1.tgz";
+      hash = "sha256-zWD0UOKxpYXY8ZwUMH8DlveSDs3J+TO5PXw0c+b3T/c=";
     };
     "import-fresh/resolve-from" = fetchurl {
-      name = "resolve-from@3.0.0";
-      url = "https://registry.npmjs.org/resolve-from/-/resolve-from-3.0.0.tgz";
-      hash = "sha256-E6V8jbX1IOuBlHQ1RHP+8fJwVQoZA9R74ZnLWpm6F74=";
+      name = "resolve-from@4.0.0";
+      url = "https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz";
+      hash = "sha256-JEIo9MK96wWPLOqsJeIhJIlxRcQApyZ6qg2jf8EAIdw=";
     };
     "import-local" = fetchurl {
       name = "import-local@3.2.0";
@@ -4246,11 +5266,6 @@
       url = "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz";
       hash = "sha256-dEHZYj9n/kFg7M/YKumkBNzVXh5PG2jgbiN02t5Oj+4=";
     };
-    "is-arguments" = fetchurl {
-      name = "is-arguments@1.2.0";
-      url = "https://registry.npmjs.org/is-arguments/-/is-arguments-1.2.0.tgz";
-      hash = "sha256-R2wpeZ7E9RtpTVdvxwonYxyP/gDkJpt2CAJ+Esew5Rw=";
-    };
     "is-arrayish" = fetchurl {
       name = "is-arrayish@0.3.2";
       url = "https://registry.npmjs.org/is-arrayish/-/is-arrayish-0.3.2.tgz";
@@ -4265,11 +5280,6 @@
       name = "is-buffer@1.1.6";
       url = "https://registry.npmjs.org/is-buffer/-/is-buffer-1.1.6.tgz";
       hash = "sha256-PRrYwKCGhzFQ09xp5sbmKKNyngTpVPkLpsD3QHJyiA4=";
-    };
-    "is-callable" = fetchurl {
-      name = "is-callable@1.2.7";
-      url = "https://registry.npmjs.org/is-callable/-/is-callable-1.2.7.tgz";
-      hash = "sha256-G1xuToqxQqaFf8ovt52IC6ZPLErYeQe1g5NNBLUDw6E=";
     };
     "is-core-module" = fetchurl {
       name = "is-core-module@2.16.1";
@@ -4301,11 +5311,6 @@
       url = "https://registry.npmjs.org/is-generator-fn/-/is-generator-fn-2.1.0.tgz";
       hash = "sha256-hdliUCfBVAGjV+FAauq8B295FORxw1bNRUXeiNJjI8o=";
     };
-    "is-generator-function" = fetchurl {
-      name = "is-generator-function@1.1.0";
-      url = "https://registry.npmjs.org/is-generator-function/-/is-generator-function-1.1.0.tgz";
-      hash = "sha256-SxlBWKfQYjIbdSE/57PGWLOrJDFFLd/PzRSFQh88/+M=";
-    };
     "is-glob" = fetchurl {
       name = "is-glob@4.0.3";
       url = "https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz";
@@ -4331,11 +5336,6 @@
       url = "https://registry.npmjs.org/is-path-inside/-/is-path-inside-3.0.3.tgz";
       hash = "sha256-9pFlX+aiD+lpF5x/eSnRvWL1JBxXb/8G+X5dL4DfNzY=";
     };
-    "is-plain-obj" = fetchurl {
-      name = "is-plain-obj@2.1.0";
-      url = "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-2.1.0.tgz";
-      hash = "sha256-a2Qj4bGqdCdZS51aadQwqzCdR+1xoxz8AwbytH4HD7U=";
-    };
     "is-plain-object" = fetchurl {
       name = "is-plain-object@2.0.4";
       url = "https://registry.npmjs.org/is-plain-object/-/is-plain-object-2.0.4.tgz";
@@ -4346,20 +5346,15 @@
       url = "https://registry.npmjs.org/is-potential-custom-element-name/-/is-potential-custom-element-name-1.0.1.tgz";
       hash = "sha256-tuQluxNkIq8TN1SBQEamQMFXM0l1XGMTDEJKvO45hiE=";
     };
-    "is-regex" = fetchurl {
-      name = "is-regex@1.2.1";
-      url = "https://registry.npmjs.org/is-regex/-/is-regex-1.2.1.tgz";
-      hash = "sha256-pz5JkVNiGvgtHw8bp38hoB+VYSsJ1Q1XJT/J4SOpiw0=";
+    "is-retry-allowed" = fetchurl {
+      name = "is-retry-allowed@1.2.0";
+      url = "https://registry.npmjs.org/is-retry-allowed/-/is-retry-allowed-1.2.0.tgz";
+      hash = "sha256-pJ4kvUyIi8VMxsP2RosDP5YxCgSvOTFqA8hIlxj4WWg=";
     };
     "is-stream" = fetchurl {
       name = "is-stream@2.0.1";
       url = "https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz";
       hash = "sha256-NQH/cqILePGiFwpJgtgtmnHRa5mpNb7JeH8cSG1httc=";
-    };
-    "is-typed-array" = fetchurl {
-      name = "is-typed-array@1.1.15";
-      url = "https://registry.npmjs.org/is-typed-array/-/is-typed-array-1.1.15.tgz";
-      hash = "sha256-0e9iKSCM45XIFviGN+Rblw9tdC1hbTyYD7DbtnnLdpA=";
     };
     "is-unicode-supported" = fetchurl {
       name = "is-unicode-supported@0.1.0";
@@ -4421,6 +5416,21 @@
       url = "https://registry.npmjs.org/jackspeak/-/jackspeak-3.4.3.tgz";
       hash = "sha256-3a3oIV/AQzhUZwuOs4+kIaFZcl4Wnt7tBVs0m6RELkw=";
     };
+    "jake" = fetchurl {
+      name = "jake@10.9.2";
+      url = "https://registry.npmjs.org/jake/-/jake-10.9.2.tgz";
+      hash = "sha256-H+1BQJfnlVbKSFcLQ9wsIn9fQhYW8geXrCcE42f96r4=";
+    };
+    "jake/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "jake/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+    };
     "jest" = fetchurl {
       name = "jest@29.7.0";
       url = "https://registry.npmjs.org/jest/-/jest-29.7.0.tgz";
@@ -4472,9 +5482,9 @@
       hash = "sha256-fUEhOZB6LlgDice9Oke+0jQnJ26/UtbfzvdrcJ+OY8M=";
     };
     "jest-expo" = fetchurl {
-      name = "jest-expo@52.0.4";
-      url = "https://registry.npmjs.org/jest-expo/-/jest-expo-52.0.4.tgz";
-      hash = "sha256-hyfcw3KkKycX0YpMlBLHLDr9Jbb1ZNY9T0oUeSF7x7g=";
+      name = "jest-expo@52.0.6";
+      url = "https://registry.npmjs.org/jest-expo/-/jest-expo-52.0.6.tgz";
+      hash = "sha256-kzPCzBx8LU9X8aTTdlWoPQKVzfahHFNfayqIHZzar10=";
     };
     "jest-get-type" = fetchurl {
       name = "jest-get-type@29.6.3";
@@ -4646,6 +5656,16 @@
       url = "https://registry.npmjs.org/jiti/-/jiti-1.21.7.tgz";
       hash = "sha256-WCL+IalBvQ+3/YCiirvcwm8S8B3Pn5BiYViZr+bdsiE=";
     };
+    "jks-js" = fetchurl {
+      name = "jks-js@1.1.0";
+      url = "https://registry.npmjs.org/jks-js/-/jks-js-1.1.0.tgz";
+      hash = "sha256-CFSkIznnBgGGAYCsyk06xkH/Lpi0xPhFxnsp/srwt74=";
+    };
+    "joi" = fetchurl {
+      name = "joi@17.11.0";
+      url = "https://registry.npmjs.org/joi/-/joi-17.11.0.tgz";
+      hash = "sha256-QTYgbDi3qPvjLnOKSyfVdH33zKElFKGJzgosmDH8weE=";
+    };
     "join-component" = fetchurl {
       name = "join-component@1.1.0";
       url = "https://registry.npmjs.org/join-component/-/join-component-1.1.0.tgz";
@@ -4682,19 +5702,34 @@
       hash = "sha256-KSv5MEkeT/B3VKHux+cZQgIV3u1dQNTsyQYW8cxynYI=";
     };
     "jsdom/form-data" = fetchurl {
-      name = "form-data@4.0.1";
-      url = "https://registry.npmjs.org/form-data/-/form-data-4.0.1.tgz";
-      hash = "sha256-zjyyK7U7WMCzbhzQgCV42ObOLVmGpwMeCWpQVvyOess=";
+      name = "form-data@4.0.2";
+      url = "https://registry.npmjs.org/form-data/-/form-data-4.0.2.tgz";
+      hash = "sha256-z1sVkak1ZuPvWxTEtqa/dXrHGupmE9Mp+pwRKFQV9UA=";
     };
     "jsdom/webidl-conversions" = fetchurl {
       name = "webidl-conversions@7.0.0";
       url = "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-7.0.0.tgz";
       hash = "sha256-/U0SeBAY2Z4sxozy2ZchWgswF2GrJqwqFxEWlgQZ5FQ=";
     };
+    "jsdom/whatwg-url" = fetchurl {
+      name = "whatwg-url@11.0.0";
+      url = "https://registry.npmjs.org/whatwg-url/-/whatwg-url-11.0.0.tgz";
+      hash = "sha256-yKJvAU32fBydfFVQMLWAai6LIoHPprtoTixHB/159iQ=";
+    };
+    "jsdom/whatwg-url/tr46" = fetchurl {
+      name = "tr46@3.0.0";
+      url = "https://registry.npmjs.org/tr46/-/tr46-3.0.0.tgz";
+      hash = "sha256-IvhmozDGbh+NBWjE92l0nuIBA3paU6YErtnfMFEhePI=";
+    };
     "jsdom/ws" = fetchurl {
-      name = "ws@8.18.0";
-      url = "https://registry.npmjs.org/ws/-/ws-8.18.0.tgz";
-      hash = "sha256-oIIh8oUUcslEygF42JqYiMf0P72ZmK/Ip+xv5BfEyiA=";
+      name = "ws@8.18.1";
+      url = "https://registry.npmjs.org/ws/-/ws-8.18.1.tgz";
+      hash = "sha256-1DybgsiOWE7KOvYK07wktGkNsVdgzCApeqIPJuWB3pY=";
+    };
+    "jsep" = fetchurl {
+      name = "jsep@1.4.0";
+      url = "https://registry.npmjs.org/jsep/-/jsep-1.4.0.tgz";
+      hash = "sha256-xu5mko0XxZsXwWmjy3ZuAEzyhnS40I3Uy9Gp+2vQw+o=";
     };
     "jsesc" = fetchurl {
       name = "jsesc@3.1.0";
@@ -4726,10 +5761,35 @@
       url = "https://registry.npmjs.org/jsonfile/-/jsonfile-4.0.0.tgz";
       hash = "sha256-X7mVl/cACLBfQB1NDVIqnBjgGb5eeA+hf3vROjwL4Og=";
     };
+    "jsonwebtoken" = fetchurl {
+      name = "jsonwebtoken@9.0.0";
+      url = "https://registry.npmjs.org/jsonwebtoken/-/jsonwebtoken-9.0.0.tgz";
+      hash = "sha256-ijTdoCcS50EOtSfyGoL5uXrNNoNtet93Xev9AFtxHkk=";
+    };
+    "jsonwebtoken/semver" = fetchurl {
+      name = "semver@7.6.3";
+      url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
+      hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "jwa" = fetchurl {
+      name = "jwa@1.4.1";
+      url = "https://registry.npmjs.org/jwa/-/jwa-1.4.1.tgz";
+      hash = "sha256-/iMck462/xfkm6RGqkWTJECLbNZ2fmC/jcRmLL7K9pg=";
+    };
+    "jws" = fetchurl {
+      name = "jws@3.2.2";
+      url = "https://registry.npmjs.org/jws/-/jws-3.2.2.tgz";
+      hash = "sha256-7Bo7zlS1ONMPe42pD9jNQ/Q6VNv2XZj8K+Y5AdL27VE=";
+    };
     "kdbush" = fetchurl {
       name = "kdbush@3.0.0";
       url = "https://registry.npmjs.org/kdbush/-/kdbush-3.0.0.tgz";
       hash = "sha256-15tYsL9LPcX6xYPXvKU3E9+l+xVvfQ8sJAInpqYCb3U=";
+    };
+    "keychain" = fetchurl {
+      name = "keychain@1.5.0";
+      url = "https://registry.npmjs.org/keychain/-/keychain-1.5.0.tgz";
+      hash = "sha256-w5KTHi9UpWzHVRsOyzOz/7xp0upOI2Hxtqdb2HNyBAc=";
     };
     "kind-of" = fetchurl {
       name = "kind-of@6.0.3";
@@ -4740,6 +5800,11 @@
       name = "kleur@3.0.3";
       url = "https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz";
       hash = "sha256-BOI+E5FvI/GfdqkC5s9wfriG5yHSP43HLD3RtddnP+4=";
+    };
+    "launch-editor" = fetchurl {
+      name = "launch-editor@2.10.0";
+      url = "https://registry.npmjs.org/launch-editor/-/launch-editor-2.10.0.tgz";
+      hash = "sha256-/AdPaZjOb37v8326rJtSMvY3wpja4q/NhkX5/YigKCA=";
     };
     "leven" = fetchurl {
       name = "leven@3.1.0";
@@ -4841,15 +5906,25 @@
       url = "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz";
       hash = "sha256-agh6yeVwKgydYPvNSGlgEmRuyN8Ukd6kcrFQ55/K+AQ=";
     };
+    "lodash.clonedeep" = fetchurl {
+      name = "lodash.clonedeep@4.5.0";
+      url = "https://registry.npmjs.org/lodash.clonedeep/-/lodash.clonedeep-4.5.0.tgz";
+      hash = "sha256-zTYw3dxvy3PhvSf85pcrLSCqDsrbABxSMXRkjvv+AxI=";
+    };
     "lodash.debounce" = fetchurl {
       name = "lodash.debounce@4.0.8";
       url = "https://registry.npmjs.org/lodash.debounce/-/lodash.debounce-4.0.8.tgz";
       hash = "sha256-pRg4TG9WlPEsdS/3CIac5XkMMtvwGkes3VNUa+CYC6A=";
     };
-    "lodash.isequal" = fetchurl {
-      name = "lodash.isequal@4.5.0";
-      url = "https://registry.npmjs.org/lodash.isequal/-/lodash.isequal-4.5.0.tgz";
-      hash = "sha256-o7U0pVSFyq0MKM5Wd560+uoT08I6VWkertymoLmDQng=";
+    "lodash.get" = fetchurl {
+      name = "lodash.get@4.4.2";
+      url = "https://registry.npmjs.org/lodash.get/-/lodash.get-4.4.2.tgz";
+      hash = "sha256-303robgVbP/oNgsI8E3hG3jT8x693pC+8KBTpZhIpJs=";
+    };
+    "lodash.merge" = fetchurl {
+      name = "lodash.merge@4.6.2";
+      url = "https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz";
+      hash = "sha256-o04nqVDWShXuMcZS/x8pwptC6tqs4dIDxoDKMUlZ75Y=";
     };
     "lodash.throttle" = fetchurl {
       name = "lodash.throttle@4.1.1";
@@ -4857,44 +5932,69 @@
       hash = "sha256-H8gzZ8iVlieIWhEljteuT4euPYRXBenqhjEJlRfLr80=";
     };
     "log-symbols" = fetchurl {
-      name = "log-symbols@2.2.0";
-      url = "https://registry.npmjs.org/log-symbols/-/log-symbols-2.2.0.tgz";
-      hash = "sha256-zcj/M5rm2dobMJ+q5N6bD+t+/IgEix5dHLtRpwIbnAs=";
+      name = "log-symbols@4.1.0";
+      url = "https://registry.npmjs.org/log-symbols/-/log-symbols-4.1.0.tgz";
+      hash = "sha256-MucGqsEbK6TA6WR6Omc4vNnrZhW/itnxVygujtlwEyM=";
     };
-    "log-symbols/chalk" = fetchurl {
-      name = "chalk@2.4.2";
-      url = "https://registry.npmjs.org/chalk/-/chalk-2.4.2.tgz";
-      hash = "sha256-0IhOUuYWy6CN6te4SLBrhsLXonnqoXCRFUuyVyyFxnE=";
+    "logkitty" = fetchurl {
+      name = "logkitty@0.7.1";
+      url = "https://registry.npmjs.org/logkitty/-/logkitty-0.7.1.tgz";
+      hash = "sha256-WZ4fq4P9JCb7ijeBFat7SKYxSIjyetj5UsiqqxN3ujI=";
     };
-    "log-symbols/chalk/ansi-styles" = fetchurl {
-      name = "ansi-styles@3.2.1";
-      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz";
-      hash = "sha256-cxhiXhqmdoJYykclcrJUcR3krDXx7knEwakETB8CDfM=";
+    "logkitty/yargs" = fetchurl {
+      name = "yargs@15.4.1";
+      url = "https://registry.npmjs.org/yargs/-/yargs-15.4.1.tgz";
+      hash = "sha256-Qav+xqdM+0+jMK8qM7hn36BqmytDm7ASRMT0fFhd5TU=";
     };
-    "log-symbols/chalk/ansi-styles/color-convert" = fetchurl {
-      name = "color-convert@1.9.3";
-      url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
-      hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
+    "logkitty/yargs/cliui" = fetchurl {
+      name = "cliui@6.0.0";
+      url = "https://registry.npmjs.org/cliui/-/cliui-6.0.0.tgz";
+      hash = "sha256-U4v8l1Mzj464FsRuflQbO7raGERs+LUUnPqq//Aay9g=";
     };
-    "log-symbols/chalk/ansi-styles/color-convert/color-name" = fetchurl {
-      name = "color-name@1.1.3";
-      url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
-      hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
+    "logkitty/yargs/cliui/wrap-ansi" = fetchurl {
+      name = "wrap-ansi@6.2.0";
+      url = "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-6.2.0.tgz";
+      hash = "sha256-1G/EEvBNhzcApVe8lobULA1seXnhglzv6/QnnKnWePg=";
     };
-    "log-symbols/chalk/escape-string-regexp" = fetchurl {
-      name = "escape-string-regexp@1.0.5";
-      url = "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz";
-      hash = "sha256-5Qx5LnZ2PQx0UGKXrdd5dVlnypu9KI4md5Zqa3OUw0c=";
+    "logkitty/yargs/cliui/wrap-ansi/ansi-styles" = fetchurl {
+      name = "ansi-styles@4.3.0";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz";
+      hash = "sha256-LFOaRthatgMxg5l0NNLZpcos7vwStNuQIvVkeEzXmH8=";
     };
-    "log-symbols/chalk/supports-color" = fetchurl {
-      name = "supports-color@5.5.0";
-      url = "https://registry.npmjs.org/supports-color/-/supports-color-5.5.0.tgz";
-      hash = "sha256-BYoyrSRPz0tKckDD7Jr8FP94w/m+umkZImlUYMmk4Ko=";
+    "logkitty/yargs/find-up" = fetchurl {
+      name = "find-up@4.1.0";
+      url = "https://registry.npmjs.org/find-up/-/find-up-4.1.0.tgz";
+      hash = "sha256-M6mwU1MG0uBeCicIi2g0S1Ksdn1XbvYLerFzqg1aJus=";
     };
-    "log-symbols/chalk/supports-color/has-flag" = fetchurl {
-      name = "has-flag@3.0.0";
-      url = "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz";
-      hash = "sha256-7UtxMiDcIq4C0GPCECJe4idKeQXJzX2wQbpu9RGp4Oo=";
+    "logkitty/yargs/find-up/locate-path" = fetchurl {
+      name = "locate-path@5.0.0";
+      url = "https://registry.npmjs.org/locate-path/-/locate-path-5.0.0.tgz";
+      hash = "sha256-rj0bk2CkNYQKgajH2in1ljDdeTw/OaCPFfc/04lAU7c=";
+    };
+    "logkitty/yargs/find-up/locate-path/p-locate" = fetchurl {
+      name = "p-locate@4.1.0";
+      url = "https://registry.npmjs.org/p-locate/-/p-locate-4.1.0.tgz";
+      hash = "sha256-2Vpq5GLj2WfesMJQvaHDu+v+hqWIMtJ7IEx7dKdvpfA=";
+    };
+    "logkitty/yargs/find-up/locate-path/p-locate/p-limit" = fetchurl {
+      name = "p-limit@2.3.0";
+      url = "https://registry.npmjs.org/p-limit/-/p-limit-2.3.0.tgz";
+      hash = "sha256-OEtFJAnP61xvqC3Gjr+kmLJHF7dPuNP+brK7iZCNspU=";
+    };
+    "logkitty/yargs/y18n" = fetchurl {
+      name = "y18n@4.0.3";
+      url = "https://registry.npmjs.org/y18n/-/y18n-4.0.3.tgz";
+      hash = "sha256-vElwRJgBQpunciiibwPgW6fppemBEe20TWoPx7ZmDs8=";
+    };
+    "logkitty/yargs/yargs-parser" = fetchurl {
+      name = "yargs-parser@18.1.3";
+      url = "https://registry.npmjs.org/yargs-parser/-/yargs-parser-18.1.3.tgz";
+      hash = "sha256-DJE17iMw/ZzcGf7RG42aeykvXdjd9AwTsFE0BpPrvlg=";
+    };
+    "logkitty/yargs/yargs-parser/camelcase" = fetchurl {
+      name = "camelcase@5.3.1";
+      url = "https://registry.npmjs.org/camelcase/-/camelcase-5.3.1.tgz";
+      hash = "sha256-xgkySriJUV8vc1TdzDGbYIDJt28qwUQcA9oDHIVFhpY=";
     };
     "loose-envify" = fetchurl {
       name = "loose-envify@1.4.0";
@@ -4906,10 +6006,10 @@
       url = "https://registry.npmjs.org/lru-cache/-/lru-cache-5.1.1.tgz";
       hash = "sha256-sR54gZVEpmBuMxdkelWTwQLqONPFr65izWP5wsNpSFo=";
     };
-    "lucide-react" = fetchurl {
-      name = "lucide-react@0.479.0";
-      url = "https://registry.npmjs.org/lucide-react/-/lucide-react-0.479.0.tgz";
-      hash = "sha256-KMuVcuG2Lk4nIgRCYwtLpKVjalWNX73WAAa6khyKDMc=";
+    "lru-cache/yallist" = fetchurl {
+      name = "yallist@3.1.1";
+      url = "https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz";
+      hash = "sha256-UPFK5s/oNgyyJZuj6TMF4GkDbxMlHWnTy+6eHUd1ygQ=";
     };
     "make-dir" = fetchurl {
       name = "make-dir@4.0.0";
@@ -4920,6 +6020,11 @@
       name = "semver@7.6.3";
       url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
       hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
+    };
+    "make-error" = fetchurl {
+      name = "make-error@1.3.6";
+      url = "https://registry.npmjs.org/make-error/-/make-error-1.3.6.tgz";
+      hash = "sha256-ahsfQ3Xn13W+lEPopPd4Kui2Uj7aODH9JfxNovIPzho=";
     };
     "makeerror" = fetchurl {
       name = "makeerror@1.0.12";
@@ -4946,15 +6051,15 @@
       url = "https://registry.npmjs.org/md5-file/-/md5-file-3.2.3.tgz";
       hash = "sha256-lUmSTf+UMWpkph2GFZpm8K5iWtyFtCb57W/fX5+N4rE=";
     };
+    "media-typer" = fetchurl {
+      name = "media-typer@0.3.0";
+      url = "https://registry.npmjs.org/media-typer/-/media-typer-0.3.0.tgz";
+      hash = "sha256-LfrYFEG0+SJb3BXDc5tJvE/bgBh5idzzWkCGZFurdB8=";
+    };
     "memoize-one" = fetchurl {
       name = "memoize-one@5.2.1";
       url = "https://registry.npmjs.org/memoize-one/-/memoize-one-5.2.1.tgz";
       hash = "sha256-L/II2TApGPF+fx9GEy9eic3XhYWw5CTvlfjVWthhpeU=";
-    };
-    "merge-options" = fetchurl {
-      name = "merge-options@3.0.4";
-      url = "https://registry.npmjs.org/merge-options/-/merge-options-3.0.4.tgz";
-      hash = "sha256-PeFtPLDctcY608KZnJwGIllG7Aq0ArOJtDbhKkabTys=";
     };
     "merge-stream" = fetchurl {
       name = "merge-stream@2.0.0";
@@ -4967,14 +6072,14 @@
       hash = "sha256-uDgSkcmzyFnFtY512ovd5ktCQ0QFSJPHdMaMPEQ9eIE=";
     };
     "metro" = fetchurl {
-      name = "metro@0.81.1";
-      url = "https://registry.npmjs.org/metro/-/metro-0.81.1.tgz";
-      hash = "sha256-Ak5J0ZDGwxN85RuqSiF4/+/fHbc0rvKXMCp5cyWEZt4=";
+      name = "metro@0.81.4";
+      url = "https://registry.npmjs.org/metro/-/metro-0.81.4.tgz";
+      hash = "sha256-oZ3Bh/QEHg3xrLb5LlGAKvhx1dkRG7OG0DfMdPERWF8=";
     };
     "metro-babel-transformer" = fetchurl {
-      name = "metro-babel-transformer@0.81.1";
-      url = "https://registry.npmjs.org/metro-babel-transformer/-/metro-babel-transformer-0.81.1.tgz";
-      hash = "sha256-XJ/2ZPOTmsTgxMWyLXg/Z6jYo7OgYPa9INRSHYypNuQ=";
+      name = "metro-babel-transformer@0.81.4";
+      url = "https://registry.npmjs.org/metro-babel-transformer/-/metro-babel-transformer-0.81.4.tgz";
+      hash = "sha256-BFuycAYKchJAzHpUvaO5GZswIHPPxJ0N3nvNH7KLEXg=";
     };
     "metro-babel-transformer/hermes-parser" = fetchurl {
       name = "hermes-parser@0.25.1";
@@ -4987,29 +6092,49 @@
       hash = "sha256-SbCp20H3Q7WTdeNVqpSJqXxRrJplUQfegxQPwDvi98w=";
     };
     "metro-cache" = fetchurl {
-      name = "metro-cache@0.81.1";
-      url = "https://registry.npmjs.org/metro-cache/-/metro-cache-0.81.1.tgz";
-      hash = "sha256-HJQIGC/BeJ02SGHIyLZqz+1T7sQBPL36vTW7LyqrOXM=";
+      name = "metro-cache@0.81.4";
+      url = "https://registry.npmjs.org/metro-cache/-/metro-cache-0.81.4.tgz";
+      hash = "sha256-t7/jhPY8GLSG1FBut4QOvdaIZnjLixyVRlAEzpazAm8=";
     };
     "metro-cache-key" = fetchurl {
-      name = "metro-cache-key@0.81.1";
-      url = "https://registry.npmjs.org/metro-cache-key/-/metro-cache-key-0.81.1.tgz";
-      hash = "sha256-HqL/c4kxSAgATaiEtFtv2mNK8efuW17grW7U7N//xMg=";
+      name = "metro-cache-key@0.81.4";
+      url = "https://registry.npmjs.org/metro-cache-key/-/metro-cache-key-0.81.4.tgz";
+      hash = "sha256-mKfEhqEdprzudKFIwOz+3fMqVjWibQq6Bh1N8bbggS0=";
     };
     "metro-config" = fetchurl {
-      name = "metro-config@0.81.1";
-      url = "https://registry.npmjs.org/metro-config/-/metro-config-0.81.1.tgz";
-      hash = "sha256-kDlsmwox+I8HUVmmOBtx+AwajPla5IOQ2gFQcIm7qhA=";
+      name = "metro-config@0.81.4";
+      url = "https://registry.npmjs.org/metro-config/-/metro-config-0.81.4.tgz";
+      hash = "sha256-rn06poFOft8LbgBcCZZaONY9S436JVx1vNEwb2X3wE8=";
+    };
+    "metro-config/cosmiconfig" = fetchurl {
+      name = "cosmiconfig@5.2.1";
+      url = "https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-5.2.1.tgz";
+      hash = "sha256-b/bO6C3FzaChE/DnfdM6ZCBc//KIBWahUWH+VnlQMwk=";
+    };
+    "metro-config/cosmiconfig/import-fresh" = fetchurl {
+      name = "import-fresh@2.0.0";
+      url = "https://registry.npmjs.org/import-fresh/-/import-fresh-2.0.0.tgz";
+      hash = "sha256-SzP+rTatNGTKLPaDOvzZ8VB9suBvts78Yirzfo2q0/o=";
+    };
+    "metro-config/cosmiconfig/import-fresh/resolve-from" = fetchurl {
+      name = "resolve-from@3.0.0";
+      url = "https://registry.npmjs.org/resolve-from/-/resolve-from-3.0.0.tgz";
+      hash = "sha256-E6V8jbX1IOuBlHQ1RHP+8fJwVQoZA9R74ZnLWpm6F74=";
+    };
+    "metro-config/cosmiconfig/parse-json" = fetchurl {
+      name = "parse-json@4.0.0";
+      url = "https://registry.npmjs.org/parse-json/-/parse-json-4.0.0.tgz";
+      hash = "sha256-eOEiXviY4x7mo6SYI1ZSXKwumYsYiLXxzwhtqy5g4Q0=";
     };
     "metro-core" = fetchurl {
-      name = "metro-core@0.81.1";
-      url = "https://registry.npmjs.org/metro-core/-/metro-core-0.81.1.tgz";
-      hash = "sha256-lmYnmDZPnwV45qIJ9VzWm+2CBOtiSWCDuDEFN57xHdM=";
+      name = "metro-core@0.81.4";
+      url = "https://registry.npmjs.org/metro-core/-/metro-core-0.81.4.tgz";
+      hash = "sha256-Pp4+H1YfYjAGp/m19eU34C9HJ/CyNeJIy1832JAcxVk=";
     };
     "metro-file-map" = fetchurl {
-      name = "metro-file-map@0.81.1";
-      url = "https://registry.npmjs.org/metro-file-map/-/metro-file-map-0.81.1.tgz";
-      hash = "sha256-0Qd5kssQABUHO8syGRX9s+csZOQMi2iDWhwobDyQ+DE=";
+      name = "metro-file-map@0.81.4";
+      url = "https://registry.npmjs.org/metro-file-map/-/metro-file-map-0.81.4.tgz";
+      hash = "sha256-w6jlDckPniHjL/kB1kNRHHdcIzVYaKBUVBWAR+d1gmY=";
     };
     "metro-file-map/debug" = fetchurl {
       name = "debug@2.6.9";
@@ -5022,39 +6147,39 @@
       hash = "sha256-NiFSq4hkGB/DNZo8RA7sWM4+GPdzsN3k2IqE/hPXPss=";
     };
     "metro-minify-terser" = fetchurl {
-      name = "metro-minify-terser@0.81.1";
-      url = "https://registry.npmjs.org/metro-minify-terser/-/metro-minify-terser-0.81.1.tgz";
-      hash = "sha256-11MFrS6oABu45L6xp5vcxGu1frwQiSxyMboCLuwSvu0=";
+      name = "metro-minify-terser@0.81.4";
+      url = "https://registry.npmjs.org/metro-minify-terser/-/metro-minify-terser-0.81.4.tgz";
+      hash = "sha256-G6OULVJtbu+SBM+7A0WwEKMiqW4Ctwjau8LwcOqWcFc=";
     };
     "metro-resolver" = fetchurl {
-      name = "metro-resolver@0.81.1";
-      url = "https://registry.npmjs.org/metro-resolver/-/metro-resolver-0.81.1.tgz";
-      hash = "sha256-V/0/1sQerIZoq5tJi91/o+OXBS0nnQU2g4bRKg0LVzw=";
+      name = "metro-resolver@0.81.4";
+      url = "https://registry.npmjs.org/metro-resolver/-/metro-resolver-0.81.4.tgz";
+      hash = "sha256-Pv/lmGYFiz5RtaToMGomO3tbtyNQDeVrJ6S7PtLcCYo=";
     };
     "metro-runtime" = fetchurl {
-      name = "metro-runtime@0.81.1";
-      url = "https://registry.npmjs.org/metro-runtime/-/metro-runtime-0.81.1.tgz";
-      hash = "sha256-abAsUoOoX0+Dn5oEAm97zC6gf0/g3NVRY9l7ZMj+LUM=";
+      name = "metro-runtime@0.81.4";
+      url = "https://registry.npmjs.org/metro-runtime/-/metro-runtime-0.81.4.tgz";
+      hash = "sha256-3Rcrh8tLTLeg0trz1gNuNKTQBoFzpiB5Z2KJBZM3xnc=";
     };
     "metro-source-map" = fetchurl {
-      name = "metro-source-map@0.81.1";
-      url = "https://registry.npmjs.org/metro-source-map/-/metro-source-map-0.81.1.tgz";
-      hash = "sha256-AHfZFGtpUceyLWGC/TokZAwcKnMt/7Csq2DsDp0g4ko=";
+      name = "metro-source-map@0.81.4";
+      url = "https://registry.npmjs.org/metro-source-map/-/metro-source-map-0.81.4.tgz";
+      hash = "sha256-6PnLTKZflEBhiSTOd3QozjxEOjhDuc6wsl+x7pdxi/w=";
     };
     "metro-symbolicate" = fetchurl {
-      name = "metro-symbolicate@0.81.1";
-      url = "https://registry.npmjs.org/metro-symbolicate/-/metro-symbolicate-0.81.1.tgz";
-      hash = "sha256-vheBEBZTN/2oj3fU5V2x1ZrNdiiK5KqFWa/MaJch3IY=";
+      name = "metro-symbolicate@0.81.4";
+      url = "https://registry.npmjs.org/metro-symbolicate/-/metro-symbolicate-0.81.4.tgz";
+      hash = "sha256-SitIFdak8SVA971f3CK2iirdYOx5L+4I9QW2iW+9LAc=";
     };
     "metro-transform-plugins" = fetchurl {
-      name = "metro-transform-plugins@0.81.1";
-      url = "https://registry.npmjs.org/metro-transform-plugins/-/metro-transform-plugins-0.81.1.tgz";
-      hash = "sha256-kGJljoy3bifbLbjnVEklLyucBtVm6RLaP0MjwXlfz/Y=";
+      name = "metro-transform-plugins@0.81.4";
+      url = "https://registry.npmjs.org/metro-transform-plugins/-/metro-transform-plugins-0.81.4.tgz";
+      hash = "sha256-1iWdNpkXSO7l+/mnz9Ho7WiE2YqQ6BjyVseh7DGDb+k=";
     };
     "metro-transform-worker" = fetchurl {
-      name = "metro-transform-worker@0.81.1";
-      url = "https://registry.npmjs.org/metro-transform-worker/-/metro-transform-worker-0.81.1.tgz";
-      hash = "sha256-d+NCwstFrX/nVc2Uq2f9q8BlUulfMLaioI71xdPCoEA=";
+      name = "metro-transform-worker@0.81.4";
+      url = "https://registry.npmjs.org/metro-transform-worker/-/metro-transform-worker-0.81.4.tgz";
+      hash = "sha256-ZttJjFtFSXE7FTJ2urtZXLbUm2ipW9nGDy7/H7FOsYE=";
     };
     "metro/ci-info" = fetchurl {
       name = "ci-info@2.0.0";
@@ -5097,9 +6222,9 @@
       hash = "sha256-GxTunshnwJDXtSx3GT2D53kQVTs9GLL4bdK3tV6CwR8=";
     };
     "mime" = fetchurl {
-      name = "mime@1.6.0";
-      url = "https://registry.npmjs.org/mime/-/mime-1.6.0.tgz";
-      hash = "sha256-IVIQOQ5hesNVtCJpLHCWR24/5kgXbLcrQAdaA8nMN5o=";
+      name = "mime@3.0.0";
+      url = "https://registry.npmjs.org/mime/-/mime-3.0.0.tgz";
+      hash = "sha256-FjTYZtCNOv8LalqJ0NeUzVRIn9aPxgFZ75g4XEKff1Q=";
     };
     "mime-db" = fetchurl {
       name = "mime-db@1.52.0";
@@ -5117,9 +6242,9 @@
       hash = "sha256-6nBcJhSGxO8qjJNrFZyGrR10Udevx7f5fMLRgFwEZr8=";
     };
     "minimatch" = fetchurl {
-      name = "minimatch@3.1.2";
-      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
-      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+      name = "minimatch@5.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-5.1.2.tgz";
+      hash = "sha256-8ZlkWIJwzMg4wmxLOSpp01Ndix/ihRiwoBSa7H2VtFk=";
     };
     "minimist" = fetchurl {
       name = "minimist@1.2.8";
@@ -5146,11 +6271,6 @@
       url = "https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz";
       hash = "sha256-etKQdEOiGUeALI5Py7fs1vG2bz0Kg5CCNdk6IXTPnl0=";
     };
-    "minipass-flush/minipass/yallist" = fetchurl {
-      name = "yallist@4.0.0";
-      url = "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz";
-      hash = "sha256-qAx4qidlNmFYke9m77wX070HyMsU471SmO7TAGv6TUk=";
-    };
     "minipass-pipeline" = fetchurl {
       name = "minipass-pipeline@1.2.4";
       url = "https://registry.npmjs.org/minipass-pipeline/-/minipass-pipeline-1.2.4.tgz";
@@ -5161,50 +6281,75 @@
       url = "https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz";
       hash = "sha256-etKQdEOiGUeALI5Py7fs1vG2bz0Kg5CCNdk6IXTPnl0=";
     };
-    "minipass-pipeline/minipass/yallist" = fetchurl {
-      name = "yallist@4.0.0";
-      url = "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz";
-      hash = "sha256-qAx4qidlNmFYke9m77wX070HyMsU471SmO7TAGv6TUk=";
-    };
     "minizlib" = fetchurl {
-      name = "minizlib@2.1.2";
-      url = "https://registry.npmjs.org/minizlib/-/minizlib-2.1.2.tgz";
-      hash = "sha256-RO0Rii0Im7Rd6+pSR0hsTca/96HEooo0OXxoX+Kwzu0=";
-    };
-    "minizlib/minipass" = fetchurl {
-      name = "minipass@3.3.6";
-      url = "https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz";
-      hash = "sha256-etKQdEOiGUeALI5Py7fs1vG2bz0Kg5CCNdk6IXTPnl0=";
-    };
-    "minizlib/yallist" = fetchurl {
-      name = "yallist@4.0.0";
-      url = "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz";
-      hash = "sha256-qAx4qidlNmFYke9m77wX070HyMsU471SmO7TAGv6TUk=";
+      name = "minizlib@3.0.1";
+      url = "https://registry.npmjs.org/minizlib/-/minizlib-3.0.1.tgz";
+      hash = "sha256-VGOgVHyRasRLRl22rUY9eDMtRx8iard5OTruPOFKZ6w=";
     };
     "mkdirp" = fetchurl {
       name = "mkdirp@0.5.6";
       url = "https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.6.tgz";
       hash = "sha256-GykpGgVLI93BL2PLD1Y+SGvFhm+xhVtWMtGguoiqtWk=";
     };
+    "moment" = fetchurl {
+      name = "moment@2.30.1";
+      url = "https://registry.npmjs.org/moment/-/moment-2.30.1.tgz";
+      hash = "sha256-UiGan+5eH6reTHJTbBc8VM7dXiYZJy3QwlGjCur83ow=";
+    };
     "moti" = fetchurl {
       name = "moti@0.29.0";
       url = "https://registry.npmjs.org/moti/-/moti-0.29.0.tgz";
       hash = "sha256-NkoSX+IlgERcnnQv5Ujk+x41R8776ZnAWntlYqnslJ0=";
-    };
-    "mrmime" = fetchurl {
-      name = "mrmime@1.0.1";
-      url = "https://registry.npmjs.org/mrmime/-/mrmime-1.0.1.tgz";
-      hash = "sha256-ViaXAjtRGedPoRqfXJJ/S3vo2A6xD8E4G/B79sAjJWs=";
     };
     "ms" = fetchurl {
       name = "ms@2.1.3";
       url = "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz";
       hash = "sha256-9mFuFeUw7VUvnaotPOcZY5R8a8fJjJtk/T5nP9AmIsY=";
     };
+    "multipasta" = fetchurl {
+      name = "multipasta@0.2.5";
+      url = "https://registry.npmjs.org/multipasta/-/multipasta-0.2.5.tgz";
+      hash = "sha256-iOVv2cKyBJhrzmVCB63ZYEMqEGXf0/LJd/hefVBZHZI=";
+    };
+    "mute-stream" = fetchurl {
+      name = "mute-stream@0.0.8";
+      url = "https://registry.npmjs.org/mute-stream/-/mute-stream-0.0.8.tgz";
+      hash = "sha256-PlXImRPjfw4dy4WvE+BSZEZj2uv86uiuN2/NjO/pbBY=";
+    };
+    "mv" = fetchurl {
+      name = "mv@2.1.1";
+      url = "https://registry.npmjs.org/mv/-/mv-2.1.1.tgz";
+      hash = "sha256-aE7WNKhnmlWDdDqZasZ6Qw+AgrnDzHbx+CrlzKqVlas=";
+    };
+    "mv/rimraf" = fetchurl {
+      name = "rimraf@2.4.5";
+      url = "https://registry.npmjs.org/rimraf/-/rimraf-2.4.5.tgz";
+      hash = "sha256-4yJUSEKRzLsoHm3+gGweQhDEt6kzAcgQ1p2bhqIgIMY=";
+    };
+    "mv/rimraf/glob" = fetchurl {
+      name = "glob@6.0.4";
+      url = "https://registry.npmjs.org/glob/-/glob-6.0.4.tgz";
+      hash = "sha256-p2X2Ob9VYaUGeOEk/FnW6bjH/VxY0NORPjc2ft4ZJUM=";
+    };
+    "mv/rimraf/glob/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "mv/rimraf/glob/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+    };
     "mz" = fetchurl {
       name = "mz@2.7.0";
       url = "https://registry.npmjs.org/mz/-/mz-2.7.0.tgz";
       hash = "sha256-59DsUPiUJgoSQxu2k0VRzaDXrkKgswrSviW+TjrXtTM=";
+    };
+    "nan" = fetchurl {
+      name = "nan@2.22.2";
+      url = "https://registry.npmjs.org/nan/-/nan-2.22.2.tgz";
+      hash = "sha256-pJ35S0yjJ8gSPROc5ICwgj7rni8L+fsm2b4Di58Wy1c=";
     };
     "nanoid" = fetchurl {
       name = "nanoid@3.3.8";
@@ -5221,10 +6366,20 @@
       url = "https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz";
       hash = "sha256-XlVp7NEgZPc2MqjBikWx0d5KJ7aZpnGGSAHxw17nee4=";
     };
+    "natural-orderby" = fetchurl {
+      name = "natural-orderby@2.0.3";
+      url = "https://registry.npmjs.org/natural-orderby/-/natural-orderby-2.0.3.tgz";
+      hash = "sha256-SabRXl+4hzWvUxCIHKsKkJQcQaNL++MG3G40+vkMHQY=";
+    };
+    "ncp" = fetchurl {
+      name = "ncp@2.0.0";
+      url = "https://registry.npmjs.org/ncp/-/ncp-2.0.0.tgz";
+      hash = "sha256-8LlcBqWEGHlSyQzZw4X2/PeN0r5jzAbmdBt2zgVoCrI=";
+    };
     "negotiator" = fetchurl {
-      name = "negotiator@0.6.3";
-      url = "https://registry.npmjs.org/negotiator/-/negotiator-0.6.3.tgz";
-      hash = "sha256-kS5oe6D36U+OMj4p4wfbShg4YpOZ/2NUEq4qXTl2UhM=";
+      name = "negotiator@0.6.4";
+      url = "https://registry.npmjs.org/negotiator/-/negotiator-0.6.4.tgz";
+      hash = "sha256-j8ctQDCsew1MUZM6GSJNcr66uNUdoZbLhj91TNdyshA=";
     };
     "neo-async" = fetchurl {
       name = "neo-async@2.6.2";
@@ -5251,25 +6406,20 @@
       url = "https://registry.npmjs.org/node-dir/-/node-dir-0.1.17.tgz";
       hash = "sha256-BW3Twgy1BLFPkBIv8scpXAKtQuWsVgphFv03BCbzYqs=";
     };
+    "node-dir/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "node-dir/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+    };
     "node-fetch" = fetchurl {
-      name = "node-fetch@2.7.0";
-      url = "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz";
-      hash = "sha256-pwNIZpsB22AvrxQOmE5hsBxDgPm0v15GC3lgkCQSgys=";
-    };
-    "node-fetch/whatwg-url" = fetchurl {
-      name = "whatwg-url@5.0.0";
-      url = "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz";
-      hash = "sha256-sJ3EcfVzqHburDkCuMHaYq9c27yixvukoG8Rn4nLftM=";
-    };
-    "node-fetch/whatwg-url/tr46" = fetchurl {
-      name = "tr46@0.0.3";
-      url = "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz";
-      hash = "sha256-Fkrh6zLOo1NVG7x/k1jcquT/q75l7DepLKRkqVcKKgo=";
-    };
-    "node-fetch/whatwg-url/webidl-conversions" = fetchurl {
-      name = "webidl-conversions@3.0.1";
-      url = "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz";
-      hash = "sha256-5N/DS0CUfCzwA4zZX6beIfTayTIkp62OFpIF9cLiLag=";
+      name = "node-fetch@2.6.7";
+      url = "https://registry.npmjs.org/node-fetch/-/node-fetch-2.6.7.tgz";
+      hash = "sha256-LjJNr1og6S9nkEZ0D8MW0HbkHDRHDiGJPZ0zeghJ5IQ=";
     };
     "node-forge" = fetchurl {
       name = "node-forge@1.3.1";
@@ -5285,6 +6435,16 @@
       name = "node-releases@2.0.19";
       url = "https://registry.npmjs.org/node-releases/-/node-releases-2.0.19.tgz";
       hash = "sha256-cVRD9yPW/8owiO+hnBH7Sg5sIIpTkLUKpdNUuwdeGDk=";
+    };
+    "node-rsa" = fetchurl {
+      name = "node-rsa@1.1.1";
+      url = "https://registry.npmjs.org/node-rsa/-/node-rsa-1.1.1.tgz";
+      hash = "sha256-MGMaHNbHbatsdVwXjMPQr4ppOjCCfGsSZuwFV+dYlX0=";
+    };
+    "node-stream-zip" = fetchurl {
+      name = "node-stream-zip@1.15.0";
+      url = "https://registry.npmjs.org/node-stream-zip/-/node-stream-zip-1.15.0.tgz";
+      hash = "sha256-2ZUp3qB6iXDFSx3fXlJTT9wpu4fD099IEC0n9leQwGM=";
     };
     "normalize-path" = fetchurl {
       name = "normalize-path@3.0.0";
@@ -5312,14 +6472,14 @@
       hash = "sha256-mkDv7Pm8FgxC6YaoGTYodFuJE85zF92UL8DlZJmUyfI=";
     };
     "nwsapi" = fetchurl {
-      name = "nwsapi@2.2.16";
-      url = "https://registry.npmjs.org/nwsapi/-/nwsapi-2.2.16.tgz";
-      hash = "sha256-MoNiYsM9vNA0nfOQSmGvpn3rEyctyQlv5/INTRJJdro=";
+      name = "nwsapi@2.2.19";
+      url = "https://registry.npmjs.org/nwsapi/-/nwsapi-2.2.19.tgz";
+      hash = "sha256-fQb5jUp4eQ/QGP3p0C4g/nUptskOcP1Jtna79AVic90=";
     };
     "ob1" = fetchurl {
-      name = "ob1@0.81.1";
-      url = "https://registry.npmjs.org/ob1/-/ob1-0.81.1.tgz";
-      hash = "sha256-HgObNRZf37iIOgCVmLgEr0X1EqPHStEDQmpOSKOGaGM=";
+      name = "ob1@0.81.4";
+      url = "https://registry.npmjs.org/ob1/-/ob1-0.81.4.tgz";
+      hash = "sha256-0eeUUF2tlITM+qHlSfYAYj8Ceym4LIKurkRZ/cI6YoA=";
     };
     "object-assign" = fetchurl {
       name = "object-assign@4.1.1";
@@ -5330,6 +6490,16 @@
       name = "object-hash@3.0.0";
       url = "https://registry.npmjs.org/object-hash/-/object-hash-3.0.0.tgz";
       hash = "sha256-iwxgNG85+BagddQurxv3PXY0vqkH7NJbn0p4Bqmp43s=";
+    };
+    "object-inspect" = fetchurl {
+      name = "object-inspect@1.13.4";
+      url = "https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz";
+      hash = "sha256-gySWejr9ikWwQB41VK68GEP0k77EaomnzozwcuYukL8=";
+    };
+    "object-treeify" = fetchurl {
+      name = "object-treeify@1.1.33";
+      url = "https://registry.npmjs.org/object-treeify/-/object-treeify-1.1.33.tgz";
+      hash = "sha256-s+96PURPqDtcDSk+QXey05o5saqB8QdGKvMFBDbkyfI=";
     };
     "on-finished" = fetchurl {
       name = "on-finished@2.4.1";
@@ -5352,64 +6522,19 @@
       hash = "sha256-8Fmy6oAct7JTxGE/Q9ls1Wro3aVvqgmZU5qheVclqs0=";
     };
     "open" = fetchurl {
-      name = "open@7.4.2";
-      url = "https://registry.npmjs.org/open/-/open-7.4.2.tgz";
-      hash = "sha256-lUN+uYBGugIlwGFBKBH9erk7kuR6vSMkICGxROuOsbc=";
+      name = "open@6.4.0";
+      url = "https://registry.npmjs.org/open/-/open-6.4.0.tgz";
+      hash = "sha256-PVOCGkWseEDnK33OmpiSw4t+YYYVfYUxWE1RuDMhXHg=";
     };
-    "opencollective-postinstall" = fetchurl {
-      name = "opencollective-postinstall@2.0.3";
-      url = "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz";
-      hash = "sha256-hl0CJ6JdH5RO38T6fTLuvY69vXDBrC9kNj5bsW3RvzU=";
+    "open/is-wsl" = fetchurl {
+      name = "is-wsl@1.1.0";
+      url = "https://registry.npmjs.org/is-wsl/-/is-wsl-1.1.0.tgz";
+      hash = "sha256-kO1S1FdFyOMAmMDEdaCAPe6LfuCVJ4TOtQ14MDacfNs=";
     };
     "ora" = fetchurl {
-      name = "ora@3.4.0";
-      url = "https://registry.npmjs.org/ora/-/ora-3.4.0.tgz";
-      hash = "sha256-wcrc6uPesbaKGW9W2PHm7itA0dKVdoH0YE1+/fqxeak=";
-    };
-    "ora/chalk" = fetchurl {
-      name = "chalk@2.4.2";
-      url = "https://registry.npmjs.org/chalk/-/chalk-2.4.2.tgz";
-      hash = "sha256-0IhOUuYWy6CN6te4SLBrhsLXonnqoXCRFUuyVyyFxnE=";
-    };
-    "ora/chalk/ansi-styles" = fetchurl {
-      name = "ansi-styles@3.2.1";
-      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz";
-      hash = "sha256-cxhiXhqmdoJYykclcrJUcR3krDXx7knEwakETB8CDfM=";
-    };
-    "ora/chalk/ansi-styles/color-convert" = fetchurl {
-      name = "color-convert@1.9.3";
-      url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
-      hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
-    };
-    "ora/chalk/ansi-styles/color-convert/color-name" = fetchurl {
-      name = "color-name@1.1.3";
-      url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
-      hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
-    };
-    "ora/chalk/escape-string-regexp" = fetchurl {
-      name = "escape-string-regexp@1.0.5";
-      url = "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz";
-      hash = "sha256-5Qx5LnZ2PQx0UGKXrdd5dVlnypu9KI4md5Zqa3OUw0c=";
-    };
-    "ora/chalk/supports-color" = fetchurl {
-      name = "supports-color@5.5.0";
-      url = "https://registry.npmjs.org/supports-color/-/supports-color-5.5.0.tgz";
-      hash = "sha256-BYoyrSRPz0tKckDD7Jr8FP94w/m+umkZImlUYMmk4Ko=";
-    };
-    "ora/chalk/supports-color/has-flag" = fetchurl {
-      name = "has-flag@3.0.0";
-      url = "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz";
-      hash = "sha256-7UtxMiDcIq4C0GPCECJe4idKeQXJzX2wQbpu9RGp4Oo=";
-    };
-    "ora/strip-ansi" = fetchurl {
-      name = "strip-ansi@5.2.0";
-      url = "https://registry.npmjs.org/strip-ansi/-/strip-ansi-5.2.0.tgz";
-      hash = "sha256-+6TDC6dmOunClsAH7wANP9DISZgmzq308STIuDDXfVI=";
-    };
-    "ora/strip-ansi/ansi-regex" = fetchurl {
-      name = "ansi-regex@4.1.1";
-      url = "https://registry.npmjs.org/ansi-regex/-/ansi-regex-4.1.1.tgz";
-      hash = "sha256-gSJYDMaI2CqiIi/sf3EHdKI3Qjsc/qnu3JPt2q5T3sI=";
+      name = "ora@5.1.0";
+      url = "https://registry.npmjs.org/ora/-/ora-5.1.0.tgz";
+      hash = "sha256-h0uwCXtpAUqeBq1hmhH7/4CqxYVBoBI/pSxU/+TnaEs=";
     };
     "os-tmpdir" = fetchurl {
       name = "os-tmpdir@1.0.2";
@@ -5446,15 +6571,30 @@
       url = "https://registry.npmjs.org/package-json-from-dist/-/package-json-from-dist-1.0.1.tgz";
       hash = "sha256-E1xIPkNonQ4XscVt1eLf6mOk1K/HSdx+1rZrl/e8TiA=";
     };
+    "parent-module" = fetchurl {
+      name = "parent-module@1.0.1";
+      url = "https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz";
+      hash = "sha256-YH6DEn6kcf3wecUBFIoXk2y0E37Hec5uxS8IPxSa5Ac=";
+    };
     "parse-json" = fetchurl {
       name = "parse-json@5.2.0";
       url = "https://registry.npmjs.org/parse-json/-/parse-json-5.2.0.tgz";
       hash = "sha256-Brc2hOD9wjRNqmtxjNvrM2Uzneq4zo0Mw88/+A17CI0=";
     };
+    "parse-json/@babel/code-frame" = fetchurl {
+      name = "@babel/code-frame@7.10.4";
+      url = "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.10.4.tgz";
+      hash = "sha256-Fwqt9YWVgDaj8ErdUqYkWBAKGFJFTZ4VP7EzytuNGiA=";
+    };
     "parse-png" = fetchurl {
       name = "parse-png@2.1.0";
       url = "https://registry.npmjs.org/parse-png/-/parse-png-2.1.0.tgz";
       hash = "sha256-ICs1DrquNpirrJZl4OxZ1WxQC2m7VeI6j325DaSnwmE=";
+    };
+    "parse-png/pngjs" = fetchurl {
+      name = "pngjs@3.4.0";
+      url = "https://registry.npmjs.org/pngjs/-/pngjs-3.4.0.tgz";
+      hash = "sha256-RlJrZJnMavnrUp5gY4qT/gMjYOzwfL0vRW8+x3yc5SY=";
     };
     "parse5" = fetchurl {
       name = "parse5@7.2.1";
@@ -5522,9 +6662,9 @@
       hash = "sha256-dKUskx7qXSJvagTetuE48amJarzGT8HFl/g9GaeyBTA=";
     };
     "pirates" = fetchurl {
-      name = "pirates@4.0.6";
-      url = "https://registry.npmjs.org/pirates/-/pirates-4.0.6.tgz";
-      hash = "sha256-mGADSLO0BkaqxR8YI23lwoOmK1czcbQIP7vQFjdkYzw=";
+      name = "pirates@4.0.7";
+      url = "https://registry.npmjs.org/pirates/-/pirates-4.0.7.tgz";
+      hash = "sha256-lYVIc41M92o39+Aeaml06op/kE7gXt4kJNa/e+ie7Bc=";
     };
     "pkg-dir" = fetchurl {
       name = "pkg-dir@4.2.0";
@@ -5567,19 +6707,14 @@
       hash = "sha256-5cQFBUL5GzYwdFK6XSVN2fYg5+41JCNpcvqLE9SZ4Z4=";
     };
     "pngjs" = fetchurl {
-      name = "pngjs@3.4.0";
-      url = "https://registry.npmjs.org/pngjs/-/pngjs-3.4.0.tgz";
-      hash = "sha256-RlJrZJnMavnrUp5gY4qT/gMjYOzwfL0vRW8+x3yc5SY=";
+      name = "pngjs@7.0.0";
+      url = "https://registry.npmjs.org/pngjs/-/pngjs-7.0.0.tgz";
+      hash = "sha256-xLcYc9SKaS3V7rHctiGFx6r+QPIYDHzH8w7HHomggL4=";
     };
     "popmotion" = fetchurl {
       name = "popmotion@11.0.3";
       url = "https://registry.npmjs.org/popmotion/-/popmotion-11.0.3.tgz";
       hash = "sha256-UcAqyfKLaZcZi/eYzjYLya7wMUi97qWoXCIM8+BGGl4=";
-    };
-    "possible-typed-array-names" = fetchurl {
-      name = "possible-typed-array-names@1.1.0";
-      url = "https://registry.npmjs.org/possible-typed-array-names/-/possible-typed-array-names-1.1.0.tgz";
-      hash = "sha256-wpeRIRuOLxgcBJJHIUhDKSOA5BNMFAxRBTdrfGrj48c=";
     };
     "postcss" = fetchurl {
       name = "postcss@8.4.49";
@@ -5641,6 +6776,16 @@
       url = "https://registry.npmjs.org/promise/-/promise-8.3.0.tgz";
       hash = "sha256-xgDUrL7/fH8Q9rUqz9IJ0rbN/YCrkuzNPuFi9AGwuXI=";
     };
+    "promise-limit" = fetchurl {
+      name = "promise-limit@2.7.0";
+      url = "https://registry.npmjs.org/promise-limit/-/promise-limit-2.7.0.tgz";
+      hash = "sha256-IBPSuFlSFZKsf5eAhMEre28fKbQKkxMPuWvbdZrbN3M=";
+    };
+    "promise-retry" = fetchurl {
+      name = "promise-retry@2.0.1";
+      url = "https://registry.npmjs.org/promise-retry/-/promise-retry-2.0.1.tgz";
+      hash = "sha256-WJY3Js2kC99OppSpqEM1qz0gNhdwP9anH1DwJQVrVcw=";
+    };
     "prompts" = fetchurl {
       name = "prompts@2.4.2";
       url = "https://registry.npmjs.org/prompts/-/prompts-2.4.2.tgz";
@@ -5677,9 +6822,9 @@
       hash = "sha256-y55f+bjzZVkLeTtjoplBkTQUKFoUO6KsgxP5Y/fwb9c=";
     };
     "qrcode-terminal" = fetchurl {
-      name = "qrcode-terminal@0.11.0";
-      url = "https://registry.npmjs.org/qrcode-terminal/-/qrcode-terminal-0.11.0.tgz";
-      hash = "sha256-kjsGPt6ZFAbeyYSKT1OahykKE2s54RKlOOiUFGgp/co=";
+      name = "qrcode-terminal@0.12.0";
+      url = "https://registry.npmjs.org/qrcode-terminal/-/qrcode-terminal-0.12.0.tgz";
+      hash = "sha256-OmJgxODYC9Uno/kw6Q6iNIwDZGYh8lqgvZYO4gWgpwY=";
     };
     "qs" = fetchurl {
       name = "qs@6.9.7";
@@ -5715,6 +6860,11 @@
       name = "range-parser@1.2.1";
       url = "https://registry.npmjs.org/range-parser/-/range-parser-1.2.1.tgz";
       hash = "sha256-kFJm4mYlkLAJ443AltTk4QOq/anLZ+ZYyphbLQrS+SY=";
+    };
+    "raw-body" = fetchurl {
+      name = "raw-body@2.5.2";
+      url = "https://registry.npmjs.org/raw-body/-/raw-body-2.5.2.tgz";
+      hash = "sha256-QtFkyEKfdbfW3LydrJUk72WiQs5Y2pVHthKqmq77xC8=";
     };
     "rc" = fetchurl {
       name = "rc@1.2.8";
@@ -5781,90 +6931,10 @@
       url = "https://registry.npmjs.org/react-native-css-interop/-/react-native-css-interop-0.1.22.tgz";
       hash = "sha256-LoVvYtptoYIm+sls3nWizarJRyZIEVI/cd3AX/18GME=";
     };
-    "react-native-css-interop/lightningcss" = fetchurl {
-      name = "lightningcss@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss/-/lightningcss-1.29.1.tgz";
-      hash = "sha256-wNKKX7WTz2FM5U5nAfr2t3xygxz4oHyQXxMfH3bOFSk=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-darwin-arm64" = fetchurl {
-      name = "lightningcss-darwin-arm64@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.29.1.tgz";
-      hash = "sha256-SEQ1nv8jbL/4Q1qFruhuESXDsJwgsIkts5kmqvqnvtk=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-darwin-x64" = fetchurl {
-      name = "lightningcss-darwin-x64@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.29.1.tgz";
-      hash = "sha256-Yb3uBWzZp/GoxpzOOd62zFjlvrhIqjWKceVokBCnnvw=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-freebsd-x64" = fetchurl {
-      name = "lightningcss-freebsd-x64@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.29.1.tgz";
-      hash = "sha256-t7jtZNTtMB8FFU3aOw32JHc+dgOS/c/V0mz+pxLYSRU=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-linux-arm-gnueabihf" = fetchurl {
-      name = "lightningcss-linux-arm-gnueabihf@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.29.1.tgz";
-      hash = "sha256-YsPr/vml5bL7WNVx1qzzqFIQkWJxgTcq/CzFZxEDxP0=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-linux-arm64-gnu" = fetchurl {
-      name = "lightningcss-linux-arm64-gnu@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.29.1.tgz";
-      hash = "sha256-rSLEyjN8h+oBN0lZrPqHsCmrnB0TTy/mCbCZEkN3ar4=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-linux-arm64-musl" = fetchurl {
-      name = "lightningcss-linux-arm64-musl@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.29.1.tgz";
-      hash = "sha256-AaUIaX5s+US0bqWnp7unCFrrHI91635lZjgkQlWxSgI=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-linux-x64-gnu" = fetchurl {
-      name = "lightningcss-linux-x64-gnu@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.29.1.tgz";
-      hash = "sha256-+PSLpLWNpMWqb/kmSpBzlTWRq5/dI218e43hyzI2p1I=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-linux-x64-musl" = fetchurl {
-      name = "lightningcss-linux-x64-musl@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.29.1.tgz";
-      hash = "sha256-n9dPPcb+cW037KDj46HtgV6CePDX0i9wIYwHU/wHmcM=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-win32-arm64-msvc" = fetchurl {
-      name = "lightningcss-win32-arm64-msvc@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.29.1.tgz";
-      hash = "sha256-O/Z+lrrz08rryZnW3sCRYeEx3jj86iml1ZxmU/XLkhk=";
-    };
-    "react-native-css-interop/lightningcss/lightningcss-win32-x64-msvc" = fetchurl {
-      name = "lightningcss-win32-x64-msvc@1.29.1";
-      url = "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.29.1.tgz";
-      hash = "sha256-5UK7fjmrScHDblrOVtCGHoQVKXA+7E7ZMry0xU6GaiM=";
-    };
     "react-native-css-interop/semver" = fetchurl {
       name = "semver@7.6.3";
       url = "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz";
       hash = "sha256-N20soslB/Fo36aw+xlMC5eQh4swe497leoVNK9m+4SU=";
-    };
-    "react-native-dash" = fetchurl {
-      name = "react-native-dash@0.0.11";
-      url = "https://registry.npmjs.org/react-native-dash/-/react-native-dash-0.0.11.tgz";
-      hash = "sha256-CjmHjWSz/ib59cfbCHHbpduIAS6PsM/O9mEO85NL5qs=";
-    };
-    "react-native-elements" = fetchurl {
-      name = "react-native-elements@3.4.3";
-      url = "https://registry.npmjs.org/react-native-elements/-/react-native-elements-3.4.3.tgz";
-      hash = "sha256-8p4Q8kzhNMeSsDE7dSBLvR2zNFZiVMXMC/Q60npr6Fg=";
-    };
-    "react-native-elements/color" = fetchurl {
-      name = "color@3.2.1";
-      url = "https://registry.npmjs.org/color/-/color-3.2.1.tgz";
-      hash = "sha256-ocDB2F8lAiKLTsx0kS8Uig3CnMok1EThjLrzbyOYSWk=";
-    };
-    "react-native-elements/color/color-convert" = fetchurl {
-      name = "color-convert@1.9.3";
-      url = "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz";
-      hash = "sha256-EsQT5GQ09WLPOqmnYIC3HP3nLgzjnA33p/zhsLVuC6o=";
-    };
-    "react-native-elements/color/color-convert/color-name" = fetchurl {
-      name = "color-name@1.1.3";
-      url = "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz";
-      hash = "sha256-sO8zcfslY8vrY3nxY53CqMColdHUiscsetQ8X/QJeE4=";
     };
     "react-native-gesture-handler" = fetchurl {
       name = "react-native-gesture-handler@2.20.2";
@@ -5875,6 +6945,11 @@
       name = "react-native-google-places-autocomplete@2.5.7";
       url = "https://registry.npmjs.org/react-native-google-places-autocomplete/-/react-native-google-places-autocomplete-2.5.7.tgz";
       hash = "sha256-zftnIPJbwfnNqZzf9y1hzhZXz6J0klCOA12r731vfZE=";
+    };
+    "react-native-google-places-autocomplete/uuid" = fetchurl {
+      name = "uuid@10.0.0";
+      url = "https://registry.npmjs.org/uuid/-/uuid-10.0.0.tgz";
+      hash = "sha256-168xi2U6KOtzsf5ivG+Issy9hcaMZ2T5jo3eym87VLE=";
     };
     "react-native-helmet-async" = fetchurl {
       name = "react-native-helmet-async@2.0.4";
@@ -5891,16 +6966,6 @@
       url = "https://registry.npmjs.org/react-native-maps/-/react-native-maps-1.20.1.tgz";
       hash = "sha256-qfYu6ZEHkX3c8axZA9KVa6ygy8u4WzXJM6aXBrku5wg=";
     };
-    "react-native-measureme" = fetchurl {
-      name = "react-native-measureme@0.0.2";
-      url = "https://registry.npmjs.org/react-native-measureme/-/react-native-measureme-0.0.2.tgz";
-      hash = "sha256-r5r1wpC3t1SB+PNz1HrJUWdwCCwplDV5Te1QCUclgfU=";
-    };
-    "react-native-ratings" = fetchurl {
-      name = "react-native-ratings@8.0.4";
-      url = "https://registry.npmjs.org/react-native-ratings/-/react-native-ratings-8.0.4.tgz";
-      hash = "sha256-WDOc8lm/BfyrCWPNjmvrzL0Nl4cdQjMaMvEpiGdx7EI=";
-    };
     "react-native-reanimated" = fetchurl {
       name = "react-native-reanimated@3.16.7";
       url = "https://registry.npmjs.org/react-native-reanimated/-/react-native-reanimated-3.16.7.tgz";
@@ -5915,31 +6980,6 @@
       name = "react-native-screens@4.4.0";
       url = "https://registry.npmjs.org/react-native-screens/-/react-native-screens-4.4.0.tgz";
       hash = "sha256-f89Ss/fpUHMKTPAZtaKEEqsyPxNLnqWvBgefX7RXnbg=";
-    };
-    "react-native-size-matters" = fetchurl {
-      name = "react-native-size-matters@0.3.1";
-      url = "https://registry.npmjs.org/react-native-size-matters/-/react-native-size-matters-0.3.1.tgz";
-      hash = "sha256-HmqbJej/84LeH1vHGTNNimttHAhbeKrR3/24PCNUAsQ=";
-    };
-    "react-native-vector-icons" = fetchurl {
-      name = "react-native-vector-icons@10.2.0";
-      url = "https://registry.npmjs.org/react-native-vector-icons/-/react-native-vector-icons-10.2.0.tgz";
-      hash = "sha256-tTCw+F2f2x3KXXoeGYqn8LXySFVCR0P6lW3OxIvincg=";
-    };
-    "react-native-vector-icons/yargs" = fetchurl {
-      name = "yargs@16.2.0";
-      url = "https://registry.npmjs.org/yargs/-/yargs-16.2.0.tgz";
-      hash = "sha256-Rh39FIyoZdrqqsSSLmuP/ZmfgCWJ0M03OjK7Tdx2q/U=";
-    };
-    "react-native-vector-icons/yargs/cliui" = fetchurl {
-      name = "cliui@7.0.4";
-      url = "https://registry.npmjs.org/cliui/-/cliui-7.0.4.tgz";
-      hash = "sha256-p/SDW4aD6IJqQxPBAi7njx/ZT3eAaZW+Xl5tqspUA7s=";
-    };
-    "react-native-vector-icons/yargs/yargs-parser" = fetchurl {
-      name = "yargs-parser@20.2.9";
-      url = "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz";
-      hash = "sha256-mUBG8uYEVzsiQl45qSb2D8U/d4AgFE3kYdOytqisEQU=";
     };
     "react-native-web" = fetchurl {
       name = "react-native-web@0.19.13";
@@ -5960,6 +7000,11 @@
       name = "react-native-webview@13.12.5";
       url = "https://registry.npmjs.org/react-native-webview/-/react-native-webview-13.12.5.tgz";
       hash = "sha256-0I/n/xkiO/O7bWFUTGd3mvLjYjqzp21RkeZJ0ZBVEH0=";
+    };
+    "react-native/commander" = fetchurl {
+      name = "commander@12.1.0";
+      url = "https://registry.npmjs.org/commander/-/commander-12.1.0.tgz";
+      hash = "sha256-Vq/8bdr+SG+UtCiuKCPQWc9g1Nri8z6q8bHsQwb3MXM=";
     };
     "react-native/scheduler" = fetchurl {
       name = "scheduler@0.24.0-canary-efb381bbf-20230505";
@@ -6041,6 +7086,11 @@
       url = "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz";
       hash = "sha256-vbyhDRf/WlgC1az8ey8i+fm/WHYyqVZQ08X1E8cJK4Y=";
     };
+    "redeyed" = fetchurl {
+      name = "redeyed@2.1.1";
+      url = "https://registry.npmjs.org/redeyed/-/redeyed-2.1.1.tgz";
+      hash = "sha256-UcsN55fDVKT4ZGztUx20DpiR96K/RfBXnMwzKrav7IM=";
+    };
     "regenerate" = fetchurl {
       name = "regenerate@1.4.2";
       url = "https://registry.npmjs.org/regenerate/-/regenerate-1.4.2.tgz";
@@ -6101,6 +7151,11 @@
       url = "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz";
       hash = "sha256-y2lKSWWQj3d1oMdX8Az05iTRk81x13mI+8yg9Ze4jYI=";
     };
+    "require-main-filename" = fetchurl {
+      name = "require-main-filename@2.0.0";
+      url = "https://registry.npmjs.org/require-main-filename/-/require-main-filename-2.0.0.tgz";
+      hash = "sha256-xbtWYxj7YJHHwqx8Crpu63szL/z6+tImii3BKk1CjgA=";
+    };
     "requireg" = fetchurl {
       name = "requireg@0.2.2";
       url = "https://registry.npmjs.org/requireg/-/requireg-0.2.2.tgz";
@@ -6142,29 +7197,34 @@
       hash = "sha256-pky4wL/s3EFXC4rllm8j0vkj/NPtS00uM8WgV1YXKBY=";
     };
     "restore-cursor" = fetchurl {
-      name = "restore-cursor@2.0.0";
-      url = "https://registry.npmjs.org/restore-cursor/-/restore-cursor-2.0.0.tgz";
-      hash = "sha256-mYnJrjzQ7+lu7oKiDlituBLOQb5kIkQlV0vS+S3XaqM=";
+      name = "restore-cursor@3.1.0";
+      url = "https://registry.npmjs.org/restore-cursor/-/restore-cursor-3.1.0.tgz";
+      hash = "sha256-CUhxa7MfTLAoV6N7U5y+Kq0knVGC8RSidARxYGTj7Ck=";
     };
-    "restore-cursor/onetime" = fetchurl {
-      name = "onetime@2.0.1";
-      url = "https://registry.npmjs.org/onetime/-/onetime-2.0.1.tgz";
-      hash = "sha256-2QsFufSuuRddDvh01gczrz/xWbzlbgseiA2Lx4Jnv34=";
-    };
-    "restore-cursor/onetime/mimic-fn" = fetchurl {
-      name = "mimic-fn@1.2.0";
-      url = "https://registry.npmjs.org/mimic-fn/-/mimic-fn-1.2.0.tgz";
-      hash = "sha256-sZMf16Zd0ymGhK36biE8mQetAcOoEnjx+jvQa0zGazo=";
+    "retry" = fetchurl {
+      name = "retry@0.12.0";
+      url = "https://registry.npmjs.org/retry/-/retry-0.12.0.tgz";
+      hash = "sha256-32HG0Zeq3Gqxe0iRA1M7uwIjQTVY1CIkEcFiFVwwtCg=";
     };
     "reusify" = fetchurl {
-      name = "reusify@1.0.4";
-      url = "https://registry.npmjs.org/reusify/-/reusify-1.0.4.tgz";
-      hash = "sha256-qlAM1Rf6L6euq7lqArr4XZ8NAqKeKpnHdRYFMwShM8Q=";
+      name = "reusify@1.1.0";
+      url = "https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz";
+      hash = "sha256-JGAARBIQDuqOlrmPFNPftOIqZihlTlQx0U+XTGIByhg=";
     };
     "rimraf" = fetchurl {
-      name = "rimraf@3.0.2";
-      url = "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz";
-      hash = "sha256-WHbCD9hHB7cFbsYczuGnHoD+wWV2UAEL1NrIKLuXf1I=";
+      name = "rimraf@5.0.10";
+      url = "https://registry.npmjs.org/rimraf/-/rimraf-5.0.10.tgz";
+      hash = "sha256-fQdV9paZ4v6UYbG2jlhke55fUq97w5nDNcHdTeTyonY=";
+    };
+    "rimraf/glob" = fetchurl {
+      name = "glob@10.4.5";
+      url = "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz";
+      hash = "sha256-tKQWTGgX4f2wPzBvWzDLWtL0ZtcQdbHo4l69I7nmKAk=";
+    };
+    "rimraf/glob/minimatch" = fetchurl {
+      name = "minimatch@9.0.5";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
+      hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
     "run-parallel" = fetchurl {
       name = "run-parallel@1.2.0";
@@ -6176,10 +7236,10 @@
       url = "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz";
       hash = "sha256-XRgYBFFsSmk6OEJyp70OQtF+DUswHM++QIZpzK/cs+g=";
     };
-    "safe-regex-test" = fetchurl {
-      name = "safe-regex-test@1.1.0";
-      url = "https://registry.npmjs.org/safe-regex-test/-/safe-regex-test-1.1.0.tgz";
-      hash = "sha256-6SrSDoVJ7watq2ZPim6cCjSeOPNMlUjrtSbyT32M8S4=";
+    "safe-json-stringify" = fetchurl {
+      name = "safe-json-stringify@1.2.0";
+      url = "https://registry.npmjs.org/safe-json-stringify/-/safe-json-stringify-1.2.0.tgz";
+      hash = "sha256-OY89hgPeJQXU4p/iIQXZltHKduDPAvPT70iuhWPAid4=";
     };
     "safer-buffer" = fetchurl {
       name = "safer-buffer@2.1.2";
@@ -6206,6 +7266,11 @@
       url = "https://registry.npmjs.org/schema-utils/-/schema-utils-4.3.0.tgz";
       hash = "sha256-3RC0XPh/o5WEkMan1k5H46guWIQoyys0iwmVGFd8eDs=";
     };
+    "schema-utils/ajv" = fetchurl {
+      name = "ajv@8.17.1";
+      url = "https://registry.npmjs.org/ajv/-/ajv-8.17.1.tgz";
+      hash = "sha256-8J2ueLjMmE2/F466kqexm/+eX3yZBQjzrwv48Rh3Awg=";
+    };
     "selfsigned" = fetchurl {
       name = "selfsigned@2.4.1";
       url = "https://registry.npmjs.org/selfsigned/-/selfsigned-2.4.1.tgz";
@@ -6230,6 +7295,11 @@
       name = "ms@2.0.0";
       url = "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz";
       hash = "sha256-NiFSq4hkGB/DNZo8RA7sWM4+GPdzsN3k2IqE/hPXPss=";
+    };
+    "send/mime" = fetchurl {
+      name = "mime@1.6.0";
+      url = "https://registry.npmjs.org/mime/-/mime-1.6.0.tgz";
+      hash = "sha256-IVIQOQ5hesNVtCJpLHCWR24/5kgXbLcrQAdaA8nMN5o=";
     };
     "serialize-error" = fetchurl {
       name = "serialize-error@2.1.0";
@@ -6266,20 +7336,20 @@
       url = "https://registry.npmjs.org/encodeurl/-/encodeurl-1.0.2.tgz";
       hash = "sha256-y0ZZjbsRFVFXrLXu7t+T3ZxFIng6nJLEJAoK0lncTo0=";
     };
+    "serve-static/send/mime" = fetchurl {
+      name = "mime@1.6.0";
+      url = "https://registry.npmjs.org/mime/-/mime-1.6.0.tgz";
+      hash = "sha256-IVIQOQ5hesNVtCJpLHCWR24/5kgXbLcrQAdaA8nMN5o=";
+    };
     "server-only" = fetchurl {
       name = "server-only@0.0.1";
       url = "https://registry.npmjs.org/server-only/-/server-only-0.0.1.tgz";
       hash = "sha256-HkBHiSED6PgVA8mfuIrUc5S4Q4CIyZnmg64uaYcUUnE=";
     };
-    "set-cookie-parser" = fetchurl {
-      name = "set-cookie-parser@2.7.1";
-      url = "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.1.tgz";
-      hash = "sha256-vCWcGsYAaEKIClPK5EBGGEGNRTTRthXhv5idiR+kb+k=";
-    };
-    "set-function-length" = fetchurl {
-      name = "set-function-length@1.2.2";
-      url = "https://registry.npmjs.org/set-function-length/-/set-function-length-1.2.2.tgz";
-      hash = "sha256-oznfcN+jUHo/4hN0ZJFSEtaalYXSAcJTuQ8ME/2VK0o=";
+    "set-blocking" = fetchurl {
+      name = "set-blocking@2.0.0";
+      url = "https://registry.npmjs.org/set-blocking/-/set-blocking-2.0.0.tgz";
+      hash = "sha256-2TSu59ueCdoJ6HckdDMV/+iIEwqm4E+73srJhfauaT0=";
     };
     "setimmediate" = fetchurl {
       name = "setimmediate@1.0.5";
@@ -6321,6 +7391,26 @@
       url = "https://registry.npmjs.org/shell-quote/-/shell-quote-1.8.2.tgz";
       hash = "sha256-Y2VVzhNSwp1eCoxHoPAUPN/Q6rmjXl0SqykTqHk0Hgw=";
     };
+    "side-channel" = fetchurl {
+      name = "side-channel@1.1.0";
+      url = "https://registry.npmjs.org/side-channel/-/side-channel-1.1.0.tgz";
+      hash = "sha256-hJPne5kLJC7+vYJNCRLfFhv2QPx1Bx1byETODXcGpIU=";
+    };
+    "side-channel-list" = fetchurl {
+      name = "side-channel-list@1.0.0";
+      url = "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.0.tgz";
+      hash = "sha256-WAdOsMLryKyplFzb5AXb7QtDEGrlJlh5twSUJLJ9HM0=";
+    };
+    "side-channel-map" = fetchurl {
+      name = "side-channel-map@1.0.1";
+      url = "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz";
+      hash = "sha256-OyVrZCEwC8yWLYkbFYj9S2ToTjObnCn3jGG3LypxFtY=";
+    };
+    "side-channel-weakmap" = fetchurl {
+      name = "side-channel-weakmap@1.0.2";
+      url = "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz";
+      hash = "sha256-OypU8MXnrYmMjw/9oqaAX7LMXWj1Ot3wtKnsDbnQ0G4=";
+    };
     "signal-exit" = fetchurl {
       name = "signal-exit@3.0.7";
       url = "https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz";
@@ -6356,15 +7446,25 @@
       url = "https://registry.npmjs.org/slash/-/slash-3.0.0.tgz";
       hash = "sha256-8poX0UszRRHPb4Yr/opWtpCh0CkcLSZKJcpvBrSoXQc=";
     };
+    "slice-ansi" = fetchurl {
+      name = "slice-ansi@4.0.0";
+      url = "https://registry.npmjs.org/slice-ansi/-/slice-ansi-4.0.0.tgz";
+      hash = "sha256-NIMWVy2hZ+StadpID4ARFlFfmnzcjJynmhZP9ua08YQ=";
+    };
+    "slice-ansi/ansi-styles" = fetchurl {
+      name = "ansi-styles@4.3.0";
+      url = "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz";
+      hash = "sha256-LFOaRthatgMxg5l0NNLZpcos7vwStNuQIvVkeEzXmH8=";
+    };
     "slugify" = fetchurl {
       name = "slugify@1.6.6";
       url = "https://registry.npmjs.org/slugify/-/slugify-1.6.6.tgz";
       hash = "sha256-Otuqxtrq5ZUVQhe9o4Nqp+QpK1sQPMF5VRkvqc0kcy8=";
     };
     "source-map" = fetchurl {
-      name = "source-map@0.5.7";
-      url = "https://registry.npmjs.org/source-map/-/source-map-0.5.7.tgz";
-      hash = "sha256-4d4om8STFU8AoRy042PguzdhlTfUSza4ESu6SSQRa2c=";
+      name = "source-map@0.5.6";
+      url = "https://registry.npmjs.org/source-map/-/source-map-0.5.6.tgz";
+      hash = "sha256-W21CekclX3XJI86qULOVZ4N6eE+Yj7WTe1W8+mUh6XE=";
     };
     "source-map-js" = fetchurl {
       name = "source-map-js@1.2.1";
@@ -6426,20 +7526,15 @@
       url = "https://registry.npmjs.org/stacktrace-gps/-/stacktrace-gps-3.1.2.tgz";
       hash = "sha256-v5cs+I0N5VJeQJMHOuSGsXljwQ9/NJXMa/yANsbEsDc=";
     };
-    "stacktrace-gps/source-map" = fetchurl {
-      name = "source-map@0.5.6";
-      url = "https://registry.npmjs.org/source-map/-/source-map-0.5.6.tgz";
-      hash = "sha256-W21CekclX3XJI86qULOVZ4N6eE+Yj7WTe1W8+mUh6XE=";
-    };
     "stacktrace-js" = fetchurl {
       name = "stacktrace-js@2.0.2";
       url = "https://registry.npmjs.org/stacktrace-js/-/stacktrace-js-2.0.2.tgz";
       hash = "sha256-nqCBorUCE9S8KHPSFVmft3gVAe0vQTY4TiDq7odhTaQ=";
     };
     "stacktrace-parser" = fetchurl {
-      name = "stacktrace-parser@0.1.10";
-      url = "https://registry.npmjs.org/stacktrace-parser/-/stacktrace-parser-0.1.10.tgz";
-      hash = "sha256-M6FwD9bmLgji7lDJiThfGDGQXWYCkbcwpKLBDRWSsNc=";
+      name = "stacktrace-parser@0.1.11";
+      url = "https://registry.npmjs.org/stacktrace-parser/-/stacktrace-parser-0.1.11.tgz";
+      hash = "sha256-y/lwFEHuGt9q5ZWR0uq0Mp3o6hX8A7uZyzZ5/rcpTnw=";
     };
     "statuses" = fetchurl {
       name = "statuses@2.0.1";
@@ -6451,10 +7546,10 @@
       url = "https://registry.npmjs.org/stream-buffers/-/stream-buffers-2.2.0.tgz";
       hash = "sha256-IfrL0LHWjcf1UDbwulFH0Ot2di3UG88vR5LJ3uTytUk=";
     };
-    "stream-slice" = fetchurl {
-      name = "stream-slice@0.1.2";
-      url = "https://registry.npmjs.org/stream-slice/-/stream-slice-0.1.2.tgz";
-      hash = "sha256-vAX6vrz+orYTskW0D9ZZndFzQ6BCn4/+udtn6uoJKbU=";
+    "streamx" = fetchurl {
+      name = "streamx@2.22.0";
+      url = "https://registry.npmjs.org/streamx/-/streamx-2.22.0.tgz";
+      hash = "sha256-Wt2zg40qii711e+KND42GC5c9r+WyHON8AI29PxHje0=";
     };
     "strict-uri-encode" = fetchurl {
       name = "strict-uri-encode@2.0.0";
@@ -6521,6 +7616,11 @@
       url = "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz";
       hash = "sha256-AhP+axwcRwz1xg/8oNNiFCEXyOMD/7yrvZpMRwC2zu0=";
     };
+    "strnum" = fetchurl {
+      name = "strnum@1.1.2";
+      url = "https://registry.npmjs.org/strnum/-/strnum-1.1.2.tgz";
+      hash = "sha256-ieRqj8ksj3aBQ571XGyGsjXk/ssAchf2oZcRv8szsjI=";
+    };
     "structured-headers" = fetchurl {
       name = "structured-headers@0.4.1";
       url = "https://registry.npmjs.org/structured-headers/-/structured-headers-0.4.1.tgz";
@@ -6556,15 +7656,10 @@
       url = "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz";
       hash = "sha256-F9EHpLE+LdT0t96s8i+X35hPjXDamF/dgGQrFLEEX40=";
     };
-    "sucrase/glob/minimatch/brace-expansion" = fetchurl {
-      name = "brace-expansion@2.0.1";
-      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz";
-      hash = "sha256-JGQSfaQdpQ35coHEzb7rZrNTyO69CcNVB7tknmbYAUE=";
-    };
     "sudo-prompt" = fetchurl {
-      name = "sudo-prompt@8.2.5";
-      url = "https://registry.npmjs.org/sudo-prompt/-/sudo-prompt-8.2.5.tgz";
-      hash = "sha256-HAM7WaOAiMPaj1fvcu2Iq2+vcKEkmAExEfRXSr8vBB0=";
+      name = "sudo-prompt@9.1.1";
+      url = "https://registry.npmjs.org/sudo-prompt/-/sudo-prompt-9.1.1.tgz";
+      hash = "sha256-/nTqg1Wnjwupd8LbtXcAseglr0U2RpmcjVbzsdzuXKA=";
     };
     "supercluster" = fetchurl {
       name = "supercluster@7.1.5";
@@ -6601,10 +7696,20 @@
       url = "https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.17.tgz";
       hash = "sha256-xCqrhfpkQgVZgOLOYbQyj2SiWr70SQf+t1vZBoEzHSo=";
     };
+    "tailwindcss/fast-glob" = fetchurl {
+      name = "fast-glob@3.3.3";
+      url = "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz";
+      hash = "sha256-VXHtF1C9Hneg5LX+pumvs/LrOQqVdjWMmqrNBNP2Deg=";
+    };
+    "tailwindcss/fast-glob/glob-parent" = fetchurl {
+      name = "glob-parent@5.1.2";
+      url = "https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz";
+      hash = "sha256-lhav69GLk1kqedSMzmqEFgRZOukFY/DsVVSge2lS1tU=";
+    };
     "tamagui" = fetchurl {
-      name = "tamagui@1.125.16";
-      url = "https://registry.npmjs.org/tamagui/-/tamagui-1.125.16.tgz";
-      hash = "sha256-zljsdMTSTEXEdPRP7Cm5rPS6tcWG0iaROOd4BqnwRnU=";
+      name = "tamagui@1.125.31";
+      url = "https://registry.npmjs.org/tamagui/-/tamagui-1.125.31.tgz";
+      hash = "sha256-wbQIAq4L+aGxAwjO2Uz+iS45QRF3jqX4YPTn4fQ3R18=";
     };
     "tapable" = fetchurl {
       name = "tapable@2.2.1";
@@ -6616,35 +7721,30 @@
       url = "https://registry.npmjs.org/tar/-/tar-6.2.1.tgz";
       hash = "sha256-1tAXoRJZaZbXOnH40yES7ZQodzGUFMDtyZ3b2BbtBuc=";
     };
-    "tar/fs-minipass" = fetchurl {
-      name = "fs-minipass@2.1.0";
-      url = "https://registry.npmjs.org/fs-minipass/-/fs-minipass-2.1.0.tgz";
-      hash = "sha256-/ZUrQMcNbOuHKfalEOJp9p69+Pem59PdA/chaJZsMwk=";
-    };
-    "tar/fs-minipass/minipass" = fetchurl {
-      name = "minipass@3.3.6";
-      url = "https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz";
-      hash = "sha256-etKQdEOiGUeALI5Py7fs1vG2bz0Kg5CCNdk6IXTPnl0=";
-    };
-    "tar/fs-minipass/minipass/yallist" = fetchurl {
-      name = "yallist@4.0.0";
-      url = "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz";
-      hash = "sha256-qAx4qidlNmFYke9m77wX070HyMsU471SmO7TAGv6TUk=";
+    "tar-stream" = fetchurl {
+      name = "tar-stream@3.1.7";
+      url = "https://registry.npmjs.org/tar-stream/-/tar-stream-3.1.7.tgz";
+      hash = "sha256-nCkeDMz7VJrOQKUOk7VrJmo4uduOGjKBE5lftr5DZhw=";
     };
     "tar/minipass" = fetchurl {
       name = "minipass@5.0.0";
       url = "https://registry.npmjs.org/minipass/-/minipass-5.0.0.tgz";
       hash = "sha256-vnFYGGyPHxBeAN8xZ/2SohaY+CfhqKtwDUB+yXUG1z8=";
     };
+    "tar/minizlib" = fetchurl {
+      name = "minizlib@2.1.2";
+      url = "https://registry.npmjs.org/minizlib/-/minizlib-2.1.2.tgz";
+      hash = "sha256-RO0Rii0Im7Rd6+pSR0hsTca/96HEooo0OXxoX+Kwzu0=";
+    };
+    "tar/minizlib/minipass" = fetchurl {
+      name = "minipass@3.3.6";
+      url = "https://registry.npmjs.org/minipass/-/minipass-3.3.6.tgz";
+      hash = "sha256-etKQdEOiGUeALI5Py7fs1vG2bz0Kg5CCNdk6IXTPnl0=";
+    };
     "tar/mkdirp" = fetchurl {
       name = "mkdirp@1.0.4";
       url = "https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz";
       hash = "sha256-HRcHTkGvb+jxyA34P0Ouql4cKDlFHyYTyuquTwJT2Bo=";
-    };
-    "tar/yallist" = fetchurl {
-      name = "yallist@4.0.0";
-      url = "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz";
-      hash = "sha256-qAx4qidlNmFYke9m77wX070HyMsU471SmO7TAGv6TUk=";
     };
     "temp" = fetchurl {
       name = "temp@0.8.4";
@@ -6677,14 +7777,14 @@
       hash = "sha256-e0zoJHc/56bZMErtX5qciC8LCnPEgOzadpFzEqDBrwk=";
     };
     "terser" = fetchurl {
-      name = "terser@5.38.2";
-      url = "https://registry.npmjs.org/terser/-/terser-5.38.2.tgz";
-      hash = "sha256-S5omcQ1OpsAATP4Zi6HbKOXWE9/N5F6/m0XxnwKhRGM=";
+      name = "terser@5.39.0";
+      url = "https://registry.npmjs.org/terser/-/terser-5.39.0.tgz";
+      hash = "sha256-72aavNOPwKMd7eBJ8Rhq5JmXg8NM+mZSpeErTlfMz1g=";
     };
     "terser-webpack-plugin" = fetchurl {
-      name = "terser-webpack-plugin@5.3.11";
-      url = "https://registry.npmjs.org/terser-webpack-plugin/-/terser-webpack-plugin-5.3.11.tgz";
-      hash = "sha256-MhX5jjfNBXBjfQcpwVIn4o6nsWz4jcjaa1XkOv2ZsHM=";
+      name = "terser-webpack-plugin@5.3.14";
+      url = "https://registry.npmjs.org/terser-webpack-plugin/-/terser-webpack-plugin-5.3.14.tgz";
+      hash = "sha256-tClEXkkvsutWe2Vq4BQpxc0eNld2XxevzskfKv9I/Rs=";
     };
     "terser-webpack-plugin/jest-worker" = fetchurl {
       name = "jest-worker@27.5.1";
@@ -6706,6 +7806,21 @@
       url = "https://registry.npmjs.org/test-exclude/-/test-exclude-6.0.0.tgz";
       hash = "sha256-53xQ+b7uvpW1md/3+UxTna1KsjJu5ASOHyIQXkwVxm4=";
     };
+    "test-exclude/minimatch" = fetchurl {
+      name = "minimatch@3.1.2";
+      url = "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz";
+      hash = "sha256-E5ZLELYKO2bdbuyQotOa8oWQchuMnR34/3VPkLCBo00=";
+    };
+    "test-exclude/minimatch/brace-expansion" = fetchurl {
+      name = "brace-expansion@1.1.11";
+      url = "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz";
+      hash = "sha256-hL1kWSXrZloEwZxm652oSZ2cF9DWK0uXnQhdyumWldo=";
+    };
+    "text-decoder" = fetchurl {
+      name = "text-decoder@1.2.3";
+      url = "https://registry.npmjs.org/text-decoder/-/text-decoder-1.2.3.tgz";
+      hash = "sha256-6Va+Y0tWdXOgrOnAyGzTwmL8o4kTfTm2TptKIweykww=";
+    };
     "thenify" = fetchurl {
       name = "thenify@3.3.1";
       url = "https://registry.npmjs.org/thenify/-/thenify-3.3.1.tgz";
@@ -6715,6 +7830,11 @@
       name = "thenify-all@1.6.0";
       url = "https://registry.npmjs.org/thenify-all/-/thenify-all-1.6.0.tgz";
       hash = "sha256-sGFoKFkI6EuMeiM9afq2ekjgvmRRpgTnx+JHhHyk7Ls=";
+    };
+    "this-file" = fetchurl {
+      name = "this-file@2.0.3";
+      url = "https://registry.npmjs.org/this-file/-/this-file-2.0.3.tgz";
+      hash = "sha256-fj23PV6iw8dZ1HbJKKJjKRz/OS5A8LYKFY/+tFQszBg=";
     };
     "throat" = fetchurl {
       name = "throat@5.0.0";
@@ -6757,24 +7877,44 @@
       hash = "sha256-iUwj0swgG9jK1rfjyC0oSe0P+96aip6DeFHXoRpwboI=";
     };
     "tr46" = fetchurl {
-      name = "tr46@3.0.0";
-      url = "https://registry.npmjs.org/tr46/-/tr46-3.0.0.tgz";
-      hash = "sha256-IvhmozDGbh+NBWjE92l0nuIBA3paU6YErtnfMFEhePI=";
+      name = "tr46@0.0.3";
+      url = "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz";
+      hash = "sha256-Fkrh6zLOo1NVG7x/k1jcquT/q75l7DepLKRkqVcKKgo=";
     };
     "ts-interface-checker" = fetchurl {
       name = "ts-interface-checker@0.1.13";
       url = "https://registry.npmjs.org/ts-interface-checker/-/ts-interface-checker-0.1.13.tgz";
       hash = "sha256-mPeZ3EBO7dlMUrHg8YaZ3A40xdWZ5Ay46lq8DhAtyv0=";
     };
-    "tslib" = fetchurl {
-      name = "tslib@2.8.1";
-      url = "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz";
-      hash = "sha256-ZvY11e6rrkSAdTSXaROhAs9hW5oEU2g1nJ95rm7iEZ4=";
+    "ts-node" = fetchurl {
+      name = "ts-node@10.9.2";
+      url = "https://registry.npmjs.org/ts-node/-/ts-node-10.9.2.tgz";
+      hash = "sha256-ApC4pmWSXVgdp1SZQlxxVrH0M2Ga9isOpR0VnBjf+Wg=";
     };
-    "turbo-stream" = fetchurl {
-      name = "turbo-stream@2.4.0";
-      url = "https://registry.npmjs.org/turbo-stream/-/turbo-stream-2.4.0.tgz";
-      hash = "sha256-qffaXQtbyGL2LMB+0ffYGNmYozXlmXXXmYrJAruUnA4=";
+    "ts-node/arg" = fetchurl {
+      name = "arg@4.1.3";
+      url = "https://registry.npmjs.org/arg/-/arg-4.1.3.tgz";
+      hash = "sha256-1Up+EMnKQ4whwzUV5dT9OnSXgdJ3X37x7WmbIeZQP+8=";
+    };
+    "ts-node/diff" = fetchurl {
+      name = "diff@4.0.2";
+      url = "https://registry.npmjs.org/diff/-/diff-4.0.2.tgz";
+      hash = "sha256-fD2iSfcNOkLi6iNAGcs1CHWMEyjAavz/mMquw6gb4z0=";
+    };
+    "tslib" = fetchurl {
+      name = "tslib@2.6.2";
+      url = "https://registry.npmjs.org/tslib/-/tslib-2.6.2.tgz";
+      hash = "sha256-YAHmrPFHK3mipQRPhS8oJ4EnBRG0WpAIULvOrBuo2eI=";
+    };
+    "tunnel-agent" = fetchurl {
+      name = "tunnel-agent@0.6.0";
+      url = "https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz";
+      hash = "sha256-0+PASlDW0vpAZUv3ZPoXkveXvVpixp0D3Oqn1KhcUBI=";
+    };
+    "turndown" = fetchurl {
+      name = "turndown@7.1.2";
+      url = "https://registry.npmjs.org/turndown/-/turndown-7.1.2.tgz";
+      hash = "sha256-XNYEaIsvKYlRpJcXwBS5o+swYrnj5y4zgyDF8/A0LpI=";
     };
     "type-detect" = fetchurl {
       name = "type-detect@4.0.8";
@@ -6786,10 +7926,15 @@
       url = "https://registry.npmjs.org/type-fest/-/type-fest-0.7.1.tgz";
       hash = "sha256-I1GLy0rWuvx4kuCOgxGQiXMs4jRiyH+wAsCczXAcYpM=";
     };
+    "type-is" = fetchurl {
+      name = "type-is@1.6.18";
+      url = "https://registry.npmjs.org/type-is/-/type-is-1.6.18.tgz";
+      hash = "sha256-lNq1hTOA4UN4urP8Tk3vgk79DTJ4M0H5wOyYthN9w64=";
+    };
     "typescript" = fetchurl {
-      name = "typescript@5.7.3";
-      url = "https://registry.npmjs.org/typescript/-/typescript-5.7.3.tgz";
-      hash = "sha256-gM/KElS6uOgdY5F45C1kBthW+6bjTK1g0atQ7m5ffrs=";
+      name = "typescript@5.8.2";
+      url = "https://registry.npmjs.org/typescript/-/typescript-5.8.2.tgz";
+      hash = "sha256-75OKRTI99XdWZOpdVei8CrICekDbH/hXu5V/57uqRDQ=";
     };
     "ua-parser-js" = fetchurl {
       name = "ua-parser-js@1.0.40";
@@ -6797,9 +7942,9 @@
       hash = "sha256-moTpoPi3iuG3O33Owf/HECvYjRVpKGboinJUl5C8Kok=";
     };
     "undici" = fetchurl {
-      name = "undici@6.21.1";
-      url = "https://registry.npmjs.org/undici/-/undici-6.21.1.tgz";
-      hash = "sha256-gNuW6OzIVLIwg+GnzosGnZZ0wYHcvoT9u3GouHEbTyQ=";
+      name = "undici@6.21.2";
+      url = "https://registry.npmjs.org/undici/-/undici-6.21.2.tgz";
+      hash = "sha256-bDwQu0Et2vi/GWeIf1a/UraZ4nVbILtQ7e2oXuuTfJY=";
     };
     "undici-types" = fetchurl {
       name = "undici-types@6.20.0";
@@ -6851,10 +7996,15 @@
       url = "https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz";
       hash = "sha256-LfteBtHUvx/p8Pp/YzxKL94E2LQc8Lm9JJpCVh1e37Y=";
     };
+    "untildify" = fetchurl {
+      name = "untildify@4.0.0";
+      url = "https://registry.npmjs.org/untildify/-/untildify-4.0.0.tgz";
+      hash = "sha256-qX3E5nEP/7uOugMP6lmEXXJyEX1lTLhC1bp6LoKvk+g=";
+    };
     "update-browserslist-db" = fetchurl {
-      name = "update-browserslist-db@1.1.2";
-      url = "https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.1.2.tgz";
-      hash = "sha256-+fSPgGYjYbKTxz9s+GrZ/fXzRca6bHzIKIFtL9S0EYA=";
+      name = "update-browserslist-db@1.1.3";
+      url = "https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.1.3.tgz";
+      hash = "sha256-0mmosnq9vC21lF+OQLBCzWTifSO/5q2VTPWPxlsRQOU=";
     };
     "uri-js" = fetchurl {
       name = "uri-js@4.4.1";
@@ -6886,11 +8036,6 @@
       url = "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.4.0.tgz";
       hash = "sha256-uFpScTn68IMbjsWEN08OTigCD+OhGgJpUt1Da4PQjYc=";
     };
-    "util" = fetchurl {
-      name = "util@0.12.5";
-      url = "https://registry.npmjs.org/util/-/util-0.12.5.tgz";
-      hash = "sha256-07nawUSffWtplTVfXMcxef7HuQv6iWf/fTwGVFJasoI=";
-    };
     "util-deprecate" = fetchurl {
       name = "util-deprecate@1.0.2";
       url = "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz";
@@ -6902,9 +8047,14 @@
       hash = "sha256-3tldj+3adXErcoIHPufltzWWRtP2zUse07Dd/l2uUDY=";
     };
     "uuid" = fetchurl {
-      name = "uuid@10.0.0";
-      url = "https://registry.npmjs.org/uuid/-/uuid-10.0.0.tgz";
-      hash = "sha256-168xi2U6KOtzsf5ivG+Issy9hcaMZ2T5jo3eym87VLE=";
+      name = "uuid@9.0.1";
+      url = "https://registry.npmjs.org/uuid/-/uuid-9.0.1.tgz";
+      hash = "sha256-n6b0FafZ9/jqSORb7rVnaGJh2oXNOVkBxUw1FVieP34=";
+    };
+    "v8-compile-cache-lib" = fetchurl {
+      name = "v8-compile-cache-lib@3.0.1";
+      url = "https://registry.npmjs.org/v8-compile-cache-lib/-/v8-compile-cache-lib-3.0.1.tgz";
+      hash = "sha256-GW9MZnykcDpSLrEc4upRgVoM5bseZBYGfGQzmPSiKYo=";
     };
     "v8-to-istanbul" = fetchurl {
       name = "v8-to-istanbul@9.3.0";
@@ -6951,11 +8101,6 @@
       url = "https://registry.npmjs.org/wcwidth/-/wcwidth-1.0.1.tgz";
       hash = "sha256-nyjLwx4GG6RRf8OII1fU9D8AsUcX4ff/phZW1+26o6g=";
     };
-    "web-encoding" = fetchurl {
-      name = "web-encoding@1.1.5";
-      url = "https://registry.npmjs.org/web-encoding/-/web-encoding-1.1.5.tgz";
-      hash = "sha256-kaZj/pdtgQvTXcsD2J/PI4L/Uk8N565FvRZrIeBF9Aw=";
-    };
     "web-streams-polyfill" = fetchurl {
       name = "web-streams-polyfill@3.3.3";
       url = "https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz";
@@ -6967,39 +8112,24 @@
       hash = "sha256-cAF9LA9jtd5DtvfpJTfrcQ0AUHnBA2WGkxlqDIjHIz0=";
     };
     "webpack" = fetchurl {
-      name = "webpack@5.97.1";
-      url = "https://registry.npmjs.org/webpack/-/webpack-5.97.1.tgz";
-      hash = "sha256-WsFQQl7qw+NtRTIQJLs2XYbDE/ZMMvYjx4RftIv/Nxo=";
+      name = "webpack@5.98.0";
+      url = "https://registry.npmjs.org/webpack/-/webpack-5.98.0.tgz";
+      hash = "sha256-q9OituWwqb2S/42J+vEa4MwpaXdo4jmTbPL2thOunP8=";
     };
     "webpack-sources" = fetchurl {
       name = "webpack-sources@3.2.3";
       url = "https://registry.npmjs.org/webpack-sources/-/webpack-sources-3.2.3.tgz";
       hash = "sha256-qZWfDqK5IKYaBOwCs9QV8+ymFKqnGHhVjv99g/VB//U=";
     };
-    "webpack/schema-utils" = fetchurl {
-      name = "schema-utils@3.3.0";
-      url = "https://registry.npmjs.org/schema-utils/-/schema-utils-3.3.0.tgz";
-      hash = "sha256-TrCGJvnupO4gzkvqNViULzQIycgpOoZfrMOf5PYeAnI=";
-    };
-    "webpack/schema-utils/ajv" = fetchurl {
-      name = "ajv@6.12.6";
-      url = "https://registry.npmjs.org/ajv/-/ajv-6.12.6.tgz";
-      hash = "sha256-mXU0W4Db+Am5v+DGmORcDVIjwoHTsljHRSjM/G0TE0o=";
-    };
-    "webpack/schema-utils/ajv-keywords" = fetchurl {
-      name = "ajv-keywords@3.5.2";
-      url = "https://registry.npmjs.org/ajv-keywords/-/ajv-keywords-3.5.2.tgz";
-      hash = "sha256-r+tmVNpCSYYYskkTsJtUMopXSksLwnwlG0iyXZyAYkA=";
-    };
-    "webpack/schema-utils/ajv/json-schema-traverse" = fetchurl {
-      name = "json-schema-traverse@0.4.1";
-      url = "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-0.4.1.tgz";
-      hash = "sha256-9zWt2TZBhC4TCWyLMjn1TpsLEOj/2KN3QA9NYeq+wGU=";
-    };
     "whatwg-encoding" = fetchurl {
       name = "whatwg-encoding@2.0.0";
       url = "https://registry.npmjs.org/whatwg-encoding/-/whatwg-encoding-2.0.0.tgz";
       hash = "sha256-o8uOBrq9zImnIZJm/3St5ygrOW93i+ANbEKwiM3nPoU=";
+    };
+    "whatwg-encoding/iconv-lite" = fetchurl {
+      name = "iconv-lite@0.6.3";
+      url = "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz";
+      hash = "sha256-cSfsFI+ZTwMe/2WKUNwGKfYBB3WoICITsFJuxeMPyPQ=";
     };
     "whatwg-fetch" = fetchurl {
       name = "whatwg-fetch@3.6.20";
@@ -7012,9 +8142,9 @@
       hash = "sha256-IKGcLwYJfA37Vb5CKZb9w/sv8guzlihiFwCjmn97F+s=";
     };
     "whatwg-url" = fetchurl {
-      name = "whatwg-url@11.0.0";
-      url = "https://registry.npmjs.org/whatwg-url/-/whatwg-url-11.0.0.tgz";
-      hash = "sha256-yKJvAU32fBydfFVQMLWAai6LIoHPprtoTixHB/159iQ=";
+      name = "whatwg-url@5.0.0";
+      url = "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz";
+      hash = "sha256-sJ3EcfVzqHburDkCuMHaYq9c27yixvukoG8Rn4nLftM=";
     };
     "whatwg-url-without-unicode" = fetchurl {
       name = "whatwg-url-without-unicode@8.0.0-3";
@@ -7022,24 +8152,34 @@
       hash = "sha256-FBDI9bkuaxR8pHCzLu1Y/wruZKjP9pb8rtK+O6C7F9g=";
     };
     "whatwg-url/webidl-conversions" = fetchurl {
-      name = "webidl-conversions@7.0.0";
-      url = "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-7.0.0.tgz";
-      hash = "sha256-/U0SeBAY2Z4sxozy2ZchWgswF2GrJqwqFxEWlgQZ5FQ=";
+      name = "webidl-conversions@3.0.1";
+      url = "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz";
+      hash = "sha256-5N/DS0CUfCzwA4zZX6beIfTayTIkp62OFpIF9cLiLag=";
     };
     "which" = fetchurl {
       name = "which@2.0.2";
       url = "https://registry.npmjs.org/which/-/which-2.0.2.tgz";
       hash = "sha256-oTrfX93rdpZV7c5VHoH7sRkEucm+dtleQdqMTEmdTtw=";
     };
-    "which-typed-array" = fetchurl {
-      name = "which-typed-array@1.1.18";
-      url = "https://registry.npmjs.org/which-typed-array/-/which-typed-array-1.1.18.tgz";
-      hash = "sha256-tlHDMnVIorbSkjNgDqRhdopw4S7Q6eWfa67dW+ebO78=";
+    "which-module" = fetchurl {
+      name = "which-module@2.0.1";
+      url = "https://registry.npmjs.org/which-module/-/which-module-2.0.1.tgz";
+      hash = "sha256-/47vIvmJKGxKM9bFOs8RAnpMJjTrBCxj1783ALNCSXM=";
+    };
+    "widest-line" = fetchurl {
+      name = "widest-line@3.1.0";
+      url = "https://registry.npmjs.org/widest-line/-/widest-line-3.1.0.tgz";
+      hash = "sha256-6RBWTyI8l6DmJz/yv86q2fU+ouJtlpJ80t7eSBc9yVs=";
     };
     "wonka" = fetchurl {
-      name = "wonka@6.3.4";
-      url = "https://registry.npmjs.org/wonka/-/wonka-6.3.4.tgz";
-      hash = "sha256-5cSJwbl6anLolFsqqLeDLAJSjhsUTG030gzFDYY/or0=";
+      name = "wonka@6.3.5";
+      url = "https://registry.npmjs.org/wonka/-/wonka-6.3.5.tgz";
+      hash = "sha256-TB4LzduiIsbtnAtZCg2uM0tNegCXksOeG8CWb6H9CPQ=";
+    };
+    "wordwrap" = fetchurl {
+      name = "wordwrap@1.0.0";
+      url = "https://registry.npmjs.org/wordwrap/-/wordwrap-1.0.0.tgz";
+      hash = "sha256-w4H2aSAhZMZJXSLnwu2S8EzkdCwncOUEPClqs954CDg=";
     };
     "wrap-ansi" = fetchurl {
       name = "wrap-ansi@7.0.0";
@@ -7117,14 +8257,14 @@
       hash = "sha256-1DdDutOnyzr107a/cP0y/jkj6obkFIEJxt0BJt6tp2k=";
     };
     "yallist" = fetchurl {
-      name = "yallist@3.1.1";
-      url = "https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz";
-      hash = "sha256-UPFK5s/oNgyyJZuj6TMF4GkDbxMlHWnTy+6eHUd1ygQ=";
+      name = "yallist@4.0.0";
+      url = "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz";
+      hash = "sha256-qAx4qidlNmFYke9m77wX070HyMsU471SmO7TAGv6TUk=";
     };
     "yaml" = fetchurl {
-      name = "yaml@2.7.0";
-      url = "https://registry.npmjs.org/yaml/-/yaml-2.7.0.tgz";
-      hash = "sha256-i+hoxoWDjyOrQlsEZzO2ne9wj/O9Fxb4Bq0cDq2jFlA=";
+      name = "yaml@2.6.0";
+      url = "https://registry.npmjs.org/yaml/-/yaml-2.6.0.tgz";
+      hash = "sha256-5onyjkSuLWU6hIANJcB2LBds2NjykvHwuAO8QDTlrlU=";
     };
     "yargs" = fetchurl {
       name = "yargs@17.7.2";
@@ -7136,20 +8276,36 @@
       url = "https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz";
       hash = "sha256-NCt9Un1KciZbZPJ3EVFzScPAXuMCqzuMdFLwv75wkVE=";
     };
+    "yn" = fetchurl {
+      name = "yn@3.1.1";
+      url = "https://registry.npmjs.org/yn/-/yn-3.1.1.tgz";
+      hash = "sha256-Z36BIKBcEZmT31Vd4OZuPPH+zZJ8Yk03R4X5+dxtOCI=";
+    };
     "yocto-queue" = fetchurl {
       name = "yocto-queue@0.1.0";
       url = "https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz";
       hash = "sha256-x3K87KWPIPDqCKxhIbo4X1XbcVzTwsRrKzjQbTxhKfE=";
+    };
+    "zod" = fetchurl {
+      name = "zod@3.24.2";
+      url = "https://registry.npmjs.org/zod/-/zod-3.24.2.tgz";
+      hash = "sha256-82WgSb0fzDB56R2cvPlot63OcFZiv7PKGrOTDAOy7eM=";
     };
   };
 
   # List of binary symlinks to create in the `node_modules/.bin` folder
   binaries = {
     "acorn" = "../acorn/bin/acorn";
+    "apple-utils" = "../@expo/apple-utils/bin.js";
     "browserslist" = "../browserslist/cli.js";
+    "bunyan" = "../bunyan/bin/bunyan";
+    "cdl" = "../cardinal/./bin/cdl.js";
     "create-jest" = "../create-jest/bin/create-jest.js";
     "cssesc" = "../cssesc/bin/cssesc";
     "detect-libc" = "../detect-libc/bin/detect-libc.js";
+    "eas" = "../eas-cli/bin/run";
+    "ejs" = "../ejs/bin/cli.js";
+    "envinfo" = "../@react-native-community/cli-doctor/envinfo/dist/cli.js";
     "escodegen" = "../escodegen/bin/escodegen.js";
     "esgenerate" = "../escodegen/bin/esgenerate.js";
     "esparse" = "../esprima/bin/esparse.js";
@@ -7158,21 +8314,21 @@
     "expo" = "../expo/bin/cli";
     "expo-internal" = "../@expo/cli/build/bin/cli";
     "expo-modules-autolinking" = "../expo-modules-autolinking/bin/expo-modules-autolinking.js";
-    "fa-upgrade.sh" = "../react-native-vector-icons/bin/fa-upgrade.sh";
-    "fa5-upgrade" = "../react-native-vector-icons/bin/fa5-upgrade.sh";
-    "fa6-upgrade" = "../react-native-vector-icons/bin/fa6-upgrade.sh";
     "fingerprint" = "../@expo/fingerprint/bin/cli.js";
-    "generate-icon" = "../react-native-vector-icons/bin/generate-icon.js";
+    "fxparser" = "../fast-xml-parser/src/cli/cli.js";
     "glob" = "../@expo/cli/glob/dist/esm/bin.mjs";
+    "gradle-to-js" = "../gradle-to-js/cli.js";
     "image-size" = "../image-size/bin/image-size.js";
     "import-local-fixture" = "../import-local/fixtures/cli.js";
     "is-docker" = "../is-docker/cli.js";
+    "jake" = "../jake/bin/cli.js";
     "jest" = "../jest-cli/bin/jest.js";
     "jiti" = "../jiti/bin/jiti.js";
     "js-yaml" = "../@expo/xcpretty/js-yaml/bin/js-yaml.js";
     "jscodeshift" = "../jscodeshift/bin/jscodeshift.js";
     "jsesc" = "../jsesc/bin/jsesc";
     "json5" = "../json5/lib/cli.js";
+    "logkitty" = "../logkitty/bin/logkitty.js";
     "loose-envify" = "../loose-envify/cli.js";
     "md5-file" = "../md5-file/cli.js";
     "metro" = "../metro/src/cli.js";
@@ -7180,22 +8336,29 @@
     "mime" = "../@react-native-community/cli-tools/mime/cli.js";
     "mkdirp" = "../chromium-edge-launcher/mkdirp/bin/cmd.js";
     "nanoid" = "../nanoid/bin/nanoid.cjs";
+    "ncp" = "../ncp/./bin/ncp";
     "node-which" = "../which/bin/node-which";
-    "opencollective-postinstall" = "../opencollective-postinstall/index.js";
-    "parser" = "../@babel/parser/bin/babel-parser.js";
+    "parser" = "../@babel/parser/./bin/babel-parser.js";
     "print-chrome-path" = "../chrome-launcher/bin/print-chrome-path.js";
-    "qrcode-terminal" = "../qrcode-terminal/bin/qrcode-terminal.js";
+    "qrcode-terminal" = "../@expo/cli/qrcode-terminal/bin/qrcode-terminal.js";
     "rc" = "../rc/cli.js";
     "react-native" = "../react-native/cli.js";
     "regjsparser" = "../regjsparser/bin/parser";
     "resolve" = "../resolve/bin/resolve";
-    "rimraf" = "../rimraf/bin.js";
+    "rimraf" = "../chromium-edge-launcher/rimraf/bin.js";
+    "rnc-cli" = "../@react-native-community/cli/build/bin.js";
     "semver" = "../@babel/register/make-dir/semver/bin/semver";
     "sucrase" = "../sucrase/bin/sucrase";
     "sucrase-node" = "../sucrase/bin/sucrase-node";
     "tailwind" = "../tailwindcss/lib/cli.js";
     "tailwindcss" = "../tailwindcss/lib/cli.js";
     "terser" = "../terser/bin/terser";
+    "ts-node" = "../ts-node/dist/bin.js";
+    "ts-node-cwd" = "../ts-node/dist/bin-cwd.js";
+    "ts-node-esm" = "../ts-node/dist/bin-esm.js";
+    "ts-node-script" = "../ts-node/dist/bin-script.js";
+    "ts-node-transpile-only" = "../ts-node/dist/bin-transpile.js";
+    "ts-script" = "../ts-node/dist/bin-script-deprecated.js";
     "tsc" = "../typescript/bin/tsc";
     "tsserver" = "../typescript/bin/tsserver";
     "ua-parser-js" = "../ua-parser-js/script/cli.js";
