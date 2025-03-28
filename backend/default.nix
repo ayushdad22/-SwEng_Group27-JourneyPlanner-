@@ -25,9 +25,10 @@ in
     # Copy the src files to $out/bin
     buildPhase = ''
       mkdir -p $out/bin
-      mkdir -p $out/lib/src
+      mkdir -p $out/lib/{src,data}
 
       cp -r src/* $out/lib/src
+      cp -r data/* $out/lib/data
     '';
 
     # Produce a binary capable of launching the app
@@ -35,7 +36,7 @@ in
       makeWrapper "${fastapi-cli}/bin/fastapi" $out/bin/${name} \
         --add-flags "run src/main.py" \
         --chdir "$out/lib" \
-        --set FRONTEND_SITE_DIR "${site}/site" \
+        --set FRONTEND_SITE_DIR "${site}/dist" \
         --set PYTHONPATH "${pythonPackages}/${pythonPackages.sitePackages}" \
         --prefix PATH : "${pythonPackages}/bin"
     '';
