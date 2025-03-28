@@ -33,7 +33,8 @@ in
     # Produce a binary capable of launching the app
     installPhase = ''
       makeWrapper "${fastapi-cli}/bin/fastapi" $out/bin/${name} \
-        --add-flags "run $out/lib/src/main.py" \
+        --add-flags "run src/main.py" \
+        --chdir "$out/lib" \
         --set FRONTEND_SITE_DIR "${site}/site" \
         --set PYTHONPATH "${pythonPackages}/${pythonPackages.sitePackages}" \
         --prefix PATH : "${pythonPackages}/bin"
