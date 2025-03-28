@@ -6,7 +6,6 @@
   version ? "1.0.0",
   stdenv,
   makeWrapper,
-  pypy,
   fastapi-cli,
   ...
 }: let
@@ -25,17 +24,17 @@ in
 
     # Copy the src files to $out/bin
     buildPhase = ''
-      mkdir -p $out/bin/src
+      mkdir -p $out/bin
+      mkdir -p $out/lib/src
 
-      cp -r src/* $out/bin/src
+      cp -r src/* $out/lib/src
     '';
 
     # Produce a binary capable of launching the app
-    # Interpret through pypy for speed boost to number crunching stuff (i.e. graph calculations to find the best path)
     installPhase = ''
-      makeWrapper "${pypy}/bin/pypy" $out/bin/${name} \
-        --add-flags "${fastapi-cli}/bin/fastapi run src/main.py" \
-        --set FRONTEND_SITE_DIR "${site}/dist" \
+      makeWrapper "${fastapi-cli}/bin/fastapi" $out/bin/${name} \
+        --add-flags "run $out/lib/src/main.py" \
+        --set FRONTEND_SITE_DIR "${site}/site" \
         --set PYTHONPATH "${pythonPackages}/${pythonPackages.sitePackages}" \
         --prefix PATH : "${pythonPackages}/bin"
     '';
