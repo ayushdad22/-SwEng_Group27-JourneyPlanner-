@@ -11,7 +11,13 @@ in {
     ../backend/graphhopper/module.nix
   ];
 
+  # Enable useful nix features
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  # Useful tools on the machine itself
+  environment.systemPackages = with pkgs; [
+    neovim
+  ];
 
   # Security settings
   services.fail2ban.enable = true;

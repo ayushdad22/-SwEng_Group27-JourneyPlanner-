@@ -27,7 +27,7 @@
     osm-data,
     ...
   } @ inputs: let
-    url = "ec2-51-20-249-207.eu-north-1.compute.amazonaws.com";
+    url = "ec2-16-170-163-55.eu-north-1.compute.amazonaws.com";
 
     name = "realtime-transport-app";
 
