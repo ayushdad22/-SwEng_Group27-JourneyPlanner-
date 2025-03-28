@@ -4,6 +4,8 @@ Software Engineering group project team 27
 
 Project 5: Realtime Transport App
 
+Also created specifically for use in this project was the open source [bun2nix](https://github.com/baileyluTCD/bun2nix) for bundling [bun](https://bun.sh/) projects through [nix](nixos.wiki/).
+
 ## Developing
 
 ### Devenv: Introduction

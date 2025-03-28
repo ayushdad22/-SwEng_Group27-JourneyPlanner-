@@ -47,6 +47,29 @@ class Coord {
   }
 }
 
+// Define interfaces for the journey planner API response
+interface JourneyPlannerLeg {
+  type: string
+  distance_meters: number
+  departure_time: string
+  arrival_time: string
+  duration_seconds: number
+  instructions: Array<{
+    text: string
+    street_name: string
+  }>
+  stops: any[]
+  coordinates?: number[][]
+}
+
+interface JourneyPlannerResponse {
+  total_distance_walked: number
+  total_time_seconds: number
+  total_transfers: number
+  coordinates: number[][]
+  legs: JourneyPlannerLeg[]
+}
+
 // Map Type Toggle Component
 const MapTypeToggle = ({ mapType, onMapTypeChange }: { mapType: string; onMapTypeChange: (type: string) => void }) => {
   return (
@@ -153,43 +176,110 @@ const Route: React.FC = () => {
 
   // State to store the search coordinate and the route path.
   const [searchCoord, setSearchCoord] = useState<Coord | null>(null)
-  const [routePath, setRoutePath] = useState<Coord[]>([])
+  // Update state to store route segments by type
+  const [walkingRoutes, setWalkingRoutes] = useState<Array<Array<Coord>>>([])
+  const [transitRoutes, setTransitRoutes] = useState<Array<Array<Coord>>>([])
   const mapRef = useRef<any>(null)
 
   const onMapLoad = (map: any) => {
     mapRef.current = map
   }
 
-  // Modify the handlePlaceSelected function to set hasSearched to true and store the location name
-  const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
-    console.log("Selected coordinates:", lat, lng)
-    const start = new Coord(lat, lng)
-    setSearchCoord(start)
-    setSearchedLocation(placeName || `${lat}, ${lng}`)
-    setHasSearched(true)
+  // Add a new state to track the user's current location
+  const [currentLocation, setCurrentLocation] = useState<Coord | null>(null);
 
-    // Call your backend endpoint with start and Trinity College coordinates.
+  // Add a function to get the user's current location
+  const getUserLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userLocation = new Coord(position.coords.latitude, position.coords.longitude);
+          setCurrentLocation(userLocation);
+          
+          // Center the map on the user's location
+          if (mapRef.current) {
+            mapRef.current.panTo({ lat: userLocation.lat, lng: userLocation.lon });
+          }
+        },
+        (error) => {
+          console.error("Error getting user location:", error);
+        }
+      );
+    } else {
+      console.error("Geolocation is not supported by this browser.");
+    }
+  };
+
+  // Call getUserLocation when the component mounts
+  useEffect(() => {
+    getUserLocation();
+  }, []);
+
+  // Format date for the API
+  const formatDate = (date: Date): string => {
+    return date.toISOString();
+  };
+
+  // Modify the handlePlaceSelected function to use journey_planner instead of find_path
+  const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
+    console.log("Selected coordinates:", lat, lng);
+    const start = new Coord(lat, lng);
+    setSearchCoord(start);
+    setSearchedLocation(placeName || `${lat}, ${lng}`);
+    setHasSearched(true);
+
+    // Use currentLocation if available, otherwise fall back to trinityCollege
+    const destination = currentLocation || new Coord(trinityCollege.lat, trinityCollege.lng);
+    
+    // Format the current date for the departure_time parameter
+    const departureTime = formatDate(new Date());
+    
+    // Use the journey_planner API instead of find_path
     fetch(
-      `http://localhost:8000/api/find_path?start_lat=${start.lat}&start_lon=${start.lon}&goal_lat=${trinityCollege.lat}&goal_lon=${trinityCollege.lng}`,
+      `http://localhost:8000/api/journey_planner?start_point=${start.lat},${start.lon}&end_point=${destination.lat},${destination.lon}&departure_time=${departureTime}`,
     )
       .then((res) => res.json())
-      .then((data: Coord[]) => {
-        const classes = data.map((c) => new Coord(c.lat, c.lon))
-        setRoutePath(classes)
+      .then((data: JourneyPlannerResponse) => {
+        // Process the journey planner response
+        const walkingSegments: Array<Array<Coord>> = [];
+        const transitSegments: Array<Array<Coord>> = [];
+        
+        // Process each leg of the journey
+        data.legs.forEach(leg => {
+          // Convert coordinates to Coord objects
+          const coords = leg.coordinates || data.coordinates;
+          const coordObjects = coords.map(coord => new Coord(coord[1], coord[0]));
+          
+          // Add to appropriate segment array based on leg type
+          if (leg.type === 'walk') {
+            transitSegments.push(coordObjects);
+          } else {
+            // All non-walking segments (bus, train, etc.) are considered transit
+            transitSegments.push(coordObjects);
+          }
+        });
+        
+        setWalkingRoutes(walkingSegments);
+        setTransitRoutes(transitSegments);
 
-        // Adjust map bounds to fit the route.
+        // Adjust map bounds to fit the route
         if (mapRef.current && typeof window !== "undefined" && window.google) {
-          const bounds = new window.google.maps.LatLngBounds()
-          data.forEach((c) => bounds.extend(new window.google.maps.LatLng(c.lat, c.lon)))
-          mapRef.current.fitBounds(bounds)
+          const bounds = new window.google.maps.LatLngBounds();
+          
+          // Add all coordinates to bounds
+          data.coordinates.forEach(coord => {
+            bounds.extend(new window.google.maps.LatLng(coord[1], coord[0]));
+          });
+          
+          mapRef.current.fitBounds(bounds);
         }
       })
-      .catch((error) => console.error("Error fetching route:", error))
+      .catch((error) => console.error("Error fetching route:", error));
 
     if (mapRef.current) {
-      mapRef.current.panTo({ lat, lng })
+      mapRef.current.panTo({ lat, lng });
     }
-  }
+  };
 
   // Add a state to track which button is clicked
   const [clickedButton, setClickedButton] = useState<string | null>(null)
@@ -215,7 +305,8 @@ const Route: React.FC = () => {
   const handleResetSearch = () => {
     setHasSearched(false)
     setSearchCoord(null)
-    setRoutePath([])
+    setWalkingRoutes([])
+    setTransitRoutes([])
     setClickedButton(null)
   }
 
@@ -549,14 +640,31 @@ const Route: React.FC = () => {
               )}
             />
           )}
-          <Marker
-            position={trinityCollege}
-            // @ts-ignore
-            icon={createCircleMarker("#0F55FA", 1.2)}
-          />
-          {routePath.length > 0 && (
-            <Polyline path={routePath.map((c) => c.intoLatLng())} options={createPath("dashed", "#0F55FA", 8)} />
+          {currentLocation && (
+            <Marker
+              position={currentLocation.intoLatLng()}
+              // @ts-ignore
+              icon={createCircleMarker("#4285F4", 1.2)}
+            />
           )}
+          
+          {/* Render walking routes as dotted blue lines */}
+          {walkingRoutes.map((route, index) => (
+            <Polyline 
+              key={`walking-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("dotted", "#0F55FA", 6)} 
+            />
+          ))}
+          
+          {/* Render transit routes as solid green lines */}
+          {transitRoutes.map((route, index) => (
+            <Polyline 
+              key={`transit-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#34A853", 6)} 
+            />
+          ))}
         </GoogleMap>
       </LoadScript>
       {/* Map Type Toggle */}
@@ -572,7 +680,7 @@ const Route: React.FC = () => {
           />
         ) : (
           <RouteInput
-            startAddress="Trinity College Dublin, College Green, Dublin"
+            startAddress="Your Current Location"
             endAddress={searchedLocation}
             onStartPress={() => handleResetSearch()}
             onEndPress={() => console.log("End location pressed")}
@@ -618,14 +726,31 @@ const Route: React.FC = () => {
             )}
           />
         )}
-        <Marker
-          position={trinityCollege}
-          // @ts-ignore
-          icon={createCircleMarker("#0F55FA", 1.2)}
-        />
-        {routePath.length > 0 && (
-          <Polyline path={routePath.map((c) => c.intoLatLng())} options={createPath("dotted", "#0F55FA", 8)} />
-        )}
+        {currentLocation && (
+            <Marker
+              position={currentLocation.intoLatLng()}
+              // @ts-ignore
+              icon={createCircleMarker("#4285F4", 1.2)}
+            />
+          )}
+          
+        {/* Render walking routes as dotted blue lines */}
+        {walkingRoutes.map((route, index) => (
+          <Polyline 
+            key={`walking-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("dotted", "#0F55FA", 6)} 
+          />
+        ))}
+        
+        {/* Render transit routes as solid green lines */}
+        {transitRoutes.map((route, index) => (
+          <Polyline 
+            key={`transit-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#34A853", 6)} 
+          />
+        ))}
       </GoogleMap>
     </LoadScript>
     {/* Map Type Toggle */}
@@ -638,7 +763,7 @@ const Route: React.FC = () => {
         <RouteInput onPlaceSelected={handlePlaceSelected} onSearchStateChange={setIsSearching} />
       ) : (
         <RouteInput
-          startAddress="Trinity College Dublin, College Green, Dublin"
+          startAddress="Your Current Location"
           endAddress={searchedLocation}
           onStartPress={() => handleResetSearch()}
           onEndPress={() => console.log("End location pressed")}

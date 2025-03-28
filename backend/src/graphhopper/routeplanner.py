@@ -4,6 +4,17 @@ from ..settings import Settings
 
 
 async def get_public_transport_route(start_point, end_point, departure_time):
+    """
+    # Example usage
+
+    start_point = "53.3466407, -6.292033"
+    end_point = "53.34717749290408, -6.258690138244106"
+    departure_time = "2025-03-17T17:12:00Z"
+
+    route_info = get_public_transport_route(start_point, end_point, departure_time)
+
+    print(route_info)
+    """
     settings = Settings()
 
     base_url = settings.GRAPHHOPPER_URL
@@ -30,19 +41,12 @@ async def get_public_transport_route(start_point, end_point, departure_time):
         "total_distance_walked": route["distance"],  # meters
         "total_time_seconds": route["time"] / 1000,  # Convert ms to s
         "total_transfers": route.get("transfers", 0),
-        "coordinates": [],
         "legs": [],
     }
 
-    # Extract coordinates
-    if "points" in route:
-        route_data["coordinates"] = route["points"]["coordinates"]
-    elif "snapped_waypoints" in route:
-        route_data["coordinates"] = route["snapped_waypoints"]["coordinates"]
-
-    # Extract legs
+    # Extract legs with their own coordinates
     for leg in route["legs"]:
-        departure_time_str = leg["departure_time"]
+        departure_time_str = leg["departure_time"]  # Fixed typo: was "departure_time"
         arrival_time_str = leg["arrival_time"]
 
         # Convert times to datetime objects
@@ -63,7 +67,14 @@ async def get_public_transport_route(start_point, end_point, departure_time):
             "duration_seconds": duration_seconds,
             "instructions": [],
             "stops": [],
+            "coordinates": [],
         }
+
+        # Extract leg-specific coordinates if available
+        if "points" in leg:
+            leg_info["coordinates"] = leg["points"]["coordinates"]
+        elif "geometry" in leg and "coordinates" in leg["geometry"]:
+            leg_info["coordinates"] = leg["geometry"]["coordinates"]
 
         # Extract instructions
         if "instructions" in leg:
@@ -88,11 +99,3 @@ async def get_public_transport_route(start_point, end_point, departure_time):
         route_data["legs"].append(leg_info)
 
     return route_data
-
-
-# Example usage
-# start_point = "53.3466407, -6.292033"
-# end_point = "53.34717749290408, -6.258690138244106"
-# departure_time = "2025-03-17T17:12:00Z"
-# route_info = get_public_transport_route(start_point, end_point, departure_time)
-# print(route_info)

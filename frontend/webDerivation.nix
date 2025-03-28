@@ -1,32 +1,36 @@
 {
-  pkgs ? import <nixpkgs>,
-  name ? "frontend",
-  version ? "1.0.0",
+  bun2nix,
+  curl,
+  bun,
+  rsync,
+  nodejs,
+  vips,
   ...
 }:
-pkgs.buildNpmPackage {
-  name = name;
-  version = version;
+bun2nix.mkBunDerivation {
+  name = "frontend-web";
+  version = "1.0.0";
 
   src = ./.;
 
-  npmDeps = pkgs.importNpmLock {
-    npmRoot = ./.;
-  };
+  bunNix = ./bun.nix;
 
-  npmConfigHook = pkgs.importNpmLock.npmConfigHook;
+  nativeBuildInputs = [
+    curl
+    bun
+    rsync
+    nodejs
+    vips
+  ];
 
-  dontNpmBuild = true;
-
-  # Produce the expo web build
+  # Expo must be invoked with node only
   buildPhase = ''
-    ${pkgs.bun}/bin/bunx expo export -p web
+    node ./node_modules/.bin/expo export -p web
   '';
 
-  # Install the build files to $out/site
   installPhase = ''
-    mkdir -p $out/site
+    mkdir -p $out/dist
 
-    cp -r dist/* $out/site
+    cp -R ./dist $out
   '';
 }

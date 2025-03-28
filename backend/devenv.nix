@@ -18,6 +18,8 @@ in {
     alejandra
     black
 
+    zsh
+
     python312Packages.pytest
 
     graphhopper
@@ -35,7 +37,7 @@ in {
   scripts = {
     "run-in-backend" = {
       exec = ''
-        cd backend/ &> /dev/null; exec "$@"
+        cd backend/ &> /dev/null; eval "$@"
       '';
       description = "Runs a passed command in the backend directory regardless of the current location";
     };
@@ -76,7 +78,7 @@ in {
     format-backend = {
       enable = true;
       name = "Backend Code Format";
-      entry = ''sh -c "run-in-backend black './src' && git add ."'';
+      entry = ''zsh -c "run-in-backend black './src' && git add ."'';
       pass_filenames = false;
     };
   };
