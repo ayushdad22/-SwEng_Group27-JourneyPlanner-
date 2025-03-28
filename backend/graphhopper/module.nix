@@ -1,6 +1,11 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  gtfs-data,
+  osm-data,
+  ...
+}: let
   graphhopper = pkgs.callPackage ./default.nix {};
-  graphhopper-config = pkgs.callPackage ./config.nix {};
+  graphhopper-config = pkgs.callPackage ./config.nix {inherit gtfs-data osm-data;};
 
   user = "graphhopper";
   group = "graphhopper";

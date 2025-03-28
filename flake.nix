@@ -23,6 +23,8 @@
     self,
     nixpkgs,
     deploy-rs,
+    gtfs-data,
+    osm-data,
     ...
   } @ inputs: let
     url = "ec2-51-20-249-207.eu-north-1.compute.amazonaws.com";
@@ -45,7 +47,7 @@
       ];
 
       specialArgs = {
-        inherit name url bun2nix;
+        inherit name url bun2nix gtfs-data osm-data;
       };
     };
 
