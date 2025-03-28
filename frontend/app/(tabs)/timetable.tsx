@@ -1,10 +1,7 @@
-import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { BoxOfRoutes, Route } from "@/components/timetable/BoxOfRoutes";
 import { TextInput } from "react-native";
 import { Separator } from "tamagui";
-import { StyleSheet } from "react-native";
 import React, { useEffect } from "react";
 import { useState } from "react";
 import { useColorScheme } from "@/hooks/useColorScheme";

@@ -7,15 +7,15 @@ import { Route } from "./BoxOfRoutes";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { ScrollView } from "tamagui";
-import { ActivityIndicator, TouchableOpacity } from "react-native";
+import { TouchableOpacity } from "react-native";
 import { RouteDisplay } from "./RouteDisplay";
-import { IconSymbol } from "../ui/IconSymbol";
-import TimeTable, { addRecent, addToStore, isFav, removeFromStore, toggleFav } from "@/app/(tabs)/timetable";
+import { addRecent, isFav, toggleFav } from "@/app/(tabs)/timetable";
+import { getRoute, Timetable } from "@/tools/RouteAPI";
 
 export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | null, setRouteNo: Function }) {
 
-    // let color = useColorScheme();
-    let color = 'light'
+    let color = useColorScheme();
+    // let color = 'light'
     color = color == 'light' ? 'light' : 'dark';
 
     const [loading, setLoading] = useState(true);
@@ -30,26 +30,23 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
     }, []);
 
     useEffect(() => {
-        getRoute();
+        getAndSetRoute();
     })
 
-    const getRoute = async () => {
+    const getAndSetRoute = async () => {
         if (!loading) return;
         try {
-            const res = await fetch(`http://127.0.0.1:8000/api/routes/${routeNo}?direction_id=${0}&current_time=${(new Date()).toISOString()}`
-            );
-            const r = await res.json();
-            console.log(r)
-            const data = formatResponse(r);
-            setTimetable(data);
+            const route = await getRoute(routeNo as string, 0);
+            if (route instanceof Error) throw Error('Error with api')
+            setTimetable(route);
             setLoading(false);
-            console.log(data)
+            console.log(route)
             const routeObj = {
                 name: routeNo as string,
                 type: 'bus',
-                start: data.source,
-                end: data.destination,
-                id: data.id
+                start: route.source,
+                end: route.destination,
+                id: route.id
             }
             addRecent(routeObj as Route)
 
@@ -162,97 +159,4 @@ const styles = StyleSheet.create({
     }
 })
 
-export type Timetable = {
-    name: string,
-    source: string,
-    destination: string,
-    id: string,
-    trips: Trip[]
-}
-
-export type Trip = {
-    startTime: Date,
-    id: string,
-    stops: Stop[],
-}
-
-export type Stop = {
-    name: string,
-    delay: number,
-    expectedTime: Date,
-    relationship: string,
-    id: string,
-    seq: number,
-    lat: number,
-    long: number
-}
-
-type ApiReturn = {
-    destination: string,
-    direction_id: string,
-    route_id: string,
-    route_long_name: string,
-    trips: {
-        start_time: string,
-        trip_id: string,
-        stops: {
-            arrival_delay: number,
-            arrival_time: string,
-            common_name: string,
-            depature_delay: number,
-            depature_time: string,
-            latitude: number,
-            longitude: number,
-            schedule_relationship: string,
-            stop_id: string,
-            stop_sequence: number
-        }[]
-    }[],
-}
-
-const formatResponse = (data: ApiReturn): Timetable => {
-    try {
-        let ret: Timetable = {} as Timetable;
-        ret.name = data.route_long_name;
-        ret.id = data.route_id;
-        ret.source = data.trips[0].stops[0].common_name;
-        ret.destination = data.trips[0].stops[data.trips[0].stops.length - 1].common_name;
-        ret.trips = data.trips.map(trip => {
-            const stops = trip.stops.map(stop => {
-                const arrivalTime = stop.arrival_time.split(':');
-                const hh = parseInt(arrivalTime[0]);
-                const mm = parseInt(arrivalTime[1]);
-                const ss = parseInt(arrivalTime[2]);
-                const date = new Date();
-                const startTimeObj = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
-                return {
-                    name: stop.common_name,
-                    delay: stop.arrival_delay,
-                    expectedTime: startTimeObj,
-                    relationship: stop.schedule_relationship.toString(),
-                    id: stop.stop_id,
-                    seq: stop.stop_sequence,
-                    lat: stop.latitude,
-                    long: stop.longitude
-                }
-            })
-            const startTime = trip.start_time.split(':');
-            const hh = parseInt(startTime[0]);
-            const mm = parseInt(startTime[1]);
-            const ss = parseInt(startTime[2]);
-            const date = new Date();
-            const startTimeObj = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm, ss)
-
-            return {
-                startTime: startTimeObj,
-                id: trip.trip_id,
-                stops
-            }
-        })
-        return ret;
-    } catch (e) {
-        console.log(e);
-        return {} as Timetable;
-    }
-}
 
