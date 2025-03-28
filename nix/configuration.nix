@@ -4,7 +4,7 @@
   ...
 }: let
   server-port = 8000;
-  backend = import ../backend/derivation.nix {inherit pkgs;};
+  backend = pkgs.callPackage ../backend/default.nix {};
 in {
   nix.settings.experimental-features = ["nix-command" "flakes"];
 

@@ -10,7 +10,7 @@
     nixpkgs,
     deploy-rs,
     ...
-  } @ inputs: let
+  }: let
     url = "ec2-51-20-249-207.eu-north-1.compute.amazonaws.com";
 
     name = "realtime-transport-app";

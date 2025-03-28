@@ -5,7 +5,7 @@
   ...
 }: let
   # site = import ../frontend/webDerivation.nix {inherit pkgs;};
-  pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
+  pythonPackages = pkgs.callPackage ./pythonPackages.nix {};
 
   graphhopper = pkgs.callPackage ./graphhopper/default.nix {};
   graphhopper-config = pkgs.callPackage ./graphhopper/config.nix {
@@ -20,15 +20,13 @@ in {
 
     zsh
 
+    pythonPackages
     python312Packages.pytest
 
     graphhopper
   ];
 
-  env = {
-    PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
-    FRONTEND_SITE_DIR = "../frontend/dist";
-  };
+  env.FRONTEND_SITE_DIR = "../frontend/dist";
 
   # Enable Python language support
   languages.python.enable = true;
@@ -60,7 +58,22 @@ in {
   # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
-    graphhopper.exec = "${graphhopper}/bin/graphhopper server ${graphhopper-config}";
+    graphhopper.exec =
+      # Bash
+      ''
+        run-in-backend ${graphhopper}/bin/graphhopper server ${graphhopper-config}
+
+        # Exit if no errors caught from graphhopper
+        if [ $? -eq 0 ]; then
+            exit 0
+        fi
+
+        echo -e "\nCaught error from graphhopper, clearing cache and trying again!\n"
+
+        run-in-backend rm -rf .graphs
+
+        run-in-backend ${graphhopper}/bin/graphhopper server ${graphhopper-config}
+      '';
   };
 
   # Enable a Redis service (if needed for caching, etc.)
@@ -89,6 +102,6 @@ in {
   '';
 
   outputs = {
-    production = import ./derivation.nix {inherit pkgs;};
+    production = pkgs.callPackage ./default.nix {};
   };
 }

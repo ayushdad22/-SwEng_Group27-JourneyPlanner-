@@ -1,17 +1,18 @@
 {pkgs, ...} @ inputs: let
   bun2nix = inputs.bun2nix.defaultPackage.${pkgs.system};
 
-  bunWrapper = with pkgs; runCommandLocal "bun-wrapped" {
-    nativeBuildInputs = [
-      makeWrapper
-    ];
-  } ''
-    makeWrapper ${bun}/bin/bun $out/bin/bun \
-      --prefix PATH : ${lib.makeBinPath [ nodejs ]}
+  bunWrapper = with pkgs;
+    runCommandLocal "bun-wrapped" {
+      nativeBuildInputs = [
+        makeWrapper
+      ];
+    } ''
+      makeWrapper ${bun}/bin/bun $out/bin/bun \
+        --prefix PATH : ${lib.makeBinPath [nodejs]}
 
-    makeWrapper ${bun}/bin/bunx $out/bin/bunx \
-      --prefix PATH : ${lib.makeBinPath [ nodejs ]}
-  '';
+      makeWrapper ${bun}/bin/bunx $out/bin/bunx \
+        --prefix PATH : ${lib.makeBinPath [nodejs]}
+    '';
 
   # Install node packages
   nodePackages = with pkgs.nodePackages; [

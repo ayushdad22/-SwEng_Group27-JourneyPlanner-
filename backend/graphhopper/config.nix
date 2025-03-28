@@ -10,7 +10,7 @@
   graphhopper = {
     "datareader.file" = osm-data;
     "gtfs.file" = gtfs-data;
-    
+
     profiles = [
       {
         name = "foot";
@@ -23,7 +23,7 @@
     ];
 
     "graph.location" = ".graphs/dublin";
-    "graph.dataaccess.default_type" = "MMAP"; 
+    "graph.dataaccess.default_type" = "MMAP";
     "import.osm.ignored_highways" = ["motorway" "trunk"];
     "graph.encoded_values" = "foot_access, foot_average_speed, foot_priority, foot_road_access, hike_rating, mtb_rating, country, road_class, road_access, max_weight, max_width, max_height, bus_access, car_average_speed";
   };

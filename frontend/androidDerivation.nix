@@ -25,7 +25,7 @@ bun2nix.mkBunDerivation {
     rsync
     vips
     openjdk17_headless
-    android-tools 
+    android-tools
     gradle
   ];
 
@@ -33,7 +33,7 @@ bun2nix.mkBunDerivation {
   buildPhase = ''
     HOME_GRADLE_TMP="$(mktemp -d)"
     export GRADLE_USER_HOME="$HOME_GRADLE_TMP"
-  
+
     export ANDROID_SDK_ROOT="${android-pkgs.androidRootSdk}"
     export ANDROID_NDK_ROOT="${android-pkgs.androidRootNdk}"
 
