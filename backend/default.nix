@@ -1,6 +1,7 @@
 {
   callPackage,
-  site ? callPackage ../frontend/webDerivation.nix {},
+  bun2nix,
+  site ? callPackage ../frontend/webDerivation.nix {inherit bun2nix;},
   name ? "backend",
   version ? "1.0.0",
   stdenv,

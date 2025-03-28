@@ -58,22 +58,7 @@ in {
   # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
-    graphhopper.exec =
-      # Bash
-      ''
-        run-in-backend ${graphhopper}/bin/graphhopper server ${graphhopper-config}
-
-        # Exit if no errors caught from graphhopper
-        if [ $? -eq 0 ]; then
-            exit 0
-        fi
-
-        echo -e "\nCaught error from graphhopper, clearing cache and trying again!\n"
-
-        run-in-backend rm -rf .graphs
-
-        run-in-backend ${graphhopper}/bin/graphhopper server ${graphhopper-config}
-      '';
+    graphhopper.exec = "run-in-backend ${graphhopper}/bin/graphhopper server ${graphhopper-config}";
   };
 
   # Enable a Redis service (if needed for caching, etc.)
