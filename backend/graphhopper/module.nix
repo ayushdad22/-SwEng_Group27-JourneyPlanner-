@@ -17,7 +17,7 @@ in {
   };
   users.groups.${group} = {};
 
-  systemd.targets.${name} = {
+  systemd.targets.${user} = {
     description = "GraphHopper Service Ready";
     wantedBy = ["multi-user.target"];
   };
@@ -27,14 +27,14 @@ in {
     enable = true;
     description = "GraphHopper Routing Engine";
     after = ["network.target"];
-    wantedBy = ["${name}.target"];
+    wantedBy = ["${user}.target"];
 
     serviceConfig = {
       ExecStart = "${graphhopper}/bin/graphhopper server ${graphhopper-config}";
 
       # Give graphhopper it's own system user directory
       WorkingDirectory = home;
-      StateDirectory = name;
+      StateDirectory = user;
       User = user;
       Group = group;
 

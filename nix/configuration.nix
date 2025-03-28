@@ -1,11 +1,16 @@
 {
   pkgs,
   name,
+  bun2nix,
   ...
 }: let
   server-port = 8000;
-  backend = pkgs.callPackage ../backend/default.nix {};
+  backend = pkgs.callPackage ../backend/default.nix {inherit bun2nix;};
 in {
+  imports = [
+    ../backend/graphhopper/module.nix
+  ];
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # Security settings
@@ -42,6 +47,7 @@ in {
       WorkingDirectory = "${backend}/bin";
       Restart = "on-failure";
     };
+    after = ["graphhopper.target"];
     wantedBy = ["default.target"];
   };
 
