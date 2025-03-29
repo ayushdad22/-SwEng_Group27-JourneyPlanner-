@@ -11,7 +11,6 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  console.log(colorScheme)
 
   return (
     <Tabs

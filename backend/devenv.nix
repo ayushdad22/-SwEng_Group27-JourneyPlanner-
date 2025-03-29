@@ -5,7 +5,7 @@
   ...
 }: let
   # site = import ../frontend/webDerivation.nix {inherit pkgs;};
-  pythonPackages = import ./pythonPackages.nix {inherit pkgs;};
+  pythonPackages = pkgs.callPackage ./pythonPackages.nix {};
 
   graphhopper = pkgs.callPackage ./graphhopper/default.nix {};
   graphhopper-config = pkgs.callPackage ./graphhopper/config.nix {
@@ -18,15 +18,15 @@ in {
     alejandra
     black
 
+    zsh
+
+    pythonPackages
     python312Packages.pytest
 
     graphhopper
   ];
 
-  env = {
-    PYTHONPATH = "${pythonPackages}/${pythonPackages.sitePackages}";
-    FRONTEND_SITE_DIR = "../frontend/dist";
-  };
+  env.FRONTEND_SITE_DIR = "../frontend/dist";
 
   # Enable Python language support
   languages.python.enable = true;
@@ -35,7 +35,7 @@ in {
   scripts = {
     "run-in-backend" = {
       exec = ''
-        cd backend/ &> /dev/null; exec "$@"
+        cd backend/ &> /dev/null; eval "$@"
       '';
       description = "Runs a passed command in the backend directory regardless of the current location";
     };
@@ -58,7 +58,7 @@ in {
   # Define a process to run the backend server
   processes = {
     backend.exec = "run-in-backend ${pkgs.fastapi-cli}/bin/fastapi dev src/main.py";
-    graphhopper.exec = "${graphhopper}/bin/graphhopper server ${graphhopper-config}";
+    graphhopper.exec = "run-in-backend ${graphhopper}/bin/graphhopper server ${graphhopper-config}";
   };
 
   # Enable a Redis service (if needed for caching, etc.)
@@ -76,7 +76,7 @@ in {
     format-backend = {
       enable = true;
       name = "Backend Code Format";
-      entry = ''sh -c "run-in-backend black './src' && git add ."'';
+      entry = ''zsh -c "run-in-backend black './src' && git add ."'';
       pass_filenames = false;
     };
   };
@@ -87,6 +87,6 @@ in {
   '';
 
   outputs = {
-    production = import ./derivation.nix {inherit pkgs;};
+    production = pkgs.callPackage ./default.nix {};
   };
 }
