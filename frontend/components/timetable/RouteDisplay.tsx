@@ -1,8 +1,8 @@
 import { ThemedView } from "../ThemedView";
 import React from "react";
 import { ThemedText } from "../ThemedText";
-import { Stop, Timetable, Trip } from "./TimetableDisplay";
 import { Circle, View, SizableText, Text } from "tamagui";
+import { Stop, Trip } from "@/tools/RouteAPI";
 
 export function RouteDisplay({ trip }: { trip: Trip }) {
     if (!trip) return <ThemedText>No route selected</ThemedText>

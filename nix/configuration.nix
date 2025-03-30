@@ -1,12 +1,23 @@
 {
   pkgs,
   name,
+  bun2nix,
   ...
 }: let
   server-port = 8000;
-  backend = import ../backend/derivation.nix {inherit pkgs;};
+  backend = pkgs.callPackage ../backend/default.nix {inherit bun2nix;};
 in {
+  imports = [
+    ../backend/graphhopper/module.nix
+  ];
+
+  # Enable useful nix features
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  # Useful tools on the machine itself
+  environment.systemPackages = with pkgs; [
+    neovim
+  ];
 
   # Security settings
   services.fail2ban.enable = true;
@@ -42,6 +53,7 @@ in {
       WorkingDirectory = "${backend}/bin";
       Restart = "on-failure";
     };
+    after = ["graphhopper.target"];
     wantedBy = ["default.target"];
   };
 
