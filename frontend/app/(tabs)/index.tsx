@@ -100,17 +100,7 @@ export default function HomeScreen() {
             Hriday Sanghvi
           </ThemedText>
         </Collapsible>
-      </ThemedView>
-      <ThemedText>
-                      
-      </ThemedText>
-      <ThemedView>
-        <Image 
-          source={require("@/assets/images/AmazonLogo.png")} 
-          style={styles.amazonImage} 
-        />
-      </ThemedView>
-
+      </ThemedView>      
     </ParallaxScrollView>
   );
 }
@@ -151,12 +141,5 @@ const styles = StyleSheet.create({
     width: 60, 
     height: 60, 
     resizeMode: 'contain', 
-  },
-  amazonImage: {
-    height: 100, 
-    width: 80, 
-    position: "relative",
-    bottom: 0,
-    left: "35%", 
   },
 });
