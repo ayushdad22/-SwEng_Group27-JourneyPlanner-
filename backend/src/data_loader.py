@@ -2,6 +2,7 @@ import csv
 import os
 import sqlite3
 import hashlib
+import logging
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "new_transport_data.db")
 _db = sqlite3.connect(DB_PATH)
@@ -12,11 +13,12 @@ trip_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "trips.cs
 static_file_path = os.path.join(
     os.path.dirname(__file__), "..", "data", "stop_times.txt"
 )
-db_file_path = os.path.join(
-    os.path.dirname(__file__), "..", "data", "stop_times(Dublin_Bus).db"
-)
+
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 # Given an ATCO code, finds a stop's name.
@@ -51,7 +53,7 @@ async def get_route_info(route_id):
 
 
 # Returns a dict of the route_id and long name corresponding to given route number
-async def get_route_info(route_short_name: str) -> dict:
+async def get_route_info(route_short_name: str, direction_id: str) -> dict:
     cursor = _db.cursor()
 
     # Query the routes table for the given route_short_name
@@ -66,13 +68,32 @@ async def get_route_info(route_short_name: str) -> dict:
     result = cursor.fetchone()
 
     if result:
-        return {
-            "route_id": result[0],
-            "route_long_name": result[1],
-        }
-    else:
-        # Return None if no matching route is found
-        return None
+        route_id, route_long_name = result
+
+        cursor.execute(
+            """
+            SELECT trip_headsign
+            FROM trips
+            WHERE route_id = ? AND direction_id = ?
+            LIMIT 1
+            """,
+            (route_id, direction_id),
+        )
+
+        trip_headsign_result = cursor.fetchone()
+
+        if trip_headsign_result:
+            trip_headsign = trip_headsign_result[0]
+
+            # Use the trip_headsign as the route_long_name for the specified direction
+            return {
+                "route_id": route_id,
+                "route_long_name": route_long_name,
+                "destination": trip_headsign,
+            }
+
+    # Return None if no matching route is found
+    return None
 
 
 # Returns a dict of stop atco codes and their corresponding map locations
@@ -260,6 +281,7 @@ def process_trips_to_db():
             direction_id TEXT,
             block_id TEXT,
             shape_id TEXT
+            direction TEXT
         );
         """
     )
@@ -283,8 +305,8 @@ def process_trips_to_db():
                 # Insert data into the table
                 cursor.execute(
                     """
-                    INSERT INTO trips (route_id, service_id, trip_id, trip_headsign, trip_short_name, direction_id, block_id, shape_id)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    INSERT INTO trips (route_id, service_id, trip_id, trip_headsign, trip_short_name, direction_id, block_id, shape_id, direction)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         route_id,
@@ -295,8 +317,57 @@ def process_trips_to_db():
                         direction_id,
                         block_id,
                         shape_id,
+                        None,
                     ),
                 )
         # Commit the transaction
         _db.commit()
         print("trips.csv data successfully inserted into the database.")
+
+
+def config_db(_db):
+    cursor = _db.cursor()
+    cursor.execute("PRAGMA journal_mode = WAL;")
+    cursor.execute("PRAGMA cache_size = 10000;") 
+    cursor.execute("PRAGMA temp_store = MEMORY;")
+    cursor.execute("ANALYZE;")
+    
+
+# TODO: Fix functionality
+def calculate_direction():
+    cursor = _db.cursor()
+    # Fetch all trips
+    cursor.execute("SELECT trip_id FROM trips")
+    trips = cursor.fetchall()
+
+    for trip in trips:
+        trip_id = trip[0]
+        logger.debug(trip_id)
+        # Fetch the first and last stops for the trip
+        cursor.execute(
+            """
+            SELECT st.stop_id, sd.latitude, st.stop_sequence
+            FROM stop_times st
+            JOIN stop_details sd ON st.stop_id = sd.stop_id
+            WHERE st.trip_id = ?
+            ORDER BY st.stop_sequence ASC;
+            """,
+            (trip_id,),
+        )
+        stops = cursor.fetchall()
+
+        if not stops or len(stops) < 2:
+            continue  # Skip if no stops or only one stop
+
+        first_stop, last_stop = stops[0], stops[-1]
+        logger.debug(first_stop, last_stop)
+        direction = "south" if first_stop[1] > last_stop[1] else "north"
+
+        # Update the trip with the direction
+        cursor.execute(
+            "UPDATE trip SET direction = ? WHERE trip_id = ?",
+            (direction, trip_id),
+        )
+
+    # Commit the changes
+    _db.commit()
