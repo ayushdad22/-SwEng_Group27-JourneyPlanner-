@@ -436,7 +436,7 @@ async def find_path(start_point: str, end_point: str, departure_time: str):
 
     Find the optimal route between two points (walking, transfers etc) using Graphhopper
     """
-    return await get_public_transport_route(start_point, end_point, departure_time)
+    return await get_public_transport_route(start_point, end_point, departure_time, _db)
 
 
 # Endpoint which reinitialises tables in database incase of updated information
