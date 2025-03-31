@@ -1,6 +1,6 @@
 import { ThemedView } from "@/components/ThemedView";
 import { BoxOfRoutes, Route } from "@/components/timetable/BoxOfRoutes";
-import { TextInput } from "react-native";
+import { TextInput, TouchableOpacity } from "react-native";
 import { Separator } from "tamagui";
 import React, { useEffect } from "react";
 import { useState } from "react";
@@ -8,7 +8,21 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 import { TimetableDisplay } from "@/components/timetable/TimetableDisplay";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { routesData } from '@/assets/routes';
+import Fuse from 'fuse.js';
+import { ThemedText } from "@/components/ThemedText";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { StyleSheet } from "react-native";
+const fuseOptions = {
+    threshold: 0.3,
+    limit: 5,
+    keys: [
+        "route",
+        "title"
+    ]
+};
 
+const fuse = new Fuse(routesData, fuseOptions);
 
 export default function TimeTable() {
     const [routeNo, setRouteNo] = useState<null | string>(null);
@@ -16,10 +30,10 @@ export default function TimeTable() {
     const [favourites, setFavourites] = useState<Route[]>([]);
     const [recents, setRecents] = useState<Route[]>([]);
     const [update, setUpdate] = useState(false);
+    const [searchResults, setSearchResults] = useState<searchResult[]>([]);
 
     let color = useColorScheme();
     color = color == 'light' ? 'light' : 'dark';
-
     useEffect(() => {
         (async () => {
             setUpdate(true);
@@ -33,6 +47,7 @@ export default function TimeTable() {
             // const res = await fetch('http://127.0.0.1:8000/api/routes/' + search)
             setRouteNo(search);
             setSearch('');
+            setSearchResults([]);
         } catch (e) {
             console.error(e);
             alert("Unable to fetch route data");
@@ -41,9 +56,11 @@ export default function TimeTable() {
     }
     if (search !== '') makeSearch();
 
-
-
-
+    const fuzzySearch = (search: string) => {
+        const results = fuse.search(search, fuseOptions)
+        const routes = results.map(r => { return { name: r.item.title, id: r.item.route } })
+        setSearchResults(routes);
+    }
 
     return (
 
@@ -55,22 +72,64 @@ export default function TimeTable() {
                     <ThemedView className="flex-col p-2">
                         <ThemedView className="flex">
                             <ThemedView className="flex-row gap-2">
-                                <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={(event) => { setSearch(event.nativeEvent.text) }}></TextInput>
+                                <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={(event) => { setSearch(event.nativeEvent.text) }} onChangeText={(event) => { fuzzySearch(event) }}></TextInput>
                             </ThemedView>
                             <Separator className='mt-2' />
                         </ThemedView>
-                        <ThemedView style={{ gap: 2 }}>
-                            <BoxOfRoutes setRouteNo={setRouteNo} routes={favourites} title={'Favourites'} update={update} setUpdate={setUpdate}></BoxOfRoutes>
-                            <BoxOfRoutes setRouteNo={setRouteNo} routes={recents} title={'Recents'} update={update} setUpdate={setUpdate} hideFavourites={true}></BoxOfRoutes>
-                        </ThemedView>
+                        {searchResults.length > 0 ?
+                            <ThemedView>
+                                {searchResults.map((route, i) => {
+                                    return (
+                                        <ThemedView style={styles.routeWrapper} key={i}>
+                                            <TouchableOpacity onPress={() => { setRouteNo(route.name) }} style={styles.routeName}
+                                            >
+                                                <ThemedText style={styles.title}>{route.name}</ThemedText>
+                                                <Separator vertical={true}></Separator>
+                                                <ThemedText>{route.id}</ThemedText>
+                                                <MaterialCommunityIcons style={{ marginTop: 10 }} name="arrow-right" size={18} color={color} />
+                                            </TouchableOpacity>
+                                        </ThemedView>
+                                    )
+                                })}
+                            </ThemedView> :
+                            <ThemedView style={{ gap: 2 }}>
+                                <BoxOfRoutes setRouteNo={setRouteNo} routes={favourites} title={'Favourites'} update={update} setUpdate={setUpdate}></BoxOfRoutes>
+                                <BoxOfRoutes setRouteNo={setRouteNo} routes={recents} title={'Recents'} update={update} setUpdate={setUpdate} hideFavourites={true}></BoxOfRoutes>
+                            </ThemedView>
+                        }
+
                     </ThemedView >
 
                 }
             </>
-        </SafeAreaView>
+        </SafeAreaView >
     );
 }
 
+
+const styles = StyleSheet.create({
+    routeWrapper: {
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    routeName: {
+        flexGrow: 1,
+        flex: 1,
+        flexDirection: 'row',
+        padding: 10,
+        gap: 10,
+    },
+    favourite: {
+        flexGrow: 0
+    },
+    title: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        minWidth: 90
+    }
+})
 
 export const addToStore = async (route: Route, storeName: string) => {
     try {
@@ -144,4 +203,9 @@ export const toggleFav = async (route: Route) => {
         addToStore(route, 'favourites');
         return true;
     }
+}
+
+type searchResult = {
+    name: string,
+    id: string
 }
