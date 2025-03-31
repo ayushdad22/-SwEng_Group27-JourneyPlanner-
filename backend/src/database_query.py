@@ -1,6 +1,7 @@
 import sqlite3
 from collections import defaultdict
- 
+
+
 def get_previous_trip(_db, route_id, direction_id, current_seconds):
     cursor = _db.cursor()
     try:
@@ -14,12 +15,13 @@ def get_previous_trip(_db, route_id, direction_id, current_seconds):
             GROUP BY start_time
             ORDER BY start_time 
             """,
-            (route_id, direction_id, current_seconds)
+            (route_id, direction_id, current_seconds),
         )
         return cursor.fetchall()
     finally:
         cursor.close()
-    
+
+
 def get_next_trips(_db, route_id, direction_id, current_seconds):
     cursor = _db.cursor()
     try:
@@ -33,74 +35,93 @@ def get_next_trips(_db, route_id, direction_id, current_seconds):
             GROUP BY start_time  
             ORDER BY start_time
             """,
-            (route_id, direction_id, current_seconds)
+            (route_id, direction_id, current_seconds),
         )
         return cursor.fetchall()
     finally:
         cursor.close()
 
+
 def fetch_stop_details(_db, trip_ids):
     cursor = _db.cursor()
     try:
-       cursor.execute(
-           f"""
+        cursor.execute(
+            f"""
            SELECT sd.stop_id, sd.common_name, sd.latitude, sd.longitude,
                   st.arrival_time, st.departure_time, st.stop_sequence, t.trip_id
            FROM stop_details sd
            JOIN stop_times st ON sd.stop_id = st.stop_id
            JOIN trips t ON st.trip_id = t.trip_id
-           WHERE t.trip_id IN ({','.join(['?'] * len(trip_ids))})
+           WHERE t.trip_id IN ({",".join(["?"] * len(trip_ids))})
            ORDER BY t.trip_id, st.stop_sequence
-           """, trip_ids
-       )
+           """,
+            trip_ids,
+        )
 
-       stop_details = {}
-       stop_times = defaultdict(list)
-       for row in cursor.fetchall():
-           stop_id, common_name, latitude, longitude, arrival_time, departure_time, stop_sequence, trip_id = row
-           if stop_id not in stop_details:
-               stop_details[stop_id] = {"common_name": common_name, "latitude": latitude, "longitude": longitude}
-           stop_times[trip_id].append({
-               "stop_id": stop_id,
-               "arrival_time": arrival_time,
-               "departure_time": departure_time,
-               "stop_sequence": stop_sequence,
-           })
-      
-       return stop_details, stop_times
+        stop_details = {}
+        stop_times = defaultdict(list)
+        for row in cursor.fetchall():
+            (
+                stop_id,
+                common_name,
+                latitude,
+                longitude,
+                arrival_time,
+                departure_time,
+                stop_sequence,
+                trip_id,
+            ) = row
+            if stop_id not in stop_details:
+                stop_details[stop_id] = {
+                    "common_name": common_name,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                }
+            stop_times[trip_id].append(
+                {
+                    "stop_id": stop_id,
+                    "arrival_time": arrival_time,
+                    "departure_time": departure_time,
+                    "stop_sequence": stop_sequence,
+                }
+            )
+
+        return stop_details, stop_times
     finally:
-       cursor.close()
+        cursor.close()
+
 
 def route_start_times(_db, route_id, direction_id, route_short_name):
     cursor = _db.cursor()
     try:
-       cursor.execute(
-           """
+        cursor.execute(
+            """
            SELECT DISTINCT start_time
            FROM trips
            WHERE route_id = ? AND direction_id = ?
            GROUP BY start_time
            ORDER BY start_time
            """,
-           (route_id, direction_id),
-       )
-       # Convert seconds to HH:MM:SS format
-       start_times = []
-       for row in cursor.fetchall():
-          seconds = row[0]
-          hours = seconds // 3600
-          minutes = (seconds % 3600) // 60
-          seconds = seconds % 60
-          start_times.append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
-            
-       return {
-           "route_short_name": route_short_name,
-           "direction_id": direction_id,
-           "start_times": start_times
-       }  
+            (route_id, direction_id),
+        )
+        # Convert seconds to HH:MM:SS format
+        start_times = []
+        for row in cursor.fetchall():
+            seconds = row[0]
+            hours = seconds // 3600
+            minutes = (seconds % 3600) // 60
+            seconds = seconds % 60
+            start_times.append(f"{hours:02d}:{minutes:02d}:{seconds:02d}")
+
+        return {
+            "route_short_name": route_short_name,
+            "direction_id": direction_id,
+            "start_times": start_times,
+        }
     finally:
         cursor.close
-       
+
+
 def get_next_trips_for_stop(_db, stop_id, current_seconds):
     cursor = _db.cursor()
     try:
@@ -121,8 +142,3 @@ def get_next_trips_for_stop(_db, stop_id, current_seconds):
         return cursor.fetchall()
     finally:
         cursor.close()
-
-
-
-
- 

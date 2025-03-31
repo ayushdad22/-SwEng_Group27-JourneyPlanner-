@@ -9991,6 +9991,16 @@
         hash = "sha256-cEQCZRsCoUVPF9RF/H3XFu/CgtBZQHEm1Y7zCkfoB6o=";
       };
     };
+    "fuse.js" = {
+      out_path = "fuse.js";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "fuse.js@7.1.0";
+        url = "https://registry.npmjs.org/fuse.js/-/fuse.js-7.1.0.tgz";
+        hash = "sha256-hjJl5JpBB4FfqA0uoYRLbOvT2n3YN1lKZgLhEgTEwiQ=";
+      };
+    };
     "gensync" = {
       out_path = "gensync";
       binaries = {

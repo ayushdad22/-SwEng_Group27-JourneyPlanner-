@@ -8,7 +8,7 @@
 
     # GTFS source for graphhopper
     gtfs-data = {
-      url = "file+https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip";
+      url = "file+https://0x0.st/82qg.zip";
       flake = false;
     };
 
