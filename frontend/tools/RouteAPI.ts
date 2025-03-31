@@ -3,7 +3,6 @@ export const getRoute = async (routeNo: string, direction: number, time?: Date):
     const res = await fetch(`http://127.0.0.1:8000/api/routes/${routeNo}?direction_id=${direction}&current_time=${time.toISOString()}`
     );
     const r = await res.json();
-    console.log(r)
     try {
         const data = formatResponse(r);
         return data;
