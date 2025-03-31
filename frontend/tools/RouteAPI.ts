@@ -3,8 +3,15 @@ export const getRoute = async (routeNo: string, direction: number, time?: Date):
     const res = await fetch(`http://127.0.0.1:8000/api/routes/${routeNo}?direction_id=${direction}&current_time=${time.toISOString()}`
     );
     const r = await res.json();
-    const data = formatResponse(r);
-    return data;
+    console.log(r)
+    try {
+        const data = formatResponse(r);
+        return data;
+    } catch (e) {
+        console.log(e);
+        console.log(r);
+        return new Error('Couldn\'t get route')
+    }
 }
 
 const formatResponse = (data: ApiReturn): Timetable | Error => {
@@ -48,7 +55,8 @@ const formatResponse = (data: ApiReturn): Timetable | Error => {
         })
         return ret;
     } catch (e) {
-        console.log(e);
+        console.log(data)
+        // console.log(e);
         return new Error('Error with api');
     }
 }

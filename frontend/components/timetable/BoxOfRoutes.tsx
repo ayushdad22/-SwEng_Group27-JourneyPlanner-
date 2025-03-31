@@ -35,12 +35,12 @@ export function BoxOfRoutes({ routes, title, setRouteNo: setRouteNo, update, set
           <TouchableOpacity style={styles.routeName} onPress={() => setRouteNo(route.name)}>
             <ThemedText style={styles.title}>{route.name}</ThemedText>
             <Separator vertical={true}></Separator>
-            <ThemedText>{route.start}<MaterialCommunityIcons style={{ marginTop: 10 }} name="arrow-right-thin" size={18} color={color}/>
+            <ThemedText>{route.start}<MaterialCommunityIcons style={{ marginTop: 10 }} name="arrow-right-thin" size={18} color={color} />
               {route.end}
             </ThemedText>
           </TouchableOpacity>
           <TouchableOpacity style={styles.favourite} onPress={() => { toggleFav(route); setUpdate(!update) }}>
-            <ThemedText><MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={color}/></ThemedText>
+            <ThemedText><MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={color} /></ThemedText>
           </TouchableOpacity>
         </View>
       </View>
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    minWidth: 50
+    minWidth: 90
   }
 })
 
