@@ -191,63 +191,102 @@ async def clear_recent_routes():
 
 
 @api.get("/stops/{stop_id}")
-async def get_stop(stop_id: str) -> StopInfo:
+async def get_stop(stop_code: str, current_time: str):
     """
     # Stop Data Endpoint
 
     Endpoint that accepts a stopID as input and returns all journeys scheduled for that stop in the form of `StopInfo`.
     """
+    stime = time.time()
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
-
-    # Connect to the database to fetch direction values
-    db_conn = sqlite3.connect(DB_PATH)
-    cursor = db_conn.cursor()
-
-    # Fetch all trip_ids from the trip updates
-    trip_ids = [
-        entity.trip_update.trip.trip_id
-        for entity in trips.entity
-        if entity.HasField("trip_update")
-    ]
-
-    # Fetch directions for all trip_ids in a single query
-    cursor.execute(
-        "SELECT trip_id, direction FROM trips WHERE trip_id IN ({})".format(
-            ",".join("?" * len(trip_ids))
-        ),
-        trip_ids,
-    )
-    direction_map = dict(cursor.fetchall())
-
-    # Filter trip updates which match stop_id and bind them to our `StopUpdate` class
-    stop_updates = []
+    
+    stop_id = await plate_to_atco(stop_code)
+    
+    if stop_id is None:
+        return {"error": "Invalid stop ID. Please check the input."}
+    
+    # Convert inputted time from ISO 8601 to seconds
+    try:
+        now = datetime.fromisoformat(current_time.rstrip("Z")).replace(tzinfo=timezone.utc)
+        current_seconds = now.hour * 3600 + now.minute * 60 + now.second
+    except ValueError:
+        return {"error": "Invalid time format. Use ISO 8601 format with 'Z' (ex, YYYY-MM-DDTHH:MM:SSZ)"}
+    
+    # Get trips passing through stop (-7200 to allow for checking late arrivals)
+    results = get_next_trips_for_stop(_db, stop_id, current_seconds - 7200)
+    
+    trip_ids = [row[0] for row in results]
+    if not trip_ids:
+        return {"error": "No trips found for the given stop and time."}
+    
+    # Pre-process real-time updates - create a lookup dictionary for quick access
+    realtime_updates = {}
     for entity in trips.entity:
-        if not entity.HasField("trip_update"):
+        if entity.HasField("trip_update"):
+            trip_id = entity.trip_update.trip.trip_id
+            if trip_id in trip_ids:
+                stop_updates = {}
+                for stu in entity.trip_update.stop_time_update:
+                    stop_updates[stu.stop_id] = {
+                        "arrival_delay": stu.arrival.delay if stu.HasField("arrival") else 0,
+                        "departure_delay": stu.departure.delay if stu.HasField("departure") else 0,
+                        "schedule_relationship": stu.schedule_relationship,
+                    }
+                realtime_updates[trip_id] = {
+                    "trip_update": entity.trip_update,
+                    "stop_updates": stop_updates
+                }
+
+    # Prepare stop data
+    stops_data = []
+    seen_times = set()
+    for trip_id, route_id, route_short_name, route_long_name, direction_id, stop_id, arrival_time in results:
+
+        # Convert HH:MM:SS to seconds
+        try:
+            hh, mm, ss = map(int, arrival_time.split(":"))
+            arrival_seconds = hh * 3600 + mm * 60 + ss
+        except ValueError:
+            print(f"Invalid time format: {arrival_time}")
+            continue  # Skip invalid rows
+
+        # Check real-time updates
+        delay = 0
+        stop_id_str = str(stop_id)  # Ensure consistent format
+        if trip_id in realtime_updates:
+            stop_updates = realtime_updates[trip_id].get("stop_updates", {})
+            if stop_id_str in stop_updates:
+                delay = stop_updates[stop_id_str].get("arrival_delay", 0)
+
+        # Adjust arrival time
+        updated_arrival_seconds = arrival_seconds + delay
+    
+        # Skip trips if they have already arrived
+        if updated_arrival_seconds <= current_seconds:
             continue
+        
+        # Skip duplicate trips 
+        if updated_arrival_seconds in seen_times:
+            continue
+        
+        seen_times.add(updated_arrival_seconds)
+        
+        updated_arrival_time = f"{updated_arrival_seconds // 3600:02d}:{(updated_arrival_seconds % 3600) // 60:02d}:{updated_arrival_seconds % 60:02d}"
 
-        trip_update = entity.trip_update
-        trip_id = trip_update.trip.trip_id
-
-        # Get direction from the map
-        direction = direction_map.get(trip_id, "unknown")
-
-        for stop_time_update in trip_update.stop_time_update:
-            if stop_time_update.stop_id == stop_id:
-                stop_updates.append(
-                    StopUpdate(
-                        trip_id=trip_id,
-                        route_id=trip_update.trip.route_id,
-                        start_time=trip_update.trip.start_time,
-                        arrival_delay=stop_time_update.arrival.delay,
-                        departure_delay=stop_time_update.departure.delay,
-                        schedule_relationship=stop_time_update.schedule_relationship,
-                        direction=direction,  # Include direction
-                    )
-                )
-
-    return StopInfo(stop_id=stop_id, updates=stop_updates)
-
+        stops_data.append({
+            "trip_id": trip_id,
+            "route_id": route_id,
+            "route_short_name": route_short_name,
+            "route_long_name": route_long_name,
+            "direction_id": direction_id,
+            "scheduled_arrival_time": arrival_time,
+            "updated_arrival_time": updated_arrival_time,
+            "delay_seconds": delay
+        })
+        
+    logger.info(time.time() - stime)
+    return {"stop_id": stop_id, "stop_code": stop_code, "routes": stops_data}
 
 # Endpoint that accepts route_short_name as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_short_name}")

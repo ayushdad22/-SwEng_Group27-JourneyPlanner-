@@ -101,6 +101,28 @@ def route_start_times(_db, route_id, direction_id, route_short_name):
     finally:
         cursor.close
        
+def get_next_trips_for_stop(_db, stop_id, current_seconds):
+    cursor = _db.cursor()
+    try:
+        cursor.execute(
+            """
+            SELECT DISTINCT t.trip_id, t.route_id, r.route_short_name, r.route_long_name, t.direction_id, st.stop_id, st.arrival_time
+            FROM trips t
+            JOIN stop_times st ON t.trip_id = st.trip_id
+            JOIN routes r ON t.route_id = r.route_id
+            WHERE st.stop_id = ?
+              AND (CAST(SUBSTR(st.arrival_time, 1, 2) AS INTEGER) * 3600 +
+                   CAST(SUBSTR(st.arrival_time, 4, 2) AS INTEGER) * 60 +
+                   CAST(SUBSTR(st.arrival_time, 7, 2) AS INTEGER)) >= ?
+            ORDER BY st.arrival_time;
+            """,
+            (stop_id, current_seconds),
+        )
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+
+
 
 
  
