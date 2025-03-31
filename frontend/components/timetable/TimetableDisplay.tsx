@@ -11,16 +11,16 @@ import { TouchableOpacity } from "react-native";
 import { RouteDisplay } from "./RouteDisplay";
 import { addRecent, isFav, toggleFav } from "@/app/(tabs)/timetable";
 import { getRoute, Timetable } from "@/tools/RouteAPI";
+import DateTimePicker from '@react-native-community/datetimepicker';
 
-export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | null, setRouteNo: Function }) {
+export function TimetableDisplay({ routeNo, setRouteNo, dir }: { routeNo: string | null, setRouteNo: Function, dir?: number }) {
 
     let color = useColorScheme();
-    // let color = 'light'
     color = color == 'light' ? 'light' : 'dark';
 
-    const [loading, setLoading] = useState(true);
     const [timetable, setTimetable] = useState<Timetable>({} as Timetable);
-    const [index, setIndex] = useState(0)
+    const [index, setIndex] = useState(0);
+    const [direction, setDirection] = useState(dir ? dir : 0);
     const [fav, setFav] = useState(false);
 
     useEffect(() => {
@@ -30,31 +30,30 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
     }, []);
 
     useEffect(() => {
-        getAndSetRoute();
-    })
+        (async () => {
+            await getAndSetRoute();
+        })();
+    }, [direction])
 
     const getAndSetRoute = async () => {
-        if (!loading) return;
         try {
-            const route = await getRoute(routeNo as string, 0);
-            if (route instanceof Error) throw Error('Error with api')
-            setTimetable(route);
-            setLoading(false);
-            console.log(route)
+            const timetable = await getRoute(routeNo as string, direction);
+            console.log('we do a little re rendering')
+            if (timetable instanceof Error) throw Error('Error with api')
+            setTimetable(timetable);
+            console.log(timetable)
+            setIndex(findClosest(timetable, new Date()));
             const routeObj = {
                 name: routeNo as string,
                 type: 'bus',
-                start: route.source,
-                end: route.destination,
-                id: route.id
+                start: timetable.source,
+                end: timetable.destination,
+                id: timetable.id
             }
             addRecent(routeObj as Route)
-
-
         } catch (e) {
             console.log(e);
             setRouteNo(null);
-            setLoading(false);
         }
     }
 
@@ -71,9 +70,12 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
         setFav(await toggleFav(routeObj))
     }
 
+
+
     return (
         <ThemedView style={{ flex: 1, height: '100%', paddingHorizontal: 10, paddingTop: 10, flexDirection: 'column', gap: 10 }}>
             <ThemedView style={styles.topBar}>
+                <ThemedText>test</ThemedText>
                 <ThemedView className="flex-row gap-2">
                     <Button onPress={() => setRouteNo(null)}><MaterialCommunityIcons name="keyboard-backspace" size={28} /></Button>
                     <ThemedText type="subtitle" style={{ marginTop: 8 }}>Route Timetable</ThemedText>
@@ -82,18 +84,24 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
                     <MaterialCommunityIcons name={fav ? "heart" : "heart-outline"} size={28} color={color} />
                 </TouchableOpacity>
             </ThemedView>
-            {loading ? <></> :
-                <ThemedView className="flex-row gap-2" >
-                    <ThemedView>
-                        <ThemedText style={styles.title}>{routeNo}</ThemedText>
+            {!timetable ? <></> :
+                <ThemedView className="flex-row gap-2" style={{ justifyContent: 'space-between' }} >
+                    <ThemedView className="flex-row gap-2">
+                        <ThemedView>
+                            <ThemedText style={styles.title}>{routeNo}</ThemedText>
+                        </ThemedView>
+                        <ThemedView>
+                            <ThemedText style={styles.title}>{timetable.name}</ThemedText>
+                        </ThemedView>
                     </ThemedView>
-                    <ThemedView>
-                        <ThemedText style={styles.title}>{timetable.name}</ThemedText>
+                    <ThemedView className="flex-row gap-2 justify-end">
+                        {/* <MaterialCommunityIcons onPress={() => { }} name="clock-outline" size={32} color={color} /> */}
+                        <MaterialCommunityIcons onPress={() => { setDirection(direction === 0 ? 1 : 0) }} name={direction === 0 ? "arrow-right" : 'arrow-left'} size={32} color={color} />
                     </ThemedView>
                 </ThemedView>}
             <Separator />
             <ScrollView showsVerticalScrollIndicator={false}>
-                {loading ?
+                {timetable.trips == undefined ?
                     <ThemedView style={{ padding: 128 }}>
                         <Spinner />                   </ThemedView>
                     : <RouteDisplay trip={timetable.trips[index]} />
@@ -109,7 +117,19 @@ export function TimetableDisplay({ routeNo, setRouteNo }: { routeNo: string | nu
     )
 }
 
-
+const findClosest = (timetable: Timetable, time: Date): number => {
+    const trips = timetable.trips;
+    let smallestDiff = Infinity;
+    let result = 0;
+    trips.forEach((trip, index) => {
+        const diff = Math.abs(trip.startTime.getTime() - time.getTime());
+        if (diff < smallestDiff) {
+            smallestDiff = diff;
+            result = index;
+        }
+    })
+    return result;
+}
 
 const changeTimetable = (direction: 'pp' | 'p' | 'f' | 'ff', timetable: Timetable, index: number, setIndex: Function) => {
     switch (direction) {
@@ -158,5 +178,3 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
     }
 })
-
-

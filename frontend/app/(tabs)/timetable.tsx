@@ -1,7 +1,7 @@
 import { ThemedView } from "@/components/ThemedView";
 import { BoxOfRoutes, Route } from "@/components/timetable/BoxOfRoutes";
 import { TextInput, TouchableOpacity } from "react-native";
-import { Separator } from "tamagui";
+import { Separator, View } from "tamagui";
 import React, { useEffect } from "react";
 import { useState } from "react";
 import { useColorScheme } from "@/hooks/useColorScheme";
@@ -39,6 +39,7 @@ export default function TimeTable() {
             setUpdate(true);
             setFavourites(await getStore('favourites'));
             setRecents(await getStore('recents'));
+            setSearch('');
         })();
     }, [routeNo, update]);
 
@@ -54,7 +55,6 @@ export default function TimeTable() {
         }
 
     }
-    if (search !== '') makeSearch();
 
     const fuzzySearch = (search: string) => {
         const results = fuse.search(search, fuseOptions)
@@ -72,21 +72,26 @@ export default function TimeTable() {
                     <ThemedView className="flex-col p-2">
                         <ThemedView className="flex">
                             <ThemedView className="flex-row gap-2">
-                                <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={(event) => { setSearch(event.nativeEvent.text) }} onChangeText={(event) => { fuzzySearch(event) }}></TextInput>
+                                <TextInput className="grow shadow h-10 rounded-full p-4" placeholder="Search for a route" onSubmitEditing={makeSearch} value={search} onChangeText={(event) => { fuzzySearch(event); setSearch(event) }}></TextInput>
                             </ThemedView>
                             <Separator className='mt-2' />
                         </ThemedView>
-                        {searchResults.length > 0 ?
+                        {search !== '' ?
                             <ThemedView>
+                                {searchResults.length === 0 ? <ThemedText>No results found</ThemedText> : <></>}
                                 {searchResults.map((route, i) => {
                                     return (
                                         <ThemedView style={styles.routeWrapper} key={i}>
                                             <TouchableOpacity onPress={() => { setRouteNo(route.name) }} style={styles.routeName}
                                             >
-                                                <ThemedText style={styles.title}>{route.name}</ThemedText>
-                                                <Separator vertical={true}></Separator>
-                                                <ThemedText>{route.id}</ThemedText>
-                                                <MaterialCommunityIcons style={{ marginTop: 10 }} name="arrow-right" size={18} color={color} />
+                                                <View style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-between' }}>
+                                                    <View style={{ flexDirection: 'row', justifyContent: 'flex-start', gap: 10 }}>
+                                                        <ThemedText style={styles.title}>{route.name}</ThemedText>
+                                                        <Separator vertical={true}></Separator>
+                                                        <ThemedText>{route.id}</ThemedText>
+                                                    </View>
+                                                    <MaterialCommunityIcons style={{ marginTop: 10 }} name="arrow-right" size={18} color={color} />
+                                                </View>
                                             </TouchableOpacity>
                                         </ThemedView>
                                     )
@@ -97,9 +102,7 @@ export default function TimeTable() {
                                 <BoxOfRoutes setRouteNo={setRouteNo} routes={recents} title={'Recents'} update={update} setUpdate={setUpdate} hideFavourites={true}></BoxOfRoutes>
                             </ThemedView>
                         }
-
                     </ThemedView >
-
                 }
             </>
         </SafeAreaView >
