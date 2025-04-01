@@ -443,8 +443,6 @@ async def proxy_google_maps(path: str, request: Request):
     """
     Pass through route to the google maps api
     """
-    print("test")
-
     query_string = str(request.url.query)
 
     url = f"https://maps.googleapis.com/maps/api/{path}"

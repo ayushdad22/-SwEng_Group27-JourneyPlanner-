@@ -8,7 +8,7 @@
 
     # GTFS source for graphhopper
     gtfs-data = {
-      url = "file+https://0x0.st/82qg.zip";
+      url = "file+https://0x0.st/82SL.zip";
       flake = false;
     };
 

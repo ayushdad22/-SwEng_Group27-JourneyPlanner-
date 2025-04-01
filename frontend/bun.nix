@@ -16904,50 +16904,52 @@
   };
 
   # Build the node modules directory
-  nodeModules = runCommand "node-modules" {
-    nativeBuildInputs = [ 
-      libarchive 
-      makeWrapper
-    ];
-  } ''
-    mkdir -p $out/node_modules/.bin
+  nodeModules =
+    runCommand "node-modules" {
+      nativeBuildInputs = [
+        libarchive
+        makeWrapper
+      ];
+    } ''
+      mkdir -p $out/node_modules/.bin
 
-    # Extract a given package to it's destination
-    extract() {
-      local pkg=$1
-      local dest=$2
-      
-      mkdir -p "$dest"
-      bsdtar --extract \
-        --file "$pkg" \
-        --directory "$dest" \
-        --strip-components=1 \
-        --no-same-owner \
-        --no-same-permissions
+      # Extract a given package to it's destination
+      extract() {
+        local pkg=$1
+        local dest=$2
 
-      chmod -R a+X "$dest"
-    }
+        mkdir -p "$dest"
+        bsdtar --extract \
+          --file "$pkg" \
+          --directory "$dest" \
+          --strip-components=1 \
+          --no-same-owner \
+          --no-same-permissions
 
-    # Process each package
-    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: pkg: ''
-      echo "Installing package ${name}..."
+        chmod -R a+X "$dest"
+      }
 
-      mkdir -p "$out/node_modules/${pkg.out_path}"
-      extract "${pkg.pkg}" "$out/node_modules/${pkg.out_path}"
-      
-      # Handle binaries if they exist
-      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (binName: binPath: ''
-        ln -sf "${binPath}" "$out/node_modules/.bin/${binName}"
-      '') pkg.binaries)}
-    '') packages)}
+      # Process each package
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: pkg: ''
+          echo "Installing package ${name}..."
 
-    # Force bun instead of node for script execution
-    makeWrapper ${bun}/bin/bun $out/bin/node
-    export PATH="$out/bin:$PATH"
+          mkdir -p "$out/node_modules/${pkg.out_path}"
+          extract "${pkg.pkg}" "$out/node_modules/${pkg.out_path}"
 
-    patchShebangs $out/node_modules
-  '';
+          # Handle binaries if they exist
+          ${lib.concatStringsSep "\n" (lib.mapAttrsToList (binName: binPath: ''
+              ln -sf "${binPath}" "$out/node_modules/.bin/${binName}"
+            '')
+            pkg.binaries)}
+        '')
+        packages)}
 
+      # Force bun instead of node for script execution
+      makeWrapper ${bun}/bin/bun $out/bin/node
+      export PATH="$out/bin:$PATH"
+
+      patchShebangs $out/node_modules
+    '';
 in {
   inherit nodeModules packages;
 }

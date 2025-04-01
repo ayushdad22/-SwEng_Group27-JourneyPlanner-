@@ -147,13 +147,13 @@
     "gtfs-data": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-b9v357Rl+CIY5J/s5wXo3tpe8sY00lBfDKRhJ8+Ngwo=",
+        "narHash": "sha256-DFpHs0r/DQkmKFVVsGj4tvGtNE4phL4xWfEL0UPzrZE=",
         "type": "file",
-        "url": "https://0x0.st/82qg.zip"
+        "url": "https://0x0.st/82SL.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://0x0.st/82qg.zip"
+        "url": "https://0x0.st/82SL.zip"
       }
     },
     "nixpkgs": {
