@@ -37,14 +37,16 @@ export default function HomeScreen() {
             and a journey planner.
           </ThemedText>
         </Collapsible>
-        <Collapsible title="Features Demo">
-          <ThemedText>
-            We currently have implemented a Map (with basic path-finding) and a bus route timetables.
+        <Collapsible title="Features of the website">
+        <ThemedText>
+            With our website you are able to travel Dublin via public transport. 
           </ThemedText>
-        </Collapsible>
-        <Collapsible title="Goals">
+          <ThemedText> 
+            - On our opening map page, you can create a journey from your current location to your prefereed destination, using Buses, Trains and Darts. 
+          </ThemedText>
           <ThemedText>
-            For the next demo, we hope to add more integration with TFI's APIs as well as expand on the map.
+            - On our timetable section you can look up bus routes, and it shall show you all the stops for that bus route and what times they will arrive.
+             With the timetable page you are able to see the last 10 routes you have searched and to choose favourite routes.
           </ThemedText>
         </Collapsible>
       </ThemedView>
