@@ -51,10 +51,11 @@ export function BoxOfRoutes({
             style={styles.routeName}
             onPress={() => {
               if (route.type === 'stop') {
-                console.log(route.id);
+                console.log('BoxOfRoutes')
+                console.log(route);
                 const stop:SearchResult = {
                   id: route.id,
-                  name: route.name,
+                  name: route.start,
                   type: 'stop',
                   score: 0
                 }

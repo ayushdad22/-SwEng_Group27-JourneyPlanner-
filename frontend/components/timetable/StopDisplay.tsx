@@ -7,14 +7,12 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { ScrollView } from 'tamagui';
 import { TouchableOpacity } from 'react-native';
-import { RouteDisplay } from './RouteDisplay';
 import {
   addRecent,
   isFav,
   SearchResult,
   toggleFav,
 } from '@/app/(tabs)/timetable';
-import { getRoute, Timetable } from '@/tools/RouteAPI';
 import { Route } from './BoxOfRoutes';
 
 export function StopDisplay({
@@ -49,6 +47,7 @@ export function StopDisplay({
       const stopInfo = await getStop(stop);
       if (stopInfo instanceof Error) throw Error('Error with api');
       setStopInfo(stopInfo);
+      console.log('stopDisplay')
       console.log(stopInfo);
       const routeObj = {
         name: stop.id as string,
@@ -249,6 +248,7 @@ const formatResponse = (
         scheduled_time: timeObj,
       };
     });
+    console.log('format response')
     console.log(ret);
     return ret;
   } catch (e) {
