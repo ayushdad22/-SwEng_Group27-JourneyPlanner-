@@ -40,7 +40,7 @@ export function BoxOfRoutes({ routes, title, setRouteNo: setRouteNo, update, set
             </ThemedText>
           </TouchableOpacity>
           <TouchableOpacity style={styles.favourite} onPress={() => { toggleFav(route); setUpdate(!update) }}>
-            <ThemedText><MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={color} /></ThemedText>
+<MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={color} />
           </TouchableOpacity>
         </View>
       </View>
@@ -92,10 +92,11 @@ const styles = StyleSheet.create({
 
 export type Route = {
   name: string,
-  type: 'bus' | 'train' | 'luas' | 'dart',
+  type: 'bus' | 'intercity' | 'dart' | 'green' | 'red',
   start: string,
   end: string,
   id: string,
+  direction?: 0 | 1,
   fav?: boolean
 };
 

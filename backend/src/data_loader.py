@@ -17,6 +17,7 @@ static_file_path = os.path.join(
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
+atco_to_plate = {}
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -37,6 +38,29 @@ async def plate_code_to_atco(stop_code):
     result = res.fetchone()
     result = result[0] if result else None
     return result
+
+
+async def plate_to_atco(atco_code):
+    if not atco_to_plate:  # First time loading
+        with open(naptan_file_path, mode="r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            next(reader)  # Skip the header row
+
+            for row in reader:
+                if len(row) >= 2:  # Ensure there are at least two columns
+                    current_atco_code = row[0].strip()
+                    plate_code = (
+                        row[1].strip() if row[1].strip() else None
+                    )  # Handle empty values
+
+                    if current_atco_code:  # Only add valid AtcoCodes
+                        atco_to_plate[current_atco_code] = plate_code
+
+    for key, value in atco_to_plate.items():
+        if value == atco_code:
+            return key  # Return the corresponding ATCO code
+
+    return None  # If no match is found
 
 
 # Takes in route number as input and returns corresponding code & start/endpoints
@@ -328,10 +352,10 @@ def process_trips_to_db():
 def config_db(_db):
     cursor = _db.cursor()
     cursor.execute("PRAGMA journal_mode = WAL;")
-    cursor.execute("PRAGMA cache_size = 10000;") 
+    cursor.execute("PRAGMA cache_size = 10000;")
     cursor.execute("PRAGMA temp_store = MEMORY;")
     cursor.execute("ANALYZE;")
-    
+
 
 # TODO: Fix functionality
 def calculate_direction():

@@ -24,7 +24,6 @@ const formatStop = (stop: Stop, index: number, length: number) => {
                 <Circle size={16} backgroundColor={'darkslategrey'}></Circle>
             </View>
             <SizableText fontWeight="500" style={{ fontSize: 18 }} >{stop.name}</SizableText>
-            {/* <ThemedText style={{ fontFamily: 'monospace', fontSize: 12 }}>{stop.relationship.toUpperCase()}</ThemedText> */}
             <View style={{ flex: 1, flexDirection: 'row', gap: 10 }}>
                 <SizableText style={{ flexGrow: 1, textAlign: 'right', fontSize: 18, fontFamily: 'monospace' }}>
                     {stop.expectedTime.toLocaleTimeString().slice(0, 5)}
