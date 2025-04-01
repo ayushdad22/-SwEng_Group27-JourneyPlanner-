@@ -419,7 +419,7 @@ const Route: React.FC = () => {
                 // If route name is a number (possibly followed by a letter), it's likely a bus
                 busSegments.push(coordObjects);
               } else {
-                otherTransitSegments.push(coordObjects);
+                walkingSegments.push(coordObjects);
               }
             } else {
               // If no route info, add to other transit
@@ -876,7 +876,7 @@ const Route: React.FC = () => {
             <Polyline 
               key={`walking-${index}`}
               path={route.map(c => c.intoLatLng())} 
-              options={createPath("dotted", "#0F55FA", 6)} 
+              options={createPath("dotted", "#FC6FDB", 6)} 
             />
           ))}
 
@@ -885,7 +885,7 @@ const Route: React.FC = () => {
             <Polyline 
               key={`dart-${index}`}
               path={route.map(c => c.intoLatLng())} 
-              options={createPath("solid", "#34A853", 6)} 
+              options={createPath("solid", "#3df56e", 6)} 
             />
           ))}
 
@@ -894,7 +894,7 @@ const Route: React.FC = () => {
             <Polyline 
               key={`luas-${index}`}
               path={route.map(c => c.intoLatLng())} 
-              options={createPath("solid", "#4285F4", 6)} 
+              options={createPath("solid", "#74CA76", 6)} 
             />
           ))}
 
@@ -1011,7 +1011,7 @@ const Route: React.FC = () => {
           <Polyline 
             key={`walking-${index}`}
             path={route.map(c => c.intoLatLng())} 
-            options={createPath("dotted", "#0F55FA", 6)} 
+            options={createPath("dotted", "#FC6FDB", 6)} 
           />
         ))}
 
@@ -1020,7 +1020,8 @@ const Route: React.FC = () => {
           <Polyline 
             key={`dart-${index}`}
             path={route.map(c => c.intoLatLng())} 
-            options={createPath("solid", "#34A853", 6)} 
+            options={createPath("solid", "#3df56e", 6)} 
+            //34A853
           />
         ))}
 
@@ -1029,7 +1030,7 @@ const Route: React.FC = () => {
           <Polyline 
             key={`luas-${index}`}
             path={route.map(c => c.intoLatLng())} 
-            options={createPath("solid", "#4285F4", 6)} 
+            options={createPath("solid", "#74CA76", 6)} 
           />
         ))}
 
@@ -1290,7 +1291,7 @@ const createStopMarkerIcon = () => {
   if (typeof window !== "undefined" && window.google) {
     return {
       path: window.google.maps.SymbolPath.CIRCLE,
-      fillColor: "#34A853", // Green color for stops
+      fillColor: "#4191B0", // Green color for stops
       fillOpacity: 1,
       strokeWeight: 2,
       strokeColor: "#FFFFFF",
