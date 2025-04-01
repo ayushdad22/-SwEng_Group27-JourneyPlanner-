@@ -24,10 +24,10 @@ export default function HomeScreen() {
       <ThemedView style={styles.titleContainer}>
         
         <Image 
-          source={require("@/assets/images/LOGONB.png")} 
+          source={require("@/assets/images/ZLogo.png")} 
           style={styles.logoImage} 
         />
-        <ThemedText type="title" style={styles.titleText}>Move Wise First Demo</ThemedText>
+        <ThemedText type="title" style={styles.titleText}>Move Wise Final Demo</ThemedText>
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">About the Project</ThemedText>
@@ -37,12 +37,12 @@ export default function HomeScreen() {
             and a journey planner.
           </ThemedText>
         </Collapsible>
-        <Collapsible title="Features for First Demo">
+        <Collapsible title="Features Demo">
           <ThemedText>
             We currently have implemented a Map (with basic path-finding) and a bus route timetables.
           </ThemedText>
         </Collapsible>
-        <Collapsible title="Future Goals">
+        <Collapsible title="Goals">
           <ThemedText>
             For the next demo, we hope to add more integration with TFI's APIs as well as expand on the map.
           </ThemedText>
