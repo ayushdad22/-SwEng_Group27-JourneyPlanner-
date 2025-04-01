@@ -46,7 +46,7 @@ export default function HomeScreen() {
           </ThemedText>
           <ThemedText>
             - On our timetable section you can look up bus routes, and it shall show you all the stops for that bus route and what times they will arrive.
-             With the timetable page you are able to see the last 10 routes you have searched and to choose favourite routes.
+             With the timetable page you are able to see the last 3 routes you have searched and to choose favourite routes.
           </ThemedText>
         </Collapsible>
       </ThemedView>
