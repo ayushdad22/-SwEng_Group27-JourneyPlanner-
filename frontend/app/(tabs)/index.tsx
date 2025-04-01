@@ -42,11 +42,11 @@ export default function HomeScreen() {
             With our website you are able to travel Dublin via public transport. 
           </ThemedText>
           <ThemedText> 
-            - On our opening map page, you can create a journey from your current location to your prefereed destination, using Buses, Trains and Darts. 
+            - On our opening map page, you can create a journey from your current location to your prefereed destination, using buses, trains and darts. 
           </ThemedText>
           <ThemedText>
-            - On our timetable section you can look up bus routes, and it shall show you all the stops for that bus route and what times they will arrive.
-             With the timetable page you are able to see the last 3 routes you have searched and to choose favourite routes.
+            - On our timetable section you can look up bus, trains and dart routes, and it shall show you all the stops for that route and what times they will arrive.
+             With the timetable page you are able to see the last 10 routes you have searched and to choose favourite routes.
           </ThemedText>
         </Collapsible>
       </ThemedView>
