@@ -96,7 +96,7 @@ export function TimetableDisplay({
           <MaterialCommunityIcons
             name={fav ? 'heart' : 'heart-outline'}
             size={28}
-            color={color}
+            color={'limegreen'}
           />
         </TouchableOpacity>
       </ThemedView>

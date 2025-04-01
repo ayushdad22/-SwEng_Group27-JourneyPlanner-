@@ -42,28 +42,24 @@ export function BoxOfRoutes({
     })();
   }, [routes]);
 
-  function routeDisplay({ route, first }: { route: Route; first: Boolean }) {
+  
+  function routeDisplay({ route, first }: { route: Route, first: Boolean }) {
+
+    let transportIcon = "";
+    if (route.name === 'DART' || route.name === "Commuter") {
+    transportIcon = "train" ;
+    } else if (route.name === 'Green' || route.name === 'Red') {
+    transportIcon = "tram" ;
+    } else {
+    transportIcon = "bus";
+    }
+
     return (
       <View key={route.id}>
         {first ? <></> : <Separator />}
         <View style={styles.routeWrapper}>
-          <TouchableOpacity
-            style={styles.routeName}
-            onPress={() => {
-              if (route.type === 'stop') {
-                console.log('BoxOfRoutes')
-                console.log(route);
-                const stop:SearchResult = {
-                  id: route.id,
-                  name: route.start,
-                  type: 'stop',
-                  score: 0
-                }
-                setStop(stop);
-                return;
-              }
-              setRouteNo(route.name);
-            }}>
+          <TouchableOpacity style={styles.routeName} onPress={() => setRouteNo(route.name)}>
+          <MaterialCommunityIcons name={transportIcon as any} size={25} color='limegreen' />
             <ThemedText style={styles.title}>{route.name}</ThemedText>
             <Separator vertical={true}></Separator>
             <ThemedText>
@@ -71,17 +67,9 @@ export function BoxOfRoutes({
               {route.end ? ' - ' + route.end : ''}
             </ThemedText>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.favourite}
-            onPress={() => {
-              toggleFav(route);
-              setUpdate(!update);
-            }}>
-            <MaterialCommunityIcons
-              name={route.fav ? 'heart' : 'heart-outline'}
-              size={28}
-              color={color}
-            />
+          <TouchableOpacity style={styles.favourite} onPress={() => { toggleFav(route); setUpdate(!update) }}>
+            {/* <MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={color} /> */}
+            <MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={'limegreen'} />
           </TouchableOpacity>
         </View>
       </View>
