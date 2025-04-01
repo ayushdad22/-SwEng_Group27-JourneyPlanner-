@@ -1,3 +1,5 @@
+"use client"
+
 import { Icon } from "react-native-elements"
 import React from "react"
 import { useRef, useState, useEffect } from "react"
@@ -48,6 +50,17 @@ class Coord {
 }
 
 // Define interfaces for the journey planner API response
+// Define a Stop interface
+interface Stop {
+  id: string
+  name: string
+  lat: number
+  lon: number
+  arrival_time?: string
+  departure_time?: string
+}
+
+// Update the JourneyPlannerLeg interface to include the proper stops type
 interface JourneyPlannerLeg {
   type: string
   distance_meters: number
@@ -58,15 +71,44 @@ interface JourneyPlannerLeg {
     text: string
     street_name: string
   }>
-  stops: any[]
-  coordinates?: number[][]
+  stops: Array<{
+    lat: number
+    lon: number
+    name: string
+    id: string
+    arrival_time: any
+    departure_time: any
+    stop_name: string
+    time: string
+  }>
+  coordinates: number[][]
+  route?: Array<{
+    route_id: string
+    route_short_name: string
+    route_long_name: string
+  }>
 }
 
+// Add a new interface for instruction markers
+interface InstructionMarker {
+  position: Coord
+  instruction: string
+  streetName: string
+  isStart?: boolean
+  isEnd?: boolean
+}
+
+// Add a new interface for stop markers
+interface StopMarker {
+  position: Coord
+  name: string
+  id: string
+  arrivalTime?: string
+  departureTime?: string
+}
+
+// Define the JourneyPlannerResponse interface
 interface JourneyPlannerResponse {
-  total_distance_walked: number
-  total_time_seconds: number
-  total_transfers: number
-  coordinates: number[][]
   legs: JourneyPlannerLeg[]
 }
 
@@ -164,6 +206,12 @@ const createPath = (type: string, color: string, weight = 6) => {
   }
 }
 
+// Create a function to format time
+const formatTime = (timeString: string): string => {
+  const date = new Date(timeString)
+  return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+}
+
 const Route: React.FC = () => {
   const { width, height } = useWindowDimensions()
   const isDesktop = width >= 768
@@ -179,6 +227,14 @@ const Route: React.FC = () => {
   // Update state to store route segments by type
   const [walkingRoutes, setWalkingRoutes] = useState<Array<Array<Coord>>>([])
   const [transitRoutes, setTransitRoutes] = useState<Array<Array<Coord>>>([])
+  // Add a new state to store instruction markers
+  const [instructionMarkers, setInstructionMarkers] = useState<InstructionMarker[]>([]);
+  // Add a new state to store stop markers
+  const [stopMarkers, setStopMarkers] = useState<Array<{
+    position: Coord,
+    name: string,
+    time: string
+  }>>([]);
   const mapRef = useRef<any>(null)
 
   const onMapLoad = (map: any) => {
@@ -220,6 +276,99 @@ const Route: React.FC = () => {
     return date.toISOString();
   };
 
+  // Add helper function to create route segments between stops
+  const createSegmentsBetweenStops = (
+    leg: JourneyPlannerLeg, 
+    allCoords: Coord[]
+  ): { walking: Array<Coord[]>, transit: Array<Coord[]>, stopMarkers: StopMarker[] } => {
+    const walking: Array<Coord[]> = [];
+    const transit: Array<Coord[]> = [];
+    const markers: StopMarker[] = [];
+    
+    // If there are no stops or only one stop, treat as a single segment
+    if (!leg.stops || leg.stops.length <= 1) {
+      if (leg.type === 'walk') {
+        walking.push(allCoords);
+      } else {
+        transit.push(allCoords);
+      }
+      return { walking, transit, stopMarkers: markers };
+    }
+    
+    // Convert stops to stop markers and collect their coordinates
+    const stopCoords: Coord[] = leg.stops.map(stop => {
+      const position = new Coord(stop.lat, stop.lon);
+      markers.push({
+        position,
+        name: stop.name,
+        id: stop.id,
+        arrivalTime: stop.arrival_time ? formatTime(stop.arrival_time) : undefined,
+        departureTime: stop.departure_time ? formatTime(stop.departure_time) : undefined
+      });
+      return position;
+    });
+    
+    // Find indices of stop points in the full coordinates array
+    const stopIndices: number[] = [];
+    for (const stopCoord of stopCoords) {
+      // Find the closest coordinate in allCoords to this stop
+      let closestIdx = 0;
+      let minDistance = Number.MAX_VALUE;
+      
+      allCoords.forEach((coord, idx) => {
+        const distance = Math.sqrt(
+          Math.pow(coord.lat - stopCoord.lat, 2) + 
+          Math.pow(coord.lon - stopCoord.lon, 2)
+        );
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIdx = idx;
+        }
+      });
+      
+      stopIndices.push(closestIdx);
+    }
+    
+    // Sort indices to ensure they're in order
+    stopIndices.sort((a, b) => a - b);
+    
+    // Create segments between stops
+    let prevIdx = 0;
+    for (let i = 0; i < stopIndices.length; i++) {
+      const currentIdx = stopIndices[i];
+      
+      // Segment from previous point to this stop
+      if (currentIdx > prevIdx) {
+        const segment = allCoords.slice(prevIdx, currentIdx + 1);
+        if (leg.type === 'walk') {
+          walking.push(segment);
+        } else {
+          transit.push(segment);
+        }
+      }
+      
+      prevIdx = currentIdx;
+    }
+    
+    // Add final segment if necessary
+    if (prevIdx < allCoords.length - 1) {
+      const segment = allCoords.slice(prevIdx);
+      if (leg.type === 'walk') {
+        walking.push(segment);
+      } else {
+        transit.push(segment);
+      }
+    }
+    
+    return { walking, transit, stopMarkers: markers };
+  };
+
+  // Add states for different transit types
+  const [dartRoutes, setDartRoutes] = useState<Array<Array<Coord>>>([]);
+  const [luasRoutes, setLuasRoutes] = useState<Array<Array<Coord>>>([]);
+  const [busRoutes, setBusRoutes] = useState<Array<Array<Coord>>>([]);
+  const [otherTransitRoutes, setOtherTransitRoutes] = useState<Array<Array<Coord>>>([]);
+
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
     console.log("Selected coordinates:", lat, lng);
@@ -242,44 +391,85 @@ const Route: React.FC = () => {
       .then((data: JourneyPlannerResponse) => {
         // Process the journey planner response
         const walkingSegments: Array<Array<Coord>> = [];
-        const transitSegments: Array<Array<Coord>> = [];
+        const dartSegments: Array<Array<Coord>> = [];
+        const luasSegments: Array<Array<Coord>> = [];
+        const busSegments: Array<Array<Coord>> = [];
+        const otherTransitSegments: Array<Array<Coord>> = [];
+        const markers: Array<{position: Coord, name: string, time: string}> = [];
         
         // Process each leg of the journey
         data.legs.forEach(leg => {
           // Convert coordinates to Coord objects
-          const coords = leg.coordinates || data.coordinates;
+          const coords = leg.coordinates;
           const coordObjects = coords.map(coord => new Coord(coord[1], coord[0]));
-          
+        
           // Add to appropriate segment array based on leg type
           if (leg.type === 'walk') {
-            transitSegments.push(coordObjects);
+            walkingSegments.push(coordObjects);
           } else {
-            // All non-walking segments (bus, train, etc.) are considered transit
-            transitSegments.push(coordObjects);
-          }
-        });
+            // Check route type for transit segments
+            if (leg.route && leg.route.length > 0) {
+              const routeShortName = leg.route[0].route_short_name;
+              
+              if (routeShortName === 'DART') {
+                dartSegments.push(coordObjects);
+              } else if (routeShortName.includes('Red') || routeShortName.includes('Green')) {
+                luasSegments.push(coordObjects);
+              } else if (/^\d+[A-Za-z]?$/.test(routeShortName)) {
+                // If route name is a number (possibly followed by a letter), it's likely a bus
+                busSegments.push(coordObjects);
+              } else {
+                otherTransitSegments.push(coordObjects);
+              }
+            } else {
+              // If no route info, add to other transit
+              otherTransitSegments.push(coordObjects);
+            }
         
-        setWalkingRoutes(walkingSegments);
-        setTransitRoutes(transitSegments);
+          // Process stops for transit legs
+          if (leg.stops && leg.stops.length > 0) {
+            // Create markers for each stop
+            leg.stops.forEach((stop, index) => {
+              // Use the coordinate from the leg's coordinates array that corresponds to this stop
+              if (index < coordObjects.length) {
+                markers.push({
+                  position: coordObjects[index],
+                  name: stop.stop_name,
+                  time: new Date(stop.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                });
+              }
+            });
+          }
+        }
+      });
+    
+      setWalkingRoutes(walkingSegments);
+      setDartRoutes(dartSegments);
+      setLuasRoutes(luasSegments);
+      setBusRoutes(busSegments);
+      setOtherTransitRoutes(otherTransitSegments);
+      setStopMarkers(markers);
 
-        // Adjust map bounds to fit the route
-        if (mapRef.current && typeof window !== "undefined" && window.google) {
-          const bounds = new window.google.maps.LatLngBounds();
-          
-          // Add all coordinates to bounds
-          data.coordinates.forEach(coord => {
+      // Adjust map bounds to fit the route
+      if (mapRef.current && typeof window !== "undefined" && window.google) {
+        const bounds = new window.google.maps.LatLngBounds();
+      
+        // Add all coordinates to bounds
+        data.legs.forEach(leg => {
+          leg.coordinates.forEach(coord => {
             bounds.extend(new window.google.maps.LatLng(coord[1], coord[0]));
           });
-          
-          mapRef.current.fitBounds(bounds);
-        }
-      })
-      .catch((error) => console.error("Error fetching route:", error));
+        });
+      
+        mapRef.current.fitBounds(bounds);
+      }
+    })
+    .catch((error) => console.error("Error fetching route:", error));
 
-    if (mapRef.current) {
-      mapRef.current.panTo({ lat, lng });
-    }
-  };
+  if (mapRef.current) {
+    mapRef.current.panTo({ lat, lng });
+  }
+};
 
   // Add a state to track which button is clicked
   const [clickedButton, setClickedButton] = useState<string | null>(null)
@@ -306,8 +496,13 @@ const Route: React.FC = () => {
     setHasSearched(false)
     setSearchCoord(null)
     setWalkingRoutes([])
-    setTransitRoutes([])
+    setDartRoutes([])
+    setLuasRoutes([])
+    setBusRoutes([])
+    setOtherTransitRoutes([])
     setClickedButton(null)
+    setInstructionMarkers([])
+    setStopMarkers([])
   }
 
   // Add a function to handle swapping locations
@@ -505,6 +700,21 @@ const Route: React.FC = () => {
   // Add a new state to track when the user is actively searching
   const [isSearching, setIsSearching] = useState(false);
 
+  // Create a bus stop marker icon
+  const createBusStopIcon = () => {
+    if (typeof window !== "undefined" && window.google) {
+      return {
+        path: window.google.maps.SymbolPath.CIRCLE,
+        fillColor: "#34A853", // Green color for bus stops
+        fillOpacity: 1,
+        strokeWeight: 2,
+        strokeColor: "#FFFFFF",
+        scale: 8,
+      }
+    }
+    return null
+  }
+
   // Modify the renderTransportButtons function to handle different positioning
   const renderTransportButtons = (isDesktopView: boolean) => {
     // Hide buttons completely when actively searching
@@ -612,6 +822,19 @@ const Route: React.FC = () => {
     );
   };
 
+  // Create a function to get marker icon based on instruction type
+  const getInstructionMarkerIcon = (marker: InstructionMarker) => {
+    if (marker.isStart) {
+      return createCircleMarker("#4285F4", 0.8); // Blue for start
+    } else if (marker.isEnd) {
+      return createCircleMarker("#DB4437", 0.8); // Red for end
+    } else if (marker.instruction.includes("Turn")) {
+      return createCircleMarker("#FBBC05", 0.6); // Yellow for turns
+    } else {
+      return createCircleMarker("#34A853", 0.6); // Green for other instructions
+    }
+  };
+
   // --- Render for Desktop ---
   if (isDesktop) {
     return (
@@ -656,13 +879,62 @@ const Route: React.FC = () => {
               options={createPath("dotted", "#0F55FA", 6)} 
             />
           ))}
-          
-          {/* Render transit routes as solid green lines */}
-          {transitRoutes.map((route, index) => (
+
+          {/* Render DART routes as solid green lines */}
+          {dartRoutes.map((route, index) => (
             <Polyline 
-              key={`transit-${index}`}
+              key={`dart-${index}`}
               path={route.map(c => c.intoLatLng())} 
               options={createPath("solid", "#34A853", 6)} 
+            />
+          ))}
+
+          {/* Render Luas routes as solid blue lines */}
+          {luasRoutes.map((route, index) => (
+            <Polyline 
+              key={`luas-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#4285F4", 6)} 
+            />
+          ))}
+
+          {/* Render Bus routes as solid yellow lines */}
+          {busRoutes.map((route, index) => (
+            <Polyline 
+              key={`bus-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#FBBC05", 6)} 
+            />
+          ))}
+
+          {/* Render other transit routes as solid purple lines */}
+          {otherTransitRoutes.map((route, index) => (
+            <Polyline 
+              key={`other-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#9C27B0", 6)} 
+            />
+          ))}
+          
+          {/* Render instruction markers */}
+          {instructionMarkers.map((marker, index) => (
+            <Marker
+              key={`instruction-${index}`}
+              position={marker.position.intoLatLng()}
+              // @ts-ignore
+              icon={getInstructionMarkerIcon(marker)}
+              title={`${marker.instruction}${marker.streetName ? ` onto ${marker.streetName}` : ''}`}
+            />
+          ))}
+          
+          {/* Render stop markers */}
+          {stopMarkers.map((marker, index) => (
+            <Marker
+              key={`stop-${index}`}
+              position={marker.position.intoLatLng()}
+              // @ts-ignore
+              icon={createStopMarkerIcon()}
+              title={`${marker.name} (${marker.time})`}
             />
           ))}
         </GoogleMap>
@@ -742,13 +1014,62 @@ const Route: React.FC = () => {
             options={createPath("dotted", "#0F55FA", 6)} 
           />
         ))}
-        
-        {/* Render transit routes as solid green lines */}
-        {transitRoutes.map((route, index) => (
+
+        {/* Render DART routes as solid green lines */}
+        {dartRoutes.map((route, index) => (
           <Polyline 
-            key={`transit-${index}`}
+            key={`dart-${index}`}
             path={route.map(c => c.intoLatLng())} 
             options={createPath("solid", "#34A853", 6)} 
+          />
+        ))}
+
+        {/* Render Luas routes as solid blue lines */}
+        {luasRoutes.map((route, index) => (
+          <Polyline 
+            key={`luas-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#4285F4", 6)} 
+          />
+        ))}
+
+        {/* Render Bus routes as solid yellow lines */}
+        {busRoutes.map((route, index) => (
+          <Polyline 
+            key={`bus-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#FBBC05", 6)} 
+          />
+        ))}
+
+        {/* Render other transit routes as solid purple lines */}
+        {otherTransitRoutes.map((route, index) => (
+          <Polyline 
+            key={`other-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#9C27B0", 6)} 
+          />
+        ))}
+        
+        {/* Render instruction markers */}
+        {instructionMarkers.map((marker, index) => (
+          <Marker
+            key={`instruction-${index}`}
+            position={marker.position.intoLatLng()}
+            // @ts-ignore
+            icon={getInstructionMarkerIcon(marker)}
+            title={`${marker.instruction}${marker.streetName ? ` onto ${marker.streetName}` : ''}`}
+          />
+        ))}
+        
+        {/* Render stop markers */}
+        {stopMarkers.map((marker, index) => (
+          <Marker
+            key={`stop-${index}`}
+            position={marker.position.intoLatLng()}
+            // @ts-ignore
+            icon={createStopMarkerIcon()}
+            title={`${marker.name} (${marker.time})`}
           />
         ))}
       </GoogleMap>
@@ -963,6 +1284,21 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 })
+
+// Create a stop marker icon
+const createStopMarkerIcon = () => {
+  if (typeof window !== "undefined" && window.google) {
+    return {
+      path: window.google.maps.SymbolPath.CIRCLE,
+      fillColor: "#34A853", // Green color for stops
+      fillOpacity: 1,
+      strokeWeight: 2,
+      strokeColor: "#FFFFFF",
+      scale: 8,
+    }
+  }
+  return null
+}
 
 export default Route
 

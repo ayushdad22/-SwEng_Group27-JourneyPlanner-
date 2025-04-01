@@ -123,7 +123,9 @@ async def get_route_info(route_short_name: str, direction_id: str) -> dict:
 # Returns a dict of stop atco codes and their corresponding map locations
 async def get_all_stop_locations():
     cur = _db.cursor()
-    res = cur.execute("SELECT stop_id, stop_code, stop_lat, stop_lon FROM stops")
+    res = cur.execute(
+        "SELECT stop_id, common_name, latitude, longitude FROM stop_details"
+    )
     result = res.fetchall()
     if result is None:
         return {}
