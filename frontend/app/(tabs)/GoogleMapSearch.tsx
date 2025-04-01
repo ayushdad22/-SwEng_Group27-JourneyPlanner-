@@ -1,33 +1,35 @@
-import React from "react"
-import { useEffect } from "react"
-import { View, StyleSheet, Platform } from "react-native"
-import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete"
-import { FontAwesome } from "@expo/vector-icons"
+import React from "react";
+import { useEffect } from "react";
+import { Platform, StyleSheet, View } from "react-native";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import { FontAwesome } from "@expo/vector-icons";
 
 // Update the interface to include the onSearchStateChange prop
 export interface GooglePlacesInputProps {
-  onPlaceSelected: (lat: number, lng: number, placeName?: string) => void
-  onSearchStateChange?: (isSearching: boolean) => void
+  onPlaceSelected: (lat: number, lng: number, placeName?: string) => void;
+  onSearchStateChange?: (isSearching: boolean) => void;
 }
 
 // Add logic to detect when search is active
-const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, onSearchStateChange }) => {
+const GooglePlacesInput: React.FC<GooglePlacesInputProps> = (
+  { onPlaceSelected, onSearchStateChange },
+) => {
   // Add this to handle search state changes
   const handleFocus = () => {
-    if (onSearchStateChange) onSearchStateChange(true)
-  }
+    if (onSearchStateChange) onSearchStateChange(true);
+  };
 
   const handleBlur = () => {
-    if (onSearchStateChange) onSearchStateChange(false)
-  }
+    if (onSearchStateChange) onSearchStateChange(false);
+  };
 
   // Add hover styles for web platform
   useEffect(() => {
     if (Platform.OS === "web") {
       // Create a style element if it doesn't exist
       if (!document.getElementById("google-places-hover-style")) {
-        const style = document.createElement("style")
-        style.id = "google-places-hover-style"
+        const style = document.createElement("style");
+        style.id = "google-places-hover-style";
         style.innerHTML = `
           .pac-container {
             border-radius: 8px;
@@ -58,28 +60,37 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, 
           .pac-matched {
             font-weight: bold;
           }
-        `
-        document.head.appendChild(style)
+        `;
+        document.head.appendChild(style);
       }
     }
-  }, [])
+  }, []);
 
   // Add these props to the GooglePlacesAutocomplete component
   return (
     <View style={styles.searchWrapper}>
-      <FontAwesome name="search" size={20} color="black" style={styles.searchIcon} />
+      <FontAwesome
+        name="search"
+        size={20}
+        color="black"
+        style={styles.searchIcon}
+      />
       <GooglePlacesAutocomplete
         placeholder="Search"
         fetchDetails={true}
         onPress={(data, details = null) => {
           if (details?.geometry?.location) {
-            const { lat, lng } = details.geometry.location
-            onPlaceSelected(lat, lng, data.description || details.formatted_address)
-            if (onSearchStateChange) onSearchStateChange(false)
+            const { lat, lng } = details.geometry.location;
+            onPlaceSelected(
+              lat,
+              lng,
+              data.description || details.formatted_address,
+            );
+            if (onSearchStateChange) onSearchStateChange(false);
           }
         }}
         onFail={() => {
-          if (onSearchStateChange) onSearchStateChange(false)
+          if (onSearchStateChange) onSearchStateChange(false);
         }}
         textInputProps={{
           onFocus: handleFocus,
@@ -87,7 +98,7 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, 
           // Add a small delay to prevent flickering when selecting an item
           onEndEditing: () =>
             setTimeout(() => {
-              if (onSearchStateChange) onSearchStateChange(false)
+              if (onSearchStateChange) onSearchStateChange(false);
             }, 200),
         }}
         query={{
@@ -96,7 +107,7 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, 
         }}
         requestUrl={{
           useOnPlatform: "web",
-          url: "https://cors-anywhere.herokuapp.com/https://maps.googleapis.com/maps/api",
+          url: "http://localhost:8000/api/maps",
         }}
         enablePoweredByContainer={false}
         styles={{
@@ -111,8 +122,8 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = ({ onPlaceSelected, 
         }}
       />
     </View>
-  )
-}
+  );
+};
 
 const styles = StyleSheet.create({
   searchWrapper: {
@@ -157,7 +168,9 @@ const styles = StyleSheet.create({
     height: 40,
     color: "black",
     fontSize: 16,
-    ...(Platform.OS === "web" ? { outlineWidth: 0, outlineColor: "transparent" } : {}),
+    ...(Platform.OS === "web"
+      ? { outlineWidth: 0, outlineColor: "transparent" }
+      : {}),
   },
   listView: {
     backgroundColor: "#fff",
@@ -200,6 +213,6 @@ const styles = StyleSheet.create({
   poweredContainer: {
     display: "none",
   },
-})
+});
 
-export default GooglePlacesInput
+export default GooglePlacesInput;

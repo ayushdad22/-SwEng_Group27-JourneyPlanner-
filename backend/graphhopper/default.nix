@@ -6,7 +6,7 @@
   graphhopper = callPackage ./graphhopper.nix {};
 in
   writeShellScriptBin "graphhopper" ''
-    echo -e "Loading grapphopper from wrapper script...\n"
+    echo -e "Loading graphhopper from wrapper script...\n"
 
     ${graphhopper}/bin/graphhopper $@
 

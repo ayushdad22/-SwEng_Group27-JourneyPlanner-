@@ -75,13 +75,13 @@
     "gtfs-data": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-LOTjYHlM60CpLfT+nC9H68Q40rn6XGL9mQ0xgIMhSXA=",
+        "narHash": "sha256-b9v357Rl+CIY5J/s5wXo3tpe8sY00lBfDKRhJ8+Ngwo=",
         "type": "file",
-        "url": "https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip"
+        "url": "https://0x0.st/82qg.zip"
       },
       "original": {
         "type": "file",
-        "url": "https://files.mobilitydatabase.org/tld-5901/tld-5901-202503200207/tld-5901-202503200207.zip"
+        "url": "https://0x0.st/82qg.zip"
       }
     },
     "nixpkgs": {

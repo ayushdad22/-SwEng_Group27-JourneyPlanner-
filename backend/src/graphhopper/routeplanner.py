@@ -1,11 +1,13 @@
 import requests
 from datetime import datetime
 from ..settings import Settings
-from .. database_query import *
+from ..database_query import *
+
 
 def time_to_seconds_since_midnight(time_str):
     dt = datetime.fromisoformat(time_str.replace("Z", "+00:00"))  # Ensure UTC format
     return dt.hour * 3600 + dt.minute * 60 + dt.second
+
 
 async def get_public_transport_route(start_point, end_point, departure_time, _db):
     """
@@ -67,7 +69,7 @@ async def get_public_transport_route(start_point, end_point, departure_time, _db
             leg_info["coordinates"] = leg["points"]["coordinates"]
         elif "geometry" in leg and "coordinates" in leg["geometry"]:
             leg_info["coordinates"] = leg["geometry"]["coordinates"]
-            
+
         # Extract instructions
         if "instructions" in leg:
             for instruction in leg["instructions"]:
@@ -83,7 +85,7 @@ async def get_public_transport_route(start_point, end_point, departure_time, _db
             first_stop = leg["stops"][0]
             stop_name = first_stop.get("stop_name", "Unknown Stop")
             stop_time = first_stop.get("time")
-            
+
             if stop_time is None:
                 stop_time = leg.get("departure_time")
                 print(stop_time)
@@ -97,7 +99,7 @@ async def get_public_transport_route(start_point, end_point, departure_time, _db
             )
             stop_result = cursor.fetchone()
             cursor.close()
-            
+
             for stop in leg.get("stops", []):
                 stop_time = stop.get(
                     "departure_time", stop.get("arrival_time", "Unknown time")
@@ -105,19 +107,28 @@ async def get_public_transport_route(start_point, end_point, departure_time, _db
                 leg_info["stops"].append(
                     {"stop_name": stop["stop_name"], "time": stop_time}
                 )
-            
+
             if stop_result:
                 stop_id = stop_result[0]
 
                 # Find the route based on stop_id and time
                 gtfs_result = get_next_trips_for_stop(_db, stop_id, stop_seconds)
                 if gtfs_result:
-                    trip_id, route_id, route_short_name, route_long_name, direction_id, *_ = gtfs_result[0]
-                    leg_info["route"] = [{
-                        "route_id": route_id,
-                        "route_short_name": route_short_name,
-                        "route_long_name": route_long_name,
-                }]
+                    (
+                        trip_id,
+                        route_id,
+                        route_short_name,
+                        route_long_name,
+                        direction_id,
+                        *_,
+                    ) = gtfs_result[0]
+                    leg_info["route"] = [
+                        {
+                            "route_id": route_id,
+                            "route_short_name": route_short_name,
+                            "route_long_name": route_long_name,
+                        }
+                    ]
 
         route_data["legs"].append(leg_info)
 

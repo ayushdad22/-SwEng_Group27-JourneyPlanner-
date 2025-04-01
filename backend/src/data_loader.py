@@ -39,26 +39,28 @@ async def plate_code_to_atco(stop_code):
     result = result[0] if result else None
     return result
 
+
 async def plate_to_atco(atco_code):
     if not atco_to_plate:  # First time loading
         with open(naptan_file_path, mode="r", encoding="utf-8") as file:
             reader = csv.reader(file)
             next(reader)  # Skip the header row
-    
+
             for row in reader:
                 if len(row) >= 2:  # Ensure there are at least two columns
                     current_atco_code = row[0].strip()
-                    plate_code = row[1].strip() if row[1].strip() else None  # Handle empty values
-            
+                    plate_code = (
+                        row[1].strip() if row[1].strip() else None
+                    )  # Handle empty values
+
                     if current_atco_code:  # Only add valid AtcoCodes
                         atco_to_plate[current_atco_code] = plate_code
-    
+
     for key, value in atco_to_plate.items():
-        if value == atco_code:  
+        if value == atco_code:
             return key  # Return the corresponding ATCO code
-    
+
     return None  # If no match is found
-    
 
 
 # Takes in route number as input and returns corresponding code & start/endpoints

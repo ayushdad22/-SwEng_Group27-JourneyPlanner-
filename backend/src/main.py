@@ -1,7 +1,10 @@
 import os
-from fastapi import FastAPI, status, Response
+import httpx
+from fastapi import FastAPI, status, Response, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from starlette.background import BackgroundTask
 from google.protobuf.json_format import MessageToJson
 
 from .spa import SPAStaticFiles
@@ -200,26 +203,30 @@ async def get_stop(stop_code: str, current_time: str):
     stime = time.time()
     # Fetch trip updates from GTFSRClient
     trips = await GTFSRClient().get_trip_updates()
-    
+
     stop_id = await plate_to_atco(stop_code)
-    
+
     if stop_id is None:
         return {"error": "Invalid stop ID. Please check the input."}
-    
+
     # Convert inputted time from ISO 8601 to seconds
     try:
-        now = datetime.fromisoformat(current_time.rstrip("Z")).replace(tzinfo=timezone.utc)
+        now = datetime.fromisoformat(current_time.rstrip("Z")).replace(
+            tzinfo=timezone.utc
+        )
         current_seconds = now.hour * 3600 + now.minute * 60 + now.second
     except ValueError:
-        return {"error": "Invalid time format. Use ISO 8601 format with 'Z' (ex, YYYY-MM-DDTHH:MM:SSZ)"}
-    
+        return {
+            "error": "Invalid time format. Use ISO 8601 format with 'Z' (ex, YYYY-MM-DDTHH:MM:SSZ)"
+        }
+
     # Get trips passing through stop (-7200 to allow for checking late arrivals)
     results = get_next_trips_for_stop(_db, stop_id, current_seconds - 7200)
-    
+
     trip_ids = [row[0] for row in results]
     if not trip_ids:
         return {"error": "No trips found for the given stop and time."}
-    
+
     # Pre-process real-time updates - create a lookup dictionary for quick access
     realtime_updates = {}
     for entity in trips.entity:
@@ -229,20 +236,31 @@ async def get_stop(stop_code: str, current_time: str):
                 stop_updates = {}
                 for stu in entity.trip_update.stop_time_update:
                     stop_updates[stu.stop_id] = {
-                        "arrival_delay": stu.arrival.delay if stu.HasField("arrival") else 0,
-                        "departure_delay": stu.departure.delay if stu.HasField("departure") else 0,
+                        "arrival_delay": (
+                            stu.arrival.delay if stu.HasField("arrival") else 0
+                        ),
+                        "departure_delay": (
+                            stu.departure.delay if stu.HasField("departure") else 0
+                        ),
                         "schedule_relationship": stu.schedule_relationship,
                     }
                 realtime_updates[trip_id] = {
                     "trip_update": entity.trip_update,
-                    "stop_updates": stop_updates
+                    "stop_updates": stop_updates,
                 }
 
     # Prepare stop data
     stops_data = []
     seen_times = set()
-    for trip_id, route_id, route_short_name, route_long_name, direction_id, stop_id, arrival_time in results:
-
+    for (
+        trip_id,
+        route_id,
+        route_short_name,
+        route_long_name,
+        direction_id,
+        stop_id,
+        arrival_time,
+    ) in results:
         # Convert HH:MM:SS to seconds
         try:
             hh, mm, ss = map(int, arrival_time.split(":"))
@@ -261,32 +279,35 @@ async def get_stop(stop_code: str, current_time: str):
 
         # Adjust arrival time
         updated_arrival_seconds = arrival_seconds + delay
-    
+
         # Skip trips if they have already arrived
         if updated_arrival_seconds <= current_seconds:
             continue
-        
-        # Skip duplicate trips 
+
+        # Skip duplicate trips
         if updated_arrival_seconds in seen_times:
             continue
-        
+
         seen_times.add(updated_arrival_seconds)
-        
+
         updated_arrival_time = f"{updated_arrival_seconds // 3600:02d}:{(updated_arrival_seconds % 3600) // 60:02d}:{updated_arrival_seconds % 60:02d}"
 
-        stops_data.append({
-            "trip_id": trip_id,
-            "route_id": route_id,
-            "route_short_name": route_short_name,
-            "route_long_name": route_long_name,
-            "direction_id": direction_id,
-            "scheduled_arrival_time": arrival_time,
-            "updated_arrival_time": updated_arrival_time,
-            "delay_seconds": delay
-        })
-        
+        stops_data.append(
+            {
+                "trip_id": trip_id,
+                "route_id": route_id,
+                "route_short_name": route_short_name,
+                "route_long_name": route_long_name,
+                "direction_id": direction_id,
+                "scheduled_arrival_time": arrival_time,
+                "updated_arrival_time": updated_arrival_time,
+                "delay_seconds": delay,
+            }
+        )
+
     logger.info(time.time() - stime)
     return {"stop_id": stop_id, "stop_code": stop_code, "routes": stops_data}
+
 
 # Endpoint that accepts route_short_name as input and returns all remaining journeys scheduled for that route
 @api.get("/routes/{route_short_name}")
@@ -415,6 +436,29 @@ async def get_route_updates(
 
     logger.info(time.time() - stime)
     return route_updates
+
+
+@api.api_route("/maps/{path:path}")
+async def proxy_google_maps(path: str, request: Request):
+    """
+    Pass through route to the google maps api
+    """
+    print("test")
+
+    query_string = str(request.url.query)
+
+    url = f"https://maps.googleapis.com/maps/api/{path}"
+
+    if query_string:
+        url += f"?{query_string}"
+
+    async with httpx.AsyncClient() as client:
+        req = client.build_request("GET", url)
+        r = await client.send(req, stream=True)
+
+        return StreamingResponse(
+            r.aiter_raw(), background=BackgroundTask(r.aclose), headers=r.headers
+        )
 
 
 @api.get("/route_start_times/{route_short_name}")
