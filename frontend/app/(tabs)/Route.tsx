@@ -1,6 +1,7 @@
+"use client"
 
 import { Icon } from "react-native-elements"
-import type React from "react"
+import React from "react"
 import { useRef, useState, useEffect } from "react"
 import {
   Animated,
@@ -71,6 +72,12 @@ interface JourneyPlannerLeg {
     street_name: string
   }>
   stops: Array<{
+    lat: number
+    lon: number
+    name: string
+    id: string
+    arrival_time: any
+    departure_time: any
     stop_name: string
     time: string
   }>
@@ -249,8 +256,9 @@ const Route: React.FC = () => {
           if (mapRef.current) {
             mapRef.current.panTo({ lat: userLocation.lat, lng: userLocation.lon });
           }
-        }, (error) => {
-          console.error(error);
+        },
+        (error) => {
+          console.error("Error getting user location:", error);
         }
       );
     } else {
@@ -355,6 +363,12 @@ const Route: React.FC = () => {
     return { walking, transit, stopMarkers: markers };
   };
 
+  // Add states for different transit types
+  const [dartRoutes, setDartRoutes] = useState<Array<Array<Coord>>>([]);
+  const [luasRoutes, setLuasRoutes] = useState<Array<Array<Coord>>>([]);
+  const [busRoutes, setBusRoutes] = useState<Array<Array<Coord>>>([]);
+  const [otherTransitRoutes, setOtherTransitRoutes] = useState<Array<Array<Coord>>>([]);
+
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
     console.log("Selected coordinates:", lat, lng);
@@ -362,7 +376,6 @@ const Route: React.FC = () => {
     setSearchCoord(start);
     setSearchedLocation(placeName || `${lat}, ${lng}`);
     setHasSearched(true);
-    
 
     // Use currentLocation if available, otherwise fall back to trinityCollege
     const destination = currentLocation || new Coord(trinityCollege.lat, trinityCollege.lng);
@@ -378,7 +391,10 @@ const Route: React.FC = () => {
       .then((data: JourneyPlannerResponse) => {
         // Process the journey planner response
         const walkingSegments: Array<Array<Coord>> = [];
-        const transitSegments: Array<Array<Coord>> = [];
+        const dartSegments: Array<Array<Coord>> = [];
+        const luasSegments: Array<Array<Coord>> = [];
+        const busSegments: Array<Array<Coord>> = [];
+        const otherTransitSegments: Array<Array<Coord>> = [];
         const markers: Array<{position: Coord, name: string, time: string}> = [];
         
         // Process each leg of the journey
@@ -391,50 +407,69 @@ const Route: React.FC = () => {
           if (leg.type === 'walk') {
             walkingSegments.push(coordObjects);
           } else {
-            // All non-walking segments (bus, train, etc.) are considered transit
-            transitSegments.push(coordObjects);
-          
-            // Process stops for transit legs
-            if (leg.stops && leg.stops.length > 0) {
-              // Create markers for each stop
-              leg.stops.forEach((stop, index) => {
-                // Use the coordinate from the leg's coordinates array that corresponds to this stop
-                if (index < coordObjects.length) {
-                  markers.push({
-                    position: coordObjects[index],
-                    name: stop.stop_name,
-                    time: new Date(stop.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
-                  });
-                }
-              });
+            // Check route type for transit segments
+            if (leg.route && leg.route.length > 0) {
+              const routeShortName = leg.route[0].route_short_name;
+              
+              if (routeShortName === 'DART') {
+                dartSegments.push(coordObjects);
+              } else if (routeShortName.includes('Red') || routeShortName.includes('Green')) {
+                luasSegments.push(coordObjects);
+              } else if (/^\d+[A-Za-z]?$/.test(routeShortName)) {
+                // If route name is a number (possibly followed by a letter), it's likely a bus
+                busSegments.push(coordObjects);
+              } else {
+                otherTransitSegments.push(coordObjects);
+              }
+            } else {
+              // If no route info, add to other transit
+              otherTransitSegments.push(coordObjects);
             }
+        
+          // Process stops for transit legs
+          if (leg.stops && leg.stops.length > 0) {
+            // Create markers for each stop
+            leg.stops.forEach((stop, index) => {
+              // Use the coordinate from the leg's coordinates array that corresponds to this stop
+              if (index < coordObjects.length) {
+                markers.push({
+                  position: coordObjects[index],
+                  name: stop.stop_name,
+                  time: new Date(stop.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                });
+              }
+            });
           }
+        }
+      });
+    
+      setWalkingRoutes(walkingSegments);
+      setDartRoutes(dartSegments);
+      setLuasRoutes(luasSegments);
+      setBusRoutes(busSegments);
+      setOtherTransitRoutes(otherTransitSegments);
+      setStopMarkers(markers);
+
+      // Adjust map bounds to fit the route
+      if (mapRef.current && typeof window !== "undefined" && window.google) {
+        const bounds = new window.google.maps.LatLngBounds();
+      
+        // Add all coordinates to bounds
+        data.legs.forEach(leg => {
+          leg.coordinates.forEach(coord => {
+            bounds.extend(new window.google.maps.LatLng(coord[1], coord[0]));
+          });
         });
       
-        setWalkingRoutes(walkingSegments);
-        setTransitRoutes(transitSegments);
-        setStopMarkers(markers);
+        mapRef.current.fitBounds(bounds);
+      }
+    })
+    .catch((error) => console.error("Error fetching route:", error));
 
-        // Adjust map bounds to fit the route
-        if (mapRef.current && typeof window !== "undefined" && window.google) {
-          const bounds = new window.google.maps.LatLngBounds();
-        
-          // Add all coordinates to bounds
-          data.legs.forEach(leg => {
-            leg.coordinates.forEach(coord => {
-              bounds.extend(new window.google.maps.LatLng(coord[1], coord[0]));
-            });
-          });
-        
-          mapRef.current.fitBounds(bounds);
-        }
-      })
-      .catch((error) => console.error("Error fetching route:", error));
-
-    if (mapRef.current) {
-      mapRef.current.panTo({ lat, lng });
-    }
-  };
+  if (mapRef.current) {
+    mapRef.current.panTo({ lat, lng });
+  }
+};
 
   // Add a state to track which button is clicked
   const [clickedButton, setClickedButton] = useState<string | null>(null)
@@ -461,7 +496,10 @@ const Route: React.FC = () => {
     setHasSearched(false)
     setSearchCoord(null)
     setWalkingRoutes([])
-    setTransitRoutes([])
+    setDartRoutes([])
+    setLuasRoutes([])
+    setBusRoutes([])
+    setOtherTransitRoutes([])
     setClickedButton(null)
     setInstructionMarkers([])
     setStopMarkers([])
@@ -841,13 +879,40 @@ const Route: React.FC = () => {
               options={createPath("dotted", "#0F55FA", 6)} 
             />
           ))}
-          
-          {/* Render transit routes as solid green lines */}
-          {transitRoutes.map((route, index) => (
+
+          {/* Render DART routes as solid green lines */}
+          {dartRoutes.map((route, index) => (
             <Polyline 
-              key={`transit-${index}`}
+              key={`dart-${index}`}
               path={route.map(c => c.intoLatLng())} 
               options={createPath("solid", "#34A853", 6)} 
+            />
+          ))}
+
+          {/* Render Luas routes as solid blue lines */}
+          {luasRoutes.map((route, index) => (
+            <Polyline 
+              key={`luas-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#4285F4", 6)} 
+            />
+          ))}
+
+          {/* Render Bus routes as solid yellow lines */}
+          {busRoutes.map((route, index) => (
+            <Polyline 
+              key={`bus-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#FBBC05", 6)} 
+            />
+          ))}
+
+          {/* Render other transit routes as solid purple lines */}
+          {otherTransitRoutes.map((route, index) => (
+            <Polyline 
+              key={`other-${index}`}
+              path={route.map(c => c.intoLatLng())} 
+              options={createPath("solid", "#9C27B0", 6)} 
             />
           ))}
           
@@ -949,13 +1014,40 @@ const Route: React.FC = () => {
             options={createPath("dotted", "#0F55FA", 6)} 
           />
         ))}
-        
-        {/* Render transit routes as solid green lines */}
-        {transitRoutes.map((route, index) => (
+
+        {/* Render DART routes as solid green lines */}
+        {dartRoutes.map((route, index) => (
           <Polyline 
-            key={`transit-${index}`}
+            key={`dart-${index}`}
             path={route.map(c => c.intoLatLng())} 
             options={createPath("solid", "#34A853", 6)} 
+          />
+        ))}
+
+        {/* Render Luas routes as solid blue lines */}
+        {luasRoutes.map((route, index) => (
+          <Polyline 
+            key={`luas-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#4285F4", 6)} 
+          />
+        ))}
+
+        {/* Render Bus routes as solid yellow lines */}
+        {busRoutes.map((route, index) => (
+          <Polyline 
+            key={`bus-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#FBBC05", 6)} 
+          />
+        ))}
+
+        {/* Render other transit routes as solid purple lines */}
+        {otherTransitRoutes.map((route, index) => (
+          <Polyline 
+            key={`other-${index}`}
+            path={route.map(c => c.intoLatLng())} 
+            options={createPath("solid", "#9C27B0", 6)} 
           />
         ))}
         
@@ -1027,7 +1119,7 @@ const Route: React.FC = () => {
       </Animated.View>
     </View>
   </SafeAreaView>
-)};
+)}
 
 // Add new styles for top button positioning
 const styles = StyleSheet.create({
@@ -1209,3 +1301,4 @@ const createStopMarkerIcon = () => {
 }
 
 export default Route
+
