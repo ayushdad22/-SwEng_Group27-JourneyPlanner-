@@ -9,11 +9,12 @@ import { TimetableDisplay } from "@/components/timetable/TimetableDisplay";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { routesData } from '@/assets/routes';
+import { stopsData } from '@/assets/stops'
 import Fuse from 'fuse.js';
 import { ThemedText } from "@/components/ThemedText";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { StyleSheet } from "react-native";
-const fuseOptions = {
+const routeOptions = {
     threshold: 0.3,
     limit: 5,
     keys: [
@@ -21,8 +22,19 @@ const fuseOptions = {
         "title"
     ]
 };
+const stopOptions = {
+    threshold: 0.3,
+    limit: 5,
+    keys: [
+        "plateCode",
+        "name",
+        "road"
+    ]
+};
 
-const fuse = new Fuse(routesData, fuseOptions);
+const routeSearch = new Fuse(routesData, routeOptions);
+const stopSearch = new Fuse(stopsData, stopOptions);
+
 
 export default function TimeTable() {
     const [routeNo, setRouteNo] = useState<null | string>(null);
@@ -57,8 +69,11 @@ export default function TimeTable() {
     if (search !== '') makeSearch();
 
     const fuzzySearch = (search: string) => {
-        const results = fuse.search(search, fuseOptions)
+        const results = routeSearch.search(search, routeOptions)
         const routes = results.map(r => { return { name: r.item.title, id: r.item.route } })
+
+        console.log(stopSearch.search(search,stopOptions))
+
         setSearchResults(routes);
     }
 
