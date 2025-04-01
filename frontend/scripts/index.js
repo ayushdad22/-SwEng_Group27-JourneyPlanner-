@@ -15,7 +15,6 @@ for (let i = 0; i < routes.length; i++) {
     const lon = parseFloat(line[12]);
     if (lat > 53.65 || lat < 52.75 || lon < -6.56 || lon > -5.955) continue;
 
-    const atco = line[0];
     const plateCode = line[1];
     const name = line[2];
     const road = line[7]
@@ -23,7 +22,7 @@ for (let i = 0; i < routes.length; i++) {
 
     const route = line[1];
     const title = line[0];
-    routesData.push({atco, plateCode, name, road});
+    routesData.push({ plateCode, name, road});
 }
 
 fs.writeFileSync('stops.json', JSON.stringify(routesData));

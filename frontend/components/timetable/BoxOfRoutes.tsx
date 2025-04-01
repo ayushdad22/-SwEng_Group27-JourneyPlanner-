@@ -1,18 +1,33 @@
-import React, { SetStateAction, useEffect, useLayoutEffect, useState } from "react";
-import { ThemedView } from "../ThemedView";
-import { ThemedText } from "../ThemedText";
-import { Separator } from "tamagui";
-import { OpaqueColorValue, TouchableOpacity, View } from "react-native";
-import { useColorScheme } from "@/hooks/useColorScheme.web";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { StyleSheet } from "react-native";
-import { isFav, toggleFav } from "@/app/(tabs)/timetable";
+import React, {
+  SetStateAction,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react';
+import { ThemedView } from '../ThemedView';
+import { ThemedText } from '../ThemedText';
+import { Separator } from 'tamagui';
+import { OpaqueColorValue, TouchableOpacity, View } from 'react-native';
+import { useColorScheme } from '@/hooks/useColorScheme.web';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { StyleSheet } from 'react-native';
+import { isFav, SearchResult, toggleFav } from '@/app/(tabs)/timetable';
 
-export function BoxOfRoutes({ routes, title, setRouteNo: setRouteNo, update, setUpdate, hideFavourites }: boxOfRoutesProps) {
+export function BoxOfRoutes({
+  routes,
+  title,
+  setRouteNo: setRouteNo,
+  update,
+  setUpdate,
+  hideFavourites,
+  setStop,
+}: boxOfRoutesProps) {
   let colorScheme = useColorScheme();
-  let color = (colorScheme == 'light' ? 'light' : 'dark') as (string | OpaqueColorValue | undefined);
+  let color = (colorScheme == 'light' ? 'light' : 'dark') as
+    | string
+    | OpaqueColorValue
+    | undefined;
   const [routesArr, setRoutesArr] = useState<Route[]>([]);
-
 
   useEffect(() => {
     (async () => {
@@ -27,44 +42,64 @@ export function BoxOfRoutes({ routes, title, setRouteNo: setRouteNo, update, set
     })();
   }, [routes]);
 
-  function routeDisplay({ route, first }: { route: Route, first: Boolean }) {
-
+  function routeDisplay({ route, first }: { route: Route; first: Boolean }) {
     return (
-      <View key={route.id}>{first ? (<></>) : (<Separator />)}
+      <View key={route.id}>
+        {first ? <></> : <Separator />}
         <View style={styles.routeWrapper}>
-          <TouchableOpacity style={styles.routeName} onPress={() => setRouteNo(route.name)}>
+          <TouchableOpacity
+            style={styles.routeName}
+            onPress={() => {
+              if (route.type === 'stop') {
+                console.log(route.id);
+                const stop:SearchResult = {
+                  id: route.id,
+                  name: route.name,
+                  type: 'stop',
+                  score: 0
+                }
+                setStop(stop);
+                return;
+              }
+              setRouteNo(route.name);
+            }}>
             <ThemedText style={styles.title}>{route.name}</ThemedText>
             <Separator vertical={true}></Separator>
-            <ThemedText>{route.start}<MaterialCommunityIcons style={{ marginTop: 10 }} name="arrow-right-thin" size={18} color={color} />
-              {route.end}
+            <ThemedText>
+              {route.start}
+              {route.end ? ' - ' + route.end : ''}
             </ThemedText>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.favourite} onPress={() => { toggleFav(route); setUpdate(!update) }}>
-<MaterialCommunityIcons name={route.fav ? "heart" : "heart-outline"} size={28} color={color} />
+          <TouchableOpacity
+            style={styles.favourite}
+            onPress={() => {
+              toggleFav(route);
+              setUpdate(!update);
+            }}>
+            <MaterialCommunityIcons
+              name={route.fav ? 'heart' : 'heart-outline'}
+              size={28}
+              color={color}
+            />
           </TouchableOpacity>
         </View>
       </View>
-    )
+    );
   }
 
-
   return (
-    <ThemedView className="flex-col gap-2">
-      <ThemedView style={{}}><ThemedText type="subtitle">{title}</ThemedText></ThemedView>
-      {
-        routesArr.map((route, index) => {
-          if (hideFavourites && route.fav)
-            return;
-          const r = routeDisplay({ route, first: index == 0 });
-          return r;
-        }
-        )
-      }
+    <ThemedView className='flex-col gap-2'>
+      <ThemedView style={{}}>
+        <ThemedText type='subtitle'>{title}</ThemedText>
+      </ThemedView>
+      {routesArr.map((route, index) => {
+        if (hideFavourites && route.fav) return;
+        const r = routeDisplay({ route, first: index == 0 });
+        return r;
+      })}
     </ThemedView>
   );
 }
-
-
 
 const styles = StyleSheet.create({
   routeWrapper: {
@@ -81,30 +116,31 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   favourite: {
-    flexGrow: 0
+    flexGrow: 0,
   },
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    minWidth: 90
-  }
-})
+    minWidth: 90,
+  },
+});
 
 export type Route = {
-  name: string,
-  type: 'bus' | 'intercity' | 'dart' | 'green' | 'red',
-  start: string,
-  end: string,
-  id: string,
-  direction?: 0 | 1,
-  fav?: boolean
+  name: string;
+  type: 'bus' | 'intercity' | 'dart' | 'green' | 'red' | 'stop';
+  start: string;
+  end: string;
+  id: string;
+  direction?: 0 | 1;
+  fav?: boolean;
 };
 
 export type boxOfRoutesProps = {
-  title: string,
-  routes: Route[]
+  title: string;
+  routes: Route[];
   setRouteNo: Function;
-  update: boolean,
-  setUpdate: Function,
-  hideFavourites?: boolean
-}
+  update: boolean;
+  setUpdate: Function;
+  hideFavourites?: boolean;
+  setStop: Function;
+};
