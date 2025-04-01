@@ -13,7 +13,6 @@ trip_file_path = os.path.join(os.path.dirname(__file__), "..", "data", "trips.cs
 static_file_path = os.path.join(
     os.path.dirname(__file__), "..", "data", "stop_times.txt"
 )
-
 naptan_file_hash = hashlib.sha256(naptan_file_path.encode()).hexdigest()
 route_file_hash = hashlib.sha256(route_file_path.encode()).hexdigest()
 
