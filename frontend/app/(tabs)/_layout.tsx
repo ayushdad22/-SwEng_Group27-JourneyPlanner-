@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
+import { Ionicons } from "@expo/vector-icons"; // Import Ionicons
 import { HapticTab } from '@/components/HapticTab';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import TabBarBackground from '@/components/ui/TabBarBackground';
@@ -11,7 +12,6 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  console.log(colorScheme)
 
   return (
     <Tabs
@@ -28,13 +28,17 @@ export default function TabLayout() {
           default: {},
         }),
       }}>
+
       <Tabs.Screen
-        name="index"
+        name="Route"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Map',
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons size={28} name="map" color={color} />
+           ),
         }}
       />
+
       <Tabs.Screen
         name="timetable"
         options={{
@@ -42,6 +46,17 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,
         }}
       />
+
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'About',
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons size={28} name="information-outline" color={color} />
+          ),
+        }}
+      />
+    
       <Tabs.Screen
         name="GoogleMapSearch"
         options={{
@@ -58,6 +73,13 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="History"
+        options={{
+          href: null,
+          tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="RouteInput"
         options={{
           href: null,
           tabBarIcon: ({ color }) => <MaterialCommunityIcons name="timetable" size={28} color={color} />,

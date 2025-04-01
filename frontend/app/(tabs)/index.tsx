@@ -21,7 +21,7 @@ export default function HomeScreen() {
       <View style={styles.greenLine} />     
       <ThemedView style={styles.titleContainer}>
         <Image 
-          source={require("@/assets/images/LOGONB.png")} 
+          source={require("@/assets/images/ZLogo.png")} 
           style={styles.logoImage} 
         />
         <ThemedText type="title" style={styles.titleText}> Real Time Transport App</ThemedText>
@@ -41,8 +41,6 @@ export default function HomeScreen() {
             Simply input your destination and let Move Wise do the work for you! {"\n"}
             For daily use favourite your stops and access the time tables on the go! {"\n"}
           </ThemedText>
-        </Collapsible>
-        <Collapsible title="Future Goals">
           <ThemedText>
             In the future we aim to implement even more travel options! {"\n"}
             {"\n"}

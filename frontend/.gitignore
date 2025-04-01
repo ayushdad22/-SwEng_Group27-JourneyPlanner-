@@ -35,8 +35,12 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# android
+# Android
 .android
+android
+
+# Ios
+ios
 
 app-example
 
@@ -49,6 +53,6 @@ devenv.local.nix
 
 # pre-commit
 .pre-commit-config.yaml
-.local.properties
+local.properties
 
 result

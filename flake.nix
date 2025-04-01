@@ -3,19 +3,37 @@
 
   inputs = {
     deploy-rs.url = "github:serokell/deploy-rs";
+
+    bun2nix.url = "github:baileyluTCD/bun2nix";
+
+    # GTFS source for graphhopper
+    gtfs-data = {
+      url = "file+https://0x0.st/82SL.zip";
+      flake = false;
+    };
+
+    # Map data for graphhopper
+    osm-data = {
+      url = "https://download.geofabrik.de/europe/ireland-and-northern-ireland-240101.osm.pbf";
+      flake = false;
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
     deploy-rs,
+    gtfs-data,
+    osm-data,
     ...
   } @ inputs: let
-    url = "ec2-51-20-249-207.eu-north-1.compute.amazonaws.com";
+    url = "16.16.164.78";
 
     name = "realtime-transport-app";
 
     system = "x86_64-linux";
+
+    bun2nix = inputs.bun2nix.defaultPackage.${system};
   in {
     # Define the NixOS system to deploy
     nixosConfigurations.${name} = nixpkgs.lib.nixosSystem {
@@ -29,7 +47,7 @@
       ];
 
       specialArgs = {
-        inherit name url;
+        inherit name url bun2nix gtfs-data osm-data;
       };
     };
 

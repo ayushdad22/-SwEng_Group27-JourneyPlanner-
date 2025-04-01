@@ -1,21 +1,44 @@
-{pkgs, ...}: let
+{pkgs, ...} @ inputs: let
+  bun2nix = inputs.bun2nix.defaultPackage.${pkgs.system};
+
+  bunWrapper = with pkgs;
+    runCommandLocal "bun-wrapped" {
+      nativeBuildInputs = [
+        makeWrapper
+      ];
+    } ''
+      makeWrapper ${bun}/bin/bun $out/bin/bun \
+        --prefix PATH : ${lib.makeBinPath [nodejs]}
+
+      makeWrapper ${bun}/bin/bunx $out/bin/bunx \
+        --prefix PATH : ${lib.makeBinPath [nodejs]}
+    '';
+
   # Install node packages
   nodePackages = with pkgs.nodePackages; [
     prettier
   ];
+
+  systemPackages = with pkgs; [
+    zsh
+    bun2nix.bin
+    bunWrapper
+  ];
 in {
   # Load packages
-  packages = nodePackages;
+  packages = nodePackages ++ systemPackages;
 
   android = {
     enable = true;
     reactNative.enable = true;
   };
 
+  languages.javascript.npm.enable = pkgs.lib.mkForce false;
+
   scripts = {
     "run-in-frontend" = {
       exec = ''
-        cd frontend/ &> /dev/null; exec "$@"
+        cd frontend/ &> /dev/null; eval "$@"
       '';
       description = "Runs a passed command in the frontend directory regardless if it is ran in the root or not";
     };
@@ -25,18 +48,9 @@ in {
       '';
       description = "Creates a new android virtual device which is compatible with our project";
     };
-  };
-
-  # Install js and ts
-  languages = {
-    javascript = {
-      enable = true;
-      # Use bun to build instead of node for speed improvement
-      bun.enable = true;
-      npm.enable = true;
-    };
-
-    typescript.enable = true;
+    node.exec = "bun $@";
+    npm.exec = "bun $@";
+    npx.exec = "bunx $@";
   };
 
   # Pre commit hooks for code quality
@@ -53,7 +67,7 @@ in {
     frontend-format = {
       enable = true;
       name = "Frontend Code Format";
-      entry = ''sh -c "run-in-frontend prettier './app' && git add ."'';
+      entry = ''zsh -c "run-in-frontend prettier './app' && git add ."'';
       pass_filenames = false;
     };
   };
@@ -63,13 +77,11 @@ in {
 
   # Reload js deps on shell enter
   enterShell = ''
-    echo "Checking npm package install..."
     run-in-frontend bun install
-    echo "Producing lockfile..."
-    run-in-frontend npm install --package-lock-only
   '';
 
   outputs = {
-    production.web = import ./webDerivation.nix {inherit pkgs;};
+    web = pkgs.callPackage ./webDerivation.nix {inherit bun2nix;};
+    # android = pkgs.callPackage ./androidDerivation.nix {inherit bun2nix;};
   };
 }
