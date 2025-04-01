@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import { FontAwesome } from "@expo/vector-icons";
+import API_URL from "@/constants/API_URL";
 
 // Update the interface to include the onSearchStateChange prop
 export interface GooglePlacesInputProps {
@@ -107,7 +108,7 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = (
         }}
         requestUrl={{
           useOnPlatform: "web",
-          url: "http://localhost:8000/api/maps",
+          url: `${API_URL}/api/maps`,
         }}
         enablePoweredByContainer={false}
         styles={{

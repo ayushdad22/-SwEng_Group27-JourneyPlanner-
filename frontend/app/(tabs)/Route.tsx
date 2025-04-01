@@ -1,96 +1,127 @@
-import { Icon } from "react-native-elements"
-import React from "react"
-import { useRef, useState, useEffect } from "react"
+import { Icon } from "react-native-elements";
+import React from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Animated,
   PanResponder,
+  Platform,
   SafeAreaView,
   StyleSheet,
+  Text,
   TouchableOpacity,
   useWindowDimensions,
-  Text,
   View,
-  Platform,
-} from "react-native"
-import { StatusBar } from "expo-status-bar"
-import { GoogleMap, LoadScript, Marker, Polyline } from "@react-google-maps/api"
-import History, { type HistoryItem } from "./History" // History panel component
-import RouteInput from "./RouteInput"
+} from "react-native";
+import { StatusBar } from "expo-status-bar";
+import {
+  GoogleMap,
+  LoadScript,
+  Marker,
+  Polyline,
+} from "@react-google-maps/api";
+import History, { type HistoryItem } from "./History"; // History panel component
+import RouteInput from "./RouteInput";
+import API_URL from "../../constants/API_URL.ts";
 
 // Coordinates for Trinity College Dublin.
-const trinityCollege = { lat: 53.343793, lng: -6.254572 }
+const trinityCollege = { lat: 53.343793, lng: -6.254572 };
 // Default center for the map.
-const defaultCenter = { lat: 53.35014, lng: -6.266155 }
+const defaultCenter = { lat: 53.35014, lng: -6.266155 };
 // Map container style.
-const containerStyle = { width: "100%", height: "100%" }
+const containerStyle = { width: "100%", height: "100%" };
 
 declare global {
   interface Window {
-    google: any
+    google: any;
   }
 }
 
 class Coord {
-  lat: number
-  lon: number
+  lat: number;
+  lon: number;
 
   constructor(lat: number, lon: number) {
-    this.lat = lat
-    this.lon = lon
+    this.lat = lat;
+    this.lon = lon;
   }
 
   intoLatLng() {
     return {
       lat: this.lat,
       lng: this.lon,
-    }
+    };
   }
 }
 
 // Define interfaces for the journey planner API response
 interface JourneyPlannerLeg {
-  type: string
-  distance_meters: number
-  departure_time: string
-  arrival_time: string
-  duration_seconds: number
+  type: string;
+  distance_meters: number;
+  departure_time: string;
+  arrival_time: string;
+  duration_seconds: number;
   instructions: Array<{
-    text: string
-    street_name: string
-  }>
-  stops: any[]
-  coordinates?: number[][]
+    text: string;
+    street_name: string;
+  }>;
+  stops: any[];
+  coordinates?: number[][];
 }
 
 interface JourneyPlannerResponse {
-  total_distance_walked: number
-  total_time_seconds: number
-  total_transfers: number
-  coordinates: number[][]
-  legs: JourneyPlannerLeg[]
+  total_distance_walked: number;
+  total_time_seconds: number;
+  total_transfers: number;
+  coordinates: number[][];
+  legs: JourneyPlannerLeg[];
 }
 
 // Map Type Toggle Component
-const MapTypeToggle = ({ mapType, onMapTypeChange }: { mapType: string; onMapTypeChange: (type: string) => void }) => {
+const MapTypeToggle = (
+  { mapType, onMapTypeChange }: {
+    mapType: string;
+    onMapTypeChange: (type: string) => void;
+  },
+) => {
   return (
     <View style={styles.mapTypeContainer}>
       <TouchableOpacity
-        style={[styles.mapTypeButton, mapType === "roadmap" && styles.mapTypeButtonActive]}
+        style={[
+          styles.mapTypeButton,
+          mapType === "roadmap" && styles.mapTypeButtonActive,
+        ]}
         onPress={() => onMapTypeChange("roadmap")}
         activeOpacity={0.8}
       >
-        <Text style={[styles.mapTypeText, mapType === "roadmap" && styles.mapTypeTextActive]}>Map</Text>
+        <Text
+          style={[
+            styles.mapTypeText,
+            mapType === "roadmap" && styles.mapTypeTextActive,
+          ]}
+        >
+          Map
+        </Text>
       </TouchableOpacity>
       <TouchableOpacity
-        style={[styles.mapTypeButton, mapType === "satellite" && styles.mapTypeButtonActive]}
+        style={[
+          styles.mapTypeButton,
+          mapType === "satellite" && styles.mapTypeButtonActive,
+        ]}
         onPress={() => onMapTypeChange("satellite")}
         activeOpacity={0.8}
       >
-        <Text style={[styles.mapTypeText, mapType === "satellite" && styles.mapTypeTextActive]}>Satellite</Text>
+        <Text
+          style={[
+            styles.mapTypeText,
+            mapType === "satellite" && styles.mapTypeTextActive,
+          ]}
+        >
+          Satellite
+        </Text>
       </TouchableOpacity>
     </View>
-  )
-}
+  );
+};
 
 // Panel position enum
 enum PanelPosition {
@@ -109,10 +140,10 @@ const createCircleMarker = (color: string, scale = 1) => {
       strokeWeight: 2,
       strokeColor: "#FFFFFF",
       scale: 10 * scale,
-    }
+    };
   }
-  return null
-}
+  return null;
+};
 
 // Add this function after the createCircleMarker function
 const createPath = (type: string, color: string, weight = 6) => {
@@ -121,11 +152,11 @@ const createPath = (type: string, color: string, weight = 6) => {
       strokeColor: color,
       strokeWeight: weight,
       strokeOpacity: 1,
-    }
+    };
 
     // Apply different line styles based on type
     if (type === "dotted") {
-      options.strokeOpacity = 0
+      options.strokeOpacity = 0;
       options.icons = [
         {
           icon: {
@@ -137,9 +168,9 @@ const createPath = (type: string, color: string, weight = 6) => {
           },
           repeat: `${weight * 2}px`,
         },
-      ]
+      ];
     } else if (type === "dashed") {
-      options.strokeOpacity = 1
+      options.strokeOpacity = 1;
       options.icons = [
         {
           icon: {
@@ -150,10 +181,10 @@ const createPath = (type: string, color: string, weight = 6) => {
           },
           repeat: "20px",
         },
-      ]
+      ];
     }
 
-    return options
+    return options;
   }
 
   // Fallback options if window.google is not available
@@ -161,29 +192,29 @@ const createPath = (type: string, color: string, weight = 6) => {
     strokeColor: color,
     strokeOpacity: 1,
     strokeWeight: weight,
-  }
-}
+  };
+};
 
 const Route: React.FC = () => {
-  const { width, height } = useWindowDimensions()
-  const isDesktop = width >= 768
+  const { width, height } = useWindowDimensions();
+  const isDesktop = width >= 768;
 
   // Add a new state to track whether a search has been completed
-  const [hasSearched, setHasSearched] = useState(false)
-  const [searchedLocation, setSearchedLocation] = useState("")
+  const [hasSearched, setHasSearched] = useState(false);
+  const [searchedLocation, setSearchedLocation] = useState("");
 
-  const [mapType, setMapType] = useState<string>("roadmap")
+  const [mapType, setMapType] = useState<string>("roadmap");
 
   // State to store the search coordinate and the route path.
-  const [searchCoord, setSearchCoord] = useState<Coord | null>(null)
+  const [searchCoord, setSearchCoord] = useState<Coord | null>(null);
   // Update state to store route segments by type
-  const [walkingRoutes, setWalkingRoutes] = useState<Array<Array<Coord>>>([])
-  const [transitRoutes, setTransitRoutes] = useState<Array<Array<Coord>>>([])
-  const mapRef = useRef<any>(null)
+  const [walkingRoutes, setWalkingRoutes] = useState<Array<Array<Coord>>>([]);
+  const [transitRoutes, setTransitRoutes] = useState<Array<Array<Coord>>>([]);
+  const mapRef = useRef<any>(null);
 
   const onMapLoad = (map: any) => {
-    mapRef.current = map
-  }
+    mapRef.current = map;
+  };
 
   // Add a new state to track the user's current location
   const [currentLocation, setCurrentLocation] = useState<Coord | null>(null);
@@ -193,17 +224,23 @@ const Route: React.FC = () => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          const userLocation = new Coord(position.coords.latitude, position.coords.longitude);
+          const userLocation = new Coord(
+            position.coords.latitude,
+            position.coords.longitude,
+          );
           setCurrentLocation(userLocation);
-          
+
           // Center the map on the user's location
           if (mapRef.current) {
-            mapRef.current.panTo({ lat: userLocation.lat, lng: userLocation.lon });
+            mapRef.current.panTo({
+              lat: userLocation.lat,
+              lng: userLocation.lon,
+            });
           }
         },
         (error) => {
           console.error("Error getting user location:", error);
-        }
+        },
       );
     } else {
       console.error("Geolocation is not supported by this browser.");
@@ -229,48 +266,51 @@ const Route: React.FC = () => {
     setHasSearched(true);
 
     // Use currentLocation if available, otherwise fall back to trinityCollege
-    const destination = currentLocation || new Coord(trinityCollege.lat, trinityCollege.lng);
-    
+    const destination = currentLocation ||
+      new Coord(trinityCollege.lat, trinityCollege.lng);
+
     // Format the current date for the departure_time parameter
     const departureTime = formatDate(new Date());
-    
+
     // Use the journey_planner API instead of find_path
     fetch(
-      `http://localhost:8000/api/journey_planner?start_point=${start.lat},${start.lon}&end_point=${destination.lat},${destination.lon}&departure_time=${departureTime}`,
+      `${API_URL}/api/journey_planner?start_point=${start.lat},${start.lon}&end_point=${destination.lat},${destination.lon}&departure_time=${departureTime}`,
     )
       .then((res) => res.json())
       .then((data: JourneyPlannerResponse) => {
         // Process the journey planner response
         const walkingSegments: Array<Array<Coord>> = [];
         const transitSegments: Array<Array<Coord>> = [];
-        
+
         // Process each leg of the journey
-        data.legs.forEach(leg => {
+        data.legs.forEach((leg) => {
           // Convert coordinates to Coord objects
           const coords = leg.coordinates || data.coordinates;
-          const coordObjects = coords.map(coord => new Coord(coord[1], coord[0]));
-          
+          const coordObjects = coords.map((coord) =>
+            new Coord(coord[1], coord[0])
+          );
+
           // Add to appropriate segment array based on leg type
-          if (leg.type === 'walk') {
+          if (leg.type === "walk") {
             transitSegments.push(coordObjects);
           } else {
             // All non-walking segments (bus, train, etc.) are considered transit
             transitSegments.push(coordObjects);
           }
         });
-        
+
         setWalkingRoutes(walkingSegments);
         setTransitRoutes(transitSegments);
 
         // Adjust map bounds to fit the route
         if (mapRef.current && typeof window !== "undefined" && window.google) {
           const bounds = new window.google.maps.LatLngBounds();
-          
+
           // Add all coordinates to bounds
-          data.coordinates.forEach(coord => {
+          data.coordinates.forEach((coord) => {
             bounds.extend(new window.google.maps.LatLng(coord[1], coord[0]));
           });
-          
+
           mapRef.current.fitBounds(bounds);
         }
       })
@@ -282,64 +322,65 @@ const Route: React.FC = () => {
   };
 
   // Add a state to track which button is clicked
-  const [clickedButton, setClickedButton] = useState<string | null>(null)
+  const [clickedButton, setClickedButton] = useState<string | null>(null);
 
   // Modify the button press handlers to set the clicked button
   const handleBusPress = () => {
-    console.log("Bus stops button pressed")
-    setClickedButton("bus")
-  }
+    console.log("Bus stops button pressed");
+    setClickedButton("bus");
+  };
 
   const handleDartPress = () => {
-    console.log("Train stops button pressed")
-    setClickedButton("dart")
-    
-  }
+    console.log("Train stops button pressed");
+    setClickedButton("dart");
+  };
 
   const handleLuasPress = () => {
-    console.log("Tram stops button pressed")
-    setClickedButton("luas")
-  }
+    console.log("Tram stops button pressed");
+    setClickedButton("luas");
+  };
 
   // Add a function to reset the search and clicked button
   const handleResetSearch = () => {
-    setHasSearched(false)
-    setSearchCoord(null)
-    setWalkingRoutes([])
-    setTransitRoutes([])
-    setClickedButton(null)
-  }
+    setHasSearched(false);
+    setSearchCoord(null);
+    setWalkingRoutes([]);
+    setTransitRoutes([]);
+    setClickedButton(null);
+  };
 
   // Add a function to handle swapping locations
   const handleSwapLocations = () => {
     // In a real app, you would swap start and end locations
-    console.log("Swap locations")
-  }
+    console.log("Swap locations");
+  };
 
   // --- Mobile History Panel Logic ---
   // Define heights for different states of the panel
-  const collapsedPanelHeight = 30 // Just enough for the drag handle
-  const middlePanelHeight = 250 // Default middle position
-  const expandedPanelHeight = height * 0.8 // Expanded position (80% of screen)
+  const collapsedPanelHeight = 30; // Just enough for the drag handle
+  const middlePanelHeight = 250; // Default middle position
+  const expandedPanelHeight = height * 0.8; // Expanded position (80% of screen)
 
   // Track current panel position
-  const [panelPosition, setPanelPosition] = useState<PanelPosition>(PanelPosition.MIDDLE)
-  const panelHeight = useRef(new Animated.Value(middlePanelHeight)).current
+  const [panelPosition, setPanelPosition] = useState<PanelPosition>(
+    PanelPosition.MIDDLE,
+  );
+  const panelHeight = useRef(new Animated.Value(middlePanelHeight)).current;
 
   // Update panel height when position changes
   useEffect(() => {
-    let targetHeight: number
+    let targetHeight: number;
 
     switch (panelPosition) {
       case PanelPosition.COLLAPSED:
-        targetHeight = collapsedPanelHeight
-        break
+        targetHeight = collapsedPanelHeight;
+        break;
       case PanelPosition.MIDDLE:
-        targetHeight = middlePanelHeight
-        break
+        targetHeight = middlePanelHeight;
+        break;
       case PanelPosition.EXPANDED:
-        targetHeight = expandedPanelHeight
-        break
+        targetHeight = expandedPanelHeight;
+        break;
     }
 
     Animated.spring(panelHeight, {
@@ -347,89 +388,97 @@ const Route: React.FC = () => {
       tension: 40,
       friction: 10,
       useNativeDriver: false,
-    }).start()
-  }, [panelPosition, collapsedPanelHeight, middlePanelHeight, expandedPanelHeight])
+    }).start();
+  }, [
+    panelPosition,
+    collapsedPanelHeight,
+    middlePanelHeight,
+    expandedPanelHeight,
+  ]);
 
   // Move to next position based on direction
   const moveToNextPosition = (direction: "up" | "down") => {
     if (direction === "up") {
       if (panelPosition === PanelPosition.COLLAPSED) {
-        setPanelPosition(PanelPosition.MIDDLE)
+        setPanelPosition(PanelPosition.MIDDLE);
       } else if (panelPosition === PanelPosition.MIDDLE) {
-        setPanelPosition(PanelPosition.EXPANDED)
+        setPanelPosition(PanelPosition.EXPANDED);
       }
     } else {
       // direction === 'down'
       if (panelPosition === PanelPosition.EXPANDED) {
-        setPanelPosition(PanelPosition.MIDDLE)
+        setPanelPosition(PanelPosition.MIDDLE);
       } else if (panelPosition === PanelPosition.MIDDLE) {
-        setPanelPosition(PanelPosition.COLLAPSED)
+        setPanelPosition(PanelPosition.COLLAPSED);
       }
     }
-  }
+  };
 
   const panResponder = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, gestureState) => {
         // Only respond to vertical gestures
-        return Math.abs(gestureState.dy) > Math.abs(gestureState.dx) && Math.abs(gestureState.dy) > 5
+        return Math.abs(gestureState.dy) > Math.abs(gestureState.dx) &&
+          Math.abs(gestureState.dy) > 5;
       },
       onPanResponderMove: (_, gestureState) => {
         // Get current height based on position
-        let currentHeight: number
+        let currentHeight: number;
         switch (panelPosition) {
           case PanelPosition.COLLAPSED:
-            currentHeight = collapsedPanelHeight
-            break
+            currentHeight = collapsedPanelHeight;
+            break;
           case PanelPosition.MIDDLE:
-            currentHeight = middlePanelHeight
-            break
+            currentHeight = middlePanelHeight;
+            break;
           case PanelPosition.EXPANDED:
-            currentHeight = expandedPanelHeight
-            break
+            currentHeight = expandedPanelHeight;
+            break;
         }
 
         // Calculate new height based on gesture
-        let newHeight = currentHeight - gestureState.dy
+        let newHeight = currentHeight - gestureState.dy;
 
         // Constrain height to valid range
-        if (newHeight > expandedPanelHeight) newHeight = expandedPanelHeight
-        if (newHeight < collapsedPanelHeight) newHeight = collapsedPanelHeight
+        if (newHeight > expandedPanelHeight) newHeight = expandedPanelHeight;
+        if (newHeight < collapsedPanelHeight) newHeight = collapsedPanelHeight;
 
         // Update panel height during drag
-        panelHeight.setValue(newHeight)
+        panelHeight.setValue(newHeight);
       },
       onPanResponderRelease: (_, gestureState) => {
         // Detect flick based on velocity
-        const isFlickUp = gestureState.vy < -0.5
-        const isFlickDown = gestureState.vy > 0.5
+        const isFlickUp = gestureState.vy < -0.5;
+        const isFlickDown = gestureState.vy > 0.5;
 
         if (isFlickUp) {
-          moveToNextPosition("up")
+          moveToNextPosition("up");
         } else if (isFlickDown) {
-          moveToNextPosition("down")
+          moveToNextPosition("down");
         } else {
           // If not a flick, determine position based on current height and direction
           // @ts-ignore
-          const currentHeight = panelHeight.__getValue()
+          const currentHeight = panelHeight.__getValue();
 
           // Determine closest position based on current height
           if (currentHeight < (collapsedPanelHeight + middlePanelHeight) / 2) {
-            setPanelPosition(PanelPosition.COLLAPSED)
-          } else if (currentHeight < (middlePanelHeight + expandedPanelHeight) / 2) {
-            setPanelPosition(PanelPosition.MIDDLE)
+            setPanelPosition(PanelPosition.COLLAPSED);
+          } else if (
+            currentHeight < (middlePanelHeight + expandedPanelHeight) / 2
+          ) {
+            setPanelPosition(PanelPosition.MIDDLE);
           } else {
-            setPanelPosition(PanelPosition.EXPANDED)
+            setPanelPosition(PanelPosition.EXPANDED);
           }
         }
       },
     }),
-  ).current
+  ).current;
 
   // Add custom CSS for marker labels
   useEffect(() => {
     if (Platform.OS === "web" && typeof document !== "undefined") {
-      const style = document.createElement("style")
+      const style = document.createElement("style");
       style.textContent = `
       .marker-label {
         background-color: rgba(0, 0, 0, 0.7) !important;
@@ -440,32 +489,32 @@ const Route: React.FC = () => {
         text-align: center !important;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
       }
-    `
-      document.head.appendChild(style)
+    `;
+      document.head.appendChild(style);
 
       return () => {
-        document.head.removeChild(style)
-      }
+        document.head.removeChild(style);
+      };
     }
-  }, [])
+  }, []);
 
   // Add web-specific hover styles
   useEffect(() => {
     if (Platform.OS === "web" && typeof document !== "undefined") {
-      const style = document.createElement("style")
+      const style = document.createElement("style");
       style.textContent = `
       .map-button:hover {
         transform: translateY(-1px);
         box-shadow: 0 4px 8px rgba(0,0,0,0.15);
       }
-      `
-      document.head.appendChild(style)
+      `;
+      document.head.appendChild(style);
 
       return () => {
-        document.head.removeChild(style)
-      }
+        document.head.removeChild(style);
+      };
     }
-  }, [])
+  }, []);
 
   // Sample History Items for demonstration.
   const historyItems: HistoryItem[] = [
@@ -483,12 +532,12 @@ const Route: React.FC = () => {
       timeRange: "11:15 - 11:45",
       duration: "30 min",
     },
-  ]
+  ];
 
   // Map type change handler
   const handleMapTypeChange = (type: string) => {
-    setMapType(type)
-  }
+    setMapType(type);
+  };
 
   // Create marker icons without relying on window.google
   const createMarkerIcon = (url: string, anchorX: number, anchorY: number) => {
@@ -497,10 +546,10 @@ const Route: React.FC = () => {
         url,
         scaledSize: new window.google.maps.Size(36, 36),
         anchor: new window.google.maps.Point(anchorX, anchorY),
-      }
+      };
     }
-    return null
-  }
+    return null;
+  };
 
   // Add a new state to track when the user is actively searching
   const [isSearching, setIsSearching] = useState(false);
@@ -509,10 +558,10 @@ const Route: React.FC = () => {
   const renderTransportButtons = (isDesktopView: boolean) => {
     // Hide buttons completely when actively searching
     if (isSearching) return null;
-  
+
     // If searching and no button is clicked, don't show any buttons
     if (hasSearched && !clickedButton) return null;
-    
+
     // Create the buttons content
     const buttonsContent = (
       <>
@@ -522,8 +571,16 @@ const Route: React.FC = () => {
           onPress={handleBusPress}
           {...(Platform.OS === "web" ? { className: "map-button" } : {})}
         >
-          <Icon name="bus" type="font-awesome" size={16} color="#5f6368" style={styles.icon} />
-          <Text style={styles.buttonText}>{isDesktopView ? "Bus Stops" : "Bus"}</Text>
+          <Icon
+            name="bus"
+            type="font-awesome"
+            size={16}
+            color="#5f6368"
+            style={styles.icon}
+          />
+          <Text style={styles.buttonText}>
+            {isDesktopView ? "Bus Stops" : "Bus"}
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -532,8 +589,16 @@ const Route: React.FC = () => {
           onPress={handleLuasPress}
           {...(Platform.OS === "web" ? { className: "map-button" } : {})}
         >
-          <Icon name="train" type="font-awesome" size={16} color="#5f6368" style={styles.icon} />
-          <Text style={styles.buttonText}>{isDesktopView ? "Luas Stops" : "Luas"}</Text>
+          <Icon
+            name="train"
+            type="font-awesome"
+            size={16}
+            color="#5f6368"
+            style={styles.icon}
+          />
+          <Text style={styles.buttonText}>
+            {isDesktopView ? "Luas Stops" : "Luas"}
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -542,71 +607,123 @@ const Route: React.FC = () => {
           onPress={handleDartPress}
           {...(Platform.OS === "web" ? { className: "map-button" } : {})}
         >
-          <Icon name="subway" type="font-awesome" size={16} color="#5f6368" style={styles.icon} />
-          <Text style={styles.buttonText}>{isDesktopView ? "Dart Stops" : "Dart"}</Text>
+          <Icon
+            name="subway"
+            type="font-awesome"
+            size={16}
+            color="#5f6368"
+            style={styles.icon}
+          />
+          <Text style={styles.buttonText}>
+            {isDesktopView ? "Dart Stops" : "Dart"}
+          </Text>
         </TouchableOpacity>
       </>
     );
-    
+
     // If searching and a button is clicked, only show that button
     if (hasSearched && clickedButton) {
       if (clickedButton === "bus") {
         return (
-          <View style={isDesktopView ? styles.topButtonContainer : styles.topButtonContainerMobile}>
+          <View
+            style={isDesktopView
+              ? styles.topButtonContainer
+              : styles.topButtonContainerMobile}
+          >
             <TouchableOpacity
               style={styles.button}
               activeOpacity={0.8}
               onPress={handleBusPress}
               {...(Platform.OS === "web" ? { className: "map-button" } : {})}
             >
-              <Icon name="bus" type="font-awesome" size={16} color="#5f6368" style={styles.icon} />
-              <Text style={styles.buttonText}>{isDesktopView ? "Bus Stops" : "Bus"}</Text>
+              <Icon
+                name="bus"
+                type="font-awesome"
+                size={16}
+                color="#5f6368"
+                style={styles.icon}
+              />
+              <Text style={styles.buttonText}>
+                {isDesktopView ? "Bus Stops" : "Bus"}
+              </Text>
             </TouchableOpacity>
           </View>
         );
       } else if (clickedButton === "luas") {
         return (
-          <View style={isDesktopView ? styles.topButtonContainer : styles.topButtonContainerMobile}>
+          <View
+            style={isDesktopView
+              ? styles.topButtonContainer
+              : styles.topButtonContainerMobile}
+          >
             <TouchableOpacity
               style={styles.button}
               activeOpacity={0.8}
               onPress={handleLuasPress}
               {...(Platform.OS === "web" ? { className: "map-button" } : {})}
             >
-              <Icon name="train" type="font-awesome" size={16} color="#5f6368" style={styles.icon} />
-              <Text style={styles.buttonText}>{isDesktopView ? "Luas Stops" : "Luas"}</Text>
+              <Icon
+                name="train"
+                type="font-awesome"
+                size={16}
+                color="#5f6368"
+                style={styles.icon}
+              />
+              <Text style={styles.buttonText}>
+                {isDesktopView ? "Luas Stops" : "Luas"}
+              </Text>
             </TouchableOpacity>
           </View>
         );
       } else if (clickedButton === "dart") {
         return (
-          <View style={isDesktopView ? styles.topButtonContainer : styles.topButtonContainerMobile}>
+          <View
+            style={isDesktopView
+              ? styles.topButtonContainer
+              : styles.topButtonContainerMobile}
+          >
             <TouchableOpacity
               style={styles.button}
               activeOpacity={0.8}
               onPress={handleDartPress}
               {...(Platform.OS === "web" ? { className: "map-button" } : {})}
             >
-              <Icon name="subway" type="font-awesome" size={16} color="#5f6368" style={styles.icon} />
-              <Text style={styles.buttonText}>{isDesktopView ? "Dart Stops" : "Dart"}</Text>
+              <Icon
+                name="subway"
+                type="font-awesome"
+                size={16}
+                color="#5f6368"
+                style={styles.icon}
+              />
+              <Text style={styles.buttonText}>
+                {isDesktopView ? "Dart Stops" : "Dart"}
+              </Text>
             </TouchableOpacity>
           </View>
         );
       }
     }
-    
+
     // If searching, show buttons at the top
     if (hasSearched) {
       return (
-        <View style={isDesktopView ? styles.topButtonContainer : styles.topButtonContainerMobile}>
+        <View
+          style={isDesktopView
+            ? styles.topButtonContainer
+            : styles.topButtonContainerMobile}
+        >
           {buttonsContent}
         </View>
       );
     }
-    
+
     // If not searching, show buttons at the bottom
     return (
-      <View style={isDesktopView ? styles.buttonContainer : styles.buttonContainerMobile}>
+      <View
+        style={isDesktopView
+          ? styles.buttonContainer
+          : styles.buttonContainerMobile}
+      >
         {buttonsContent}
       </View>
     );
@@ -617,7 +734,10 @@ const Route: React.FC = () => {
     return (
       <SafeAreaView style={styles.container}>
         <StatusBar style="dark" />
-        <LoadScript googleMapsApiKey="AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU" libraries={["places"]}>
+        <LoadScript
+          googleMapsApiKey="AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU"
+          libraries={["places"]}
+        >
           <GoogleMap
             mapContainerStyle={containerStyle}
             center={defaultCenter}
@@ -635,75 +755,83 @@ const Route: React.FC = () => {
                 // @ts-ignore
                 icon={createMarkerIcon(
                   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='%23DB4437' stroke='%23ffffff' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'%3E%3C/path%3E%3Ccircle cx='12' cy='10' r='3'%3E%3C/circle%3E%3C/svg%3E",
-                18,
-                36,
-              )}
-            />
-          )}
-          {currentLocation && (
-            <Marker
-              position={currentLocation.intoLatLng()}
-              // @ts-ignore
-              icon={createCircleMarker("#4285F4", 1.2)}
-            />
-          )}
-          
-          {/* Render walking routes as dotted blue lines */}
-          {walkingRoutes.map((route, index) => (
-            <Polyline 
-              key={`walking-${index}`}
-              path={route.map(c => c.intoLatLng())} 
-              options={createPath("dotted", "#0F55FA", 6)} 
-            />
-          ))}
-          
-          {/* Render transit routes as solid green lines */}
-          {transitRoutes.map((route, index) => (
-            <Polyline 
-              key={`transit-${index}`}
-              path={route.map(c => c.intoLatLng())} 
-              options={createPath("solid", "#34A853", 6)} 
-            />
-          ))}
-        </GoogleMap>
-      </LoadScript>
-      {/* Map Type Toggle */}
-      <MapTypeToggle mapType={mapType} onMapTypeChange={handleMapTypeChange} />
+                  18,
+                  36,
+                )}
+              />
+            )}
+            {currentLocation && (
+              <Marker
+                position={currentLocation.intoLatLng()}
+                // @ts-ignore
+                icon={createCircleMarker("#4285F4", 1.2)}
+              />
+            )}
 
-      {/* External search input for desktop positioned to the left with 35% width and margin */}
-      <View style={styles.searchContainerDesktop}>
-        {hasSearched && renderTransportButtons(true)}
-        {!hasSearched ? (
-          <RouteInput 
-            onPlaceSelected={handlePlaceSelected} 
-            onSearchStateChange={setIsSearching} 
-          />
-        ) : (
-          <RouteInput
-            startAddress="Your Current Location"
-            endAddress={searchedLocation}
-            onStartPress={() => handleResetSearch()}
-            onEndPress={() => console.log("End location pressed")}
-            onSwapPress={handleSwapLocations}
-          />
-        )}
-        {!hasSearched && renderTransportButtons(true)}
-      </View>
-      <View style={styles.desktopOverlay} pointerEvents="none">
-        <View style={styles.desktopHistory} pointerEvents="auto">
-          <History items={historyItems} />
+            {/* Render walking routes as dotted blue lines */}
+            {walkingRoutes.map((route, index) => (
+              <Polyline
+                key={`walking-${index}`}
+                path={route.map((c) => c.intoLatLng())}
+                options={createPath("dotted", "#0F55FA", 6)}
+              />
+            ))}
+
+            {/* Render transit routes as solid green lines */}
+            {transitRoutes.map((route, index) => (
+              <Polyline
+                key={`transit-${index}`}
+                path={route.map((c) => c.intoLatLng())}
+                options={createPath("solid", "#34A853", 6)}
+              />
+            ))}
+          </GoogleMap>
+        </LoadScript>
+        {/* Map Type Toggle */}
+        <MapTypeToggle
+          mapType={mapType}
+          onMapTypeChange={handleMapTypeChange}
+        />
+
+        {/* External search input for desktop positioned to the left with 35% width and margin */}
+        <View style={styles.searchContainerDesktop}>
+          {hasSearched && renderTransportButtons(true)}
+          {!hasSearched
+            ? (
+              <RouteInput
+                onPlaceSelected={handlePlaceSelected}
+                onSearchStateChange={setIsSearching}
+              />
+            )
+            : (
+              <RouteInput
+                startAddress="Your Current Location"
+                endAddress={searchedLocation}
+                onStartPress={() => handleResetSearch()}
+                onEndPress={() => console.log("End location pressed")}
+                onSwapPress={handleSwapLocations}
+              />
+            )}
+          {!hasSearched && renderTransportButtons(true)}
         </View>
-      </View>
-    </SafeAreaView>
-  )
-}
+        <View style={styles.desktopOverlay} pointerEvents="none">
+          <View style={styles.desktopHistory} pointerEvents="auto">
+            <History items={historyItems} />
+          </View>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   // Update the mobile render to use the new button positioning
   // --- Render for Mobile ---
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
-      <LoadScript googleMapsApiKey="AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU" libraries={["places"]}>
+      <LoadScript
+        googleMapsApiKey="AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU"
+        libraries={["places"]}
+      >
         <GoogleMap
           mapContainerStyle={containerStyle}
           center={defaultCenter}
@@ -721,84 +849,90 @@ const Route: React.FC = () => {
               // @ts-ignore
               icon={createMarkerIcon(
                 "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='%23DB4437' stroke='%23ffffff' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'%3E%3C/path%3E%3Ccircle cx='12' cy='10' r='3'%3E%3C/circle%3E%3C/svg%3E",
-              18,
-              36,
-            )}
-          />
-        )}
-        {currentLocation && (
+                18,
+                36,
+              )}
+            />
+          )}
+          {currentLocation && (
             <Marker
               position={currentLocation.intoLatLng()}
               // @ts-ignore
               icon={createCircleMarker("#4285F4", 1.2)}
             />
           )}
-          
-        {/* Render walking routes as dotted blue lines */}
-        {walkingRoutes.map((route, index) => (
-          <Polyline 
-            key={`walking-${index}`}
-            path={route.map(c => c.intoLatLng())} 
-            options={createPath("dotted", "#0F55FA", 6)} 
-          />
-        ))}
-        
-        {/* Render transit routes as solid green lines */}
-        {transitRoutes.map((route, index) => (
-          <Polyline 
-            key={`transit-${index}`}
-            path={route.map(c => c.intoLatLng())} 
-            options={createPath("solid", "#34A853", 6)} 
-          />
-        ))}
-      </GoogleMap>
-    </LoadScript>
-    {/* Map Type Toggle */}
-    <MapTypeToggle mapType={mapType} onMapTypeChange={handleMapTypeChange} />
 
-    {/* External search input overlay for mobile */}
-    <View style={styles.searchContainerMobile}>
-      {hasSearched && renderTransportButtons(false)}
-      {!hasSearched ? (
-        <RouteInput onPlaceSelected={handlePlaceSelected} onSearchStateChange={setIsSearching} />
-      ) : (
-        <RouteInput
-          startAddress="Your Current Location"
-          endAddress={searchedLocation}
-          onStartPress={() => handleResetSearch()}
-          onEndPress={() => console.log("End location pressed")}
-          onSwapPress={handleSwapLocations}
-        />
-      )}
-      {!hasSearched && renderTransportButtons(false)}
-    </View>
-    <View style={styles.overlayContainer} pointerEvents="none">
-      <Animated.View
-        style={[styles.historyPanel, { height: panelHeight }]}
-        pointerEvents="auto"
-        {...panResponder.panHandlers}
-      >
-        <TouchableOpacity
-          style={styles.dragHandleContainer}
-          onPress={() => {
-            // Toggle between positions on tap
-            if (panelPosition === PanelPosition.COLLAPSED) {
-              setPanelPosition(PanelPosition.MIDDLE)
-            } else if (panelPosition === PanelPosition.MIDDLE) {
-              setPanelPosition(PanelPosition.EXPANDED)
-            } else {
-              setPanelPosition(PanelPosition.MIDDLE)
-            }
-          }}
-          activeOpacity={0.7}
+          {/* Render walking routes as dotted blue lines */}
+          {walkingRoutes.map((route, index) => (
+            <Polyline
+              key={`walking-${index}`}
+              path={route.map((c) => c.intoLatLng())}
+              options={createPath("dotted", "#0F55FA", 6)}
+            />
+          ))}
+
+          {/* Render transit routes as solid green lines */}
+          {transitRoutes.map((route, index) => (
+            <Polyline
+              key={`transit-${index}`}
+              path={route.map((c) => c.intoLatLng())}
+              options={createPath("solid", "#34A853", 6)}
+            />
+          ))}
+        </GoogleMap>
+      </LoadScript>
+      {/* Map Type Toggle */}
+      <MapTypeToggle mapType={mapType} onMapTypeChange={handleMapTypeChange} />
+
+      {/* External search input overlay for mobile */}
+      <View style={styles.searchContainerMobile}>
+        {hasSearched && renderTransportButtons(false)}
+        {!hasSearched
+          ? (
+            <RouteInput
+              onPlaceSelected={handlePlaceSelected}
+              onSearchStateChange={setIsSearching}
+            />
+          )
+          : (
+            <RouteInput
+              startAddress="Your Current Location"
+              endAddress={searchedLocation}
+              onStartPress={() => handleResetSearch()}
+              onEndPress={() => console.log("End location pressed")}
+              onSwapPress={handleSwapLocations}
+            />
+          )}
+        {!hasSearched && renderTransportButtons(false)}
+      </View>
+      <View style={styles.overlayContainer} pointerEvents="none">
+        <Animated.View
+          style={[styles.historyPanel, { height: panelHeight }]}
+          pointerEvents="auto"
+          {...panResponder.panHandlers}
         >
-          <View style={styles.dragHandle} />
-        </TouchableOpacity>
-        <History items={historyItems} />
-      </Animated.View>
-    </View>
-  </SafeAreaView>
-)}
+          <TouchableOpacity
+            style={styles.dragHandleContainer}
+            onPress={() => {
+              // Toggle between positions on tap
+              if (panelPosition === PanelPosition.COLLAPSED) {
+                setPanelPosition(PanelPosition.MIDDLE);
+              } else if (panelPosition === PanelPosition.MIDDLE) {
+                setPanelPosition(PanelPosition.EXPANDED);
+              } else {
+                setPanelPosition(PanelPosition.MIDDLE);
+              }
+            }}
+            activeOpacity={0.7}
+          >
+            <View style={styles.dragHandle} />
+          </TouchableOpacity>
+          <History items={historyItems} />
+        </Animated.View>
+      </View>
+    </SafeAreaView>
+  );
+};
 
 // Add new styles for top button positioning
 const styles = StyleSheet.create({
@@ -903,9 +1037,9 @@ const styles = StyleSheet.create({
     elevation: 3,
     ...(Platform.OS === "web"
       ? {
-          cursor: "pointer" as any,
-          // Remove the hover styles from here as they're not valid React Native styles
-        }
+        cursor: "pointer" as any,
+        // Remove the hover styles from here as they're not valid React Native styles
+      }
       : {}),
   },
   buttonMargin: {
@@ -939,8 +1073,8 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     ...(Platform.OS === "web"
       ? {
-          cursor: "pointer" as any,
-        }
+        cursor: "pointer" as any,
+      }
       : {}),
   },
   mapTypeButtonActive: {
@@ -962,7 +1096,6 @@ const styles = StyleSheet.create({
     fontFamily: "Arial, sans-serif",
     textAlign: "center",
   },
-})
+});
 
-export default Route
-
+export default Route;
