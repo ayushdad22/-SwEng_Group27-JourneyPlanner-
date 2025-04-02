@@ -1,18 +1,27 @@
-"use client"
+"use client";
 
-import React from "react"
-import { useState } from "react"
-import { View, Text, StyleSheet, TouchableOpacity, Platform, Animated } from "react-native"
+import { useRouter } from "expo-router";
+import React from "react";
+import { useState } from "react";
+import {
+  Animated,
+  Platform,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export interface HistoryItem {
-  id: number
-  title: string
-  timeRange: string
-  duration: string
+  id: number;
+  title: string;
+  title_short: string;
+  timeRange: string;
+  duration: string;
 }
 
 interface HistoryProps {
-  items: HistoryItem[]
+  items: HistoryItem[];
 }
 
 const HistoryItemComponent = ({
@@ -20,30 +29,37 @@ const HistoryItemComponent = ({
   index,
   itemsLength,
 }: { item: HistoryItem; index: number; itemsLength: number }) => {
-  const [isHovered, setIsHovered] = useState(false)
-  const [opacity] = useState(new Animated.Value(0))
+  const [isHovered, setIsHovered] = useState(false);
+  const [opacity] = useState(new Animated.Value(0));
 
-  const hoverHandlers =
-    Platform.OS === "web"
-      ? {
-          onMouseEnter: () => {
-            setIsHovered(true)
-            Animated.timing(opacity, {
-              toValue: 1,
-              duration: 150,
-              useNativeDriver: false,
-            }).start()
-          },
-          onMouseLeave: () => {
-            setIsHovered(false)
-            Animated.timing(opacity, {
-              toValue: 0,
-              duration: 150,
-              useNativeDriver: false,
-            }).start()
-          },
-        }
-      : {}
+  const router = useRouter();
+
+  const hoverHandlers = Platform.OS === "web"
+    ? {
+      onMouseEnter: () => {
+        setIsHovered(true);
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 150,
+          useNativeDriver: false,
+        }).start();
+      },
+      onMouseLeave: () => {
+        setIsHovered(false);
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: 150,
+          useNativeDriver: false,
+        }).start();
+      },
+    }
+    : {};
+
+  const switchToTimetable = () =>
+    router.push({
+      pathname: "/timetable",
+      params: { route: item.title_short },
+    });
 
   return (
     <View key={item.id} style={styles.itemContainer}>
@@ -59,7 +75,7 @@ const HistoryItemComponent = ({
       )}
       <TouchableOpacity
         style={styles.historyItem}
-        onPress={() => console.log(`Selected history item: ${item.title}`)}
+        onPress={switchToTimetable}
         activeOpacity={0.7}
         {...hoverHandlers}
       >
@@ -71,17 +87,22 @@ const HistoryItemComponent = ({
       </TouchableOpacity>
       {index !== itemsLength - 1 && <View style={styles.historySeparator} />}
     </View>
-  )
-}
+  );
+};
 
 const History: React.FC<HistoryProps> = ({ items }) => (
   <View style={styles.historyWrapper}>
     <Text style={styles.historyHeader}>History</Text>
     {items.map((item, index) => (
-      <HistoryItemComponent key={item.id} item={item} index={index} itemsLength={items.length} />
+      <HistoryItemComponent
+        key={item.id}
+        item={item}
+        index={index}
+        itemsLength={items.length}
+      />
     ))}
   </View>
-)
+);
 
 const styles = StyleSheet.create({
   historyWrapper: { flex: 1 },
@@ -114,8 +135,8 @@ const styles = StyleSheet.create({
     zIndex: 2,
     ...(Platform.OS === "web"
       ? {
-          cursor: "pointer",
-        }
+        cursor: "pointer",
+      }
       : {}),
   },
   historyTitle: { fontSize: 14, fontWeight: "600" },
@@ -126,6 +147,6 @@ const styles = StyleSheet.create({
     borderColor: "#ddd",
     marginVertical: 4,
   },
-})
+});
 
-export default History
+export default History;

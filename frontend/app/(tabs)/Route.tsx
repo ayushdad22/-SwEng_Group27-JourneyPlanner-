@@ -425,16 +425,22 @@ const Route: React.FC = () => {
 
   useEffect(() => {
     (async () => {
-      const history = JSON.parse(await AsyncStorage.getItem("route-history") || "[]");
+      try {
+        const history = JSON.parse(
+          await AsyncStorage.getItem("route-history") || "[]",
+        );
 
-      setHistoryItems(history);
-    })()
+        setHistoryItems(history);
+      } catch (e) {
+        await AsyncStorage.setItem("route-history", "[]");
+      }
+    })();
   }, []);
 
   useEffect(() => {
     (async () => {
       await AsyncStorage.setItem("route-history", JSON.stringify(historyItems));
-    })()
+    })();
   }, [historyItems]);
 
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
@@ -459,18 +465,35 @@ const Route: React.FC = () => {
       .then((res) => res.json())
       .then((data: JourneyPlannerResponse) => {
         for (const leg of data.legs) {
-          const name = leg.route?.map(rt => `${rt.route_short_name} (${rt.route_long_name})`).join(" - ");
+          const name = leg.route?.map((rt) =>
+            `${rt.route_short_name} (${rt.route_long_name})`
+          ).join(" - ");
+
+          const short = leg.route?.map((rt) => `${rt.route_short_name}`).join(
+            " - ",
+          );
 
           if (name == null || name.length == 0) continue;
+          if (short == null || short.length == 0) continue;
 
-          const timeConfig: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit" };
+          const timeConfig: Intl.DateTimeFormatOptions = {
+            hour: "2-digit",
+            minute: "2-digit",
+          };
 
-          const arrival = new Date(leg.arrival_time).toLocaleTimeString('en-GB', timeConfig);
-          const departure = new Date(leg.departure_time).toLocaleTimeString('en-GB', timeConfig);
+          const arrival = new Date(leg.arrival_time).toLocaleTimeString(
+            "en-GB",
+            timeConfig,
+          );
+          const departure = new Date(leg.departure_time).toLocaleTimeString(
+            "en-GB",
+            timeConfig,
+          );
 
-          setHistoryItems(prev => [...prev, {
+          setHistoryItems((prev) => [...prev, {
             id: historyItems.length,
             title: name,
+            title_short: short,
             timeRange: `${departure} - ${arrival}`,
             duration: `${Math.round(leg.duration_seconds / 60)} min`,
           }]);
