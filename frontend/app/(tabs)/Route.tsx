@@ -24,6 +24,7 @@ import {
 import History, { type HistoryItem } from "./History"; // History panel component
 import RouteInput from "./RouteInput";
 import API_URL from "../../constants/API_URL.ts";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Coordinates for Trinity College Dublin.
 const trinityCollege = { lat: 53.343793, lng: -6.254572 };
@@ -420,6 +421,22 @@ const Route: React.FC = () => {
     Array<Array<Coord>>
   >([]);
 
+  const [historyItems, setHistoryItems] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const history = JSON.parse(await AsyncStorage.getItem("route-history") || "[]");
+
+      setHistoryItems(history);
+    })()
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      await AsyncStorage.setItem("route-history", JSON.stringify(historyItems));
+    })()
+  }, [historyItems]);
+
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
     console.log("Selected coordinates:", lat, lng);
@@ -441,6 +458,24 @@ const Route: React.FC = () => {
     )
       .then((res) => res.json())
       .then((data: JourneyPlannerResponse) => {
+        for (const leg of data.legs) {
+          const name = leg.route?.map(rt => `${rt.route_short_name} (${rt.route_long_name})`).join(" - ");
+
+          if (name == null || name.length == 0) continue;
+
+          const timeConfig: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit" };
+
+          const arrival = new Date(leg.arrival_time).toLocaleTimeString('en-GB', timeConfig);
+          const departure = new Date(leg.departure_time).toLocaleTimeString('en-GB', timeConfig);
+
+          setHistoryItems(prev => [...prev, {
+            id: historyItems.length,
+            title: name,
+            timeRange: `${departure} - ${arrival}`,
+            duration: `${Math.round(leg.duration_seconds / 60)} min`,
+          }]);
+        }
+
         // Process the journey planner response
         const walkingSegments: Array<Array<Coord>> = [];
         const dartSegments: Array<Array<Coord>> = [];
@@ -731,24 +766,6 @@ const Route: React.FC = () => {
       };
     }
   }, []);
-
-  // Sample History Items for demonstration.
-  const historyItems: HistoryItem[] = [
-    { id: 1, title: "Bus 25B", timeRange: "14:10 - 14:42", duration: "32 min" },
-    { id: 2, title: "Bus 16", timeRange: "12:30 - 13:02", duration: "32 min" },
-    {
-      id: 3,
-      title: "Train DART",
-      timeRange: "13:05 - 13:35",
-      duration: "30 min",
-    },
-    {
-      id: 4,
-      title: "Luas Red",
-      timeRange: "11:15 - 11:45",
-      duration: "30 min",
-    },
-  ];
 
   // Map type change handler
   const handleMapTypeChange = (type: string) => {
