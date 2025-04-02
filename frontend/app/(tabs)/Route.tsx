@@ -25,6 +25,19 @@ import History, { type HistoryItem } from "./History"; // History panel componen
 import RouteInput from "./RouteInput";
 import API_URL from "../../constants/API_URL.ts";
 
+// Coordinates for Trinity College Dublin.
+const trinityCollege = { lat: 53.343793, lng: -6.254572 };
+// Default center for the map.
+const defaultCenter = { lat: 53.35014, lng: -6.266155 };
+// Map container style.
+const containerStyle = { width: "100%", height: "100%" };
+
+declare global {
+  interface Window {
+    google: any;
+  }
+}
+
 class Coord {
   lat: number;
   lon: number;
@@ -39,19 +52,6 @@ class Coord {
       lat: this.lat,
       lng: this.lon,
     };
-  }
-}
-
-// Coordinates for Trinity College Dublin.
-const trinityCollege = new Coord(53.343793, -6.254572);
-// Default center for the map.
-const defaultCenter = { lat: 53.35014, lng: -6.266155 };
-// Map container style.
-const containerStyle = { width: "100%", height: "100%" };
-
-declare global {
-  interface Window {
-    google: any;
   }
 }
 
@@ -428,12 +428,9 @@ const Route: React.FC = () => {
     setSearchedLocation(placeName || `${lat}, ${lng}`);
     setHasSearched(true);
 
-    console.log(`searchCoord: ${searchCoord}`);
-
     // Use currentLocation if available, otherwise fall back to trinityCollege
-    const destination = currentLocation || trinityCollege;
-    console.log(`destination: ${destination}`);
-    console.table(`destination: ${destination}`);
+    const destination = currentLocation ||
+      new Coord(trinityCollege.lat, trinityCollege.lng);
 
     // Format the current date for the departure_time parameter
     const departureTime = formatDate(new Date());
@@ -978,8 +975,6 @@ const Route: React.FC = () => {
 
   // --- Render for Desktop ---
   if (isDesktop) {
-    const location = currentLocation || trinityCollege;
-
     return (
       <SafeAreaView style={styles.container}>
         <StatusBar style="dark" />
@@ -1009,9 +1004,9 @@ const Route: React.FC = () => {
                 )}
               />
             )}
-            {location && (
+            {currentLocation && (
               <Marker
-                position={location.intoLatLng()}
+                position={currentLocation.intoLatLng()}
                 // @ts-ignore
                 icon={createCircleMarker("#4285F4", 1.2)}
               />
@@ -1022,7 +1017,7 @@ const Route: React.FC = () => {
               <Polyline
                 key={`walking-${index}`}
                 path={route.map((c) => c.intoLatLng())}
-                options={createPath("dotted", "#0F55FA", 6)}
+                options={createPath("dotted", "#FC6FDB", 6)}
               />
             ))}
 
@@ -1031,7 +1026,7 @@ const Route: React.FC = () => {
               <Polyline
                 key={`dart-${index}`}
                 path={route.map((c) => c.intoLatLng())}
-                options={createPath("solid", "#34A853", 6)}
+                options={createPath("solid", "#3df56e", 6)}
               />
             ))}
 
@@ -1040,7 +1035,7 @@ const Route: React.FC = () => {
               <Polyline
                 key={`luas-${index}`}
                 path={route.map((c) => c.intoLatLng())}
-                options={createPath("solid", "#4285F4", 6)}
+                options={createPath("solid", "#74CA76", 6)}
               />
             ))}
 
@@ -1166,7 +1161,7 @@ const Route: React.FC = () => {
             <Polyline
               key={`walking-${index}`}
               path={route.map((c) => c.intoLatLng())}
-              options={createPath("dotted", "#0F55FA", 6)}
+              options={createPath("dotted", "#FC6FDB", 6)}
             />
           ))}
 
@@ -1175,7 +1170,8 @@ const Route: React.FC = () => {
             <Polyline
               key={`dart-${index}`}
               path={route.map((c) => c.intoLatLng())}
-              options={createPath("solid", "#34A853", 6)}
+              options={createPath("solid", "#3df56e", 6)}
+            //34A853
             />
           ))}
 
@@ -1184,7 +1180,7 @@ const Route: React.FC = () => {
             <Polyline
               key={`luas-${index}`}
               path={route.map((c) => c.intoLatLng())}
-              options={createPath("solid", "#4285F4", 6)}
+              options={createPath("solid", "#74CA76", 6)}
             />
           ))}
 
