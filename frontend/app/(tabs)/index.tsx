@@ -49,7 +49,8 @@ export default function HomeScreen() {
             options we can encourage the use of public transport.{"\n"}
 
             Another one of our goals is to fully implement mobile functionanlty {"\n"}
-            while our app is available for Android users we want to imclude everyone.
+            while our app is available for Android users we want to  {"\n"}
+            include everyone.
           </ThemedText>
         </Collapsible>
       </ThemedView>
@@ -78,8 +79,8 @@ export default function HomeScreen() {
           <ThemedText> {"\n"}</ThemedText>
           <ThemedText>Luke Bailey - 2nd Year {"\n"}
             He created our developend environemnt, and is the go to person {"\n"}
-            when anything is broken. He had deployed our application so everyone {"\n"}
-            can access it.
+            when anything is broken. He had deployed our application  {"\n"}
+            so everyone can access it.
           </ThemedText>
         </Collapsible>
         <Collapsible title="Frontend">
@@ -99,8 +100,9 @@ export default function HomeScreen() {
           </ThemedText>
           <ThemedText> {"\n"}</ThemedText>
           <ThemedText>Zara Flanagan - 2nd Year {"\n"}
-            She along with Hanna created the About us page. She also helped Ayush {"\n"}
-            with showing the public transport stops on the map. 
+            She along with Hanna created the About us page. {"\n"}
+            She also helped Ayushwith showing the public {"\n"}
+            transport stops on the map. 
           </ThemedText>
         </Collapsible>
       </ThemedView>
@@ -121,7 +123,7 @@ export default function HomeScreen() {
         </Collapsible>
         <Collapsible title="Demonstrator">
           <ThemedText>Hriday Sanghvi {"\n"}
-            Our demontrator was always there for us if we had any questions {"\n"}
+            Our demontrator was always there for us if we {"\n"}
             had any questions during the project.{"\n"}
             {"\n"}
             Thank you for all your help Hriday!
