@@ -49,6 +49,8 @@ in {
 
         GRAPHHOPPER_KEY=
         GRAPHHOPPER_URL=http://localhost:8989
+
+        PLACES_KEY=
         EOF
       '';
       description = "Initializes a new .env file template with stubs for all the required keys";
