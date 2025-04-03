@@ -22,4 +22,9 @@ class Settings(BaseSettings):
     # Special environment variable we will set through nix instead of .env
     FRONTEND_SITE_DIR: str
 
+    GRAPHHOPPER_URL: str
+    GRAPHHOPPER_KEY: str
+
+    PLACES_KEY: str
+
     model_config = SettingsConfigDict(env_file=".env")
