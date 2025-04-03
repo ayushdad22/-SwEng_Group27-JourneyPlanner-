@@ -67,6 +67,12 @@ interface Stop {
   departure_time?: string;
 }
 
+interface Bus {
+  name: string;
+  lat: number;
+  lon: number;
+  timestamp: number;
+}
 // Update the JourneyPlannerLeg interface to include the proper stops type
 interface JourneyPlannerLeg {
   type: string;
@@ -464,16 +470,30 @@ const Route: React.FC = () => {
       `${API_URL}/api/journey_planner?start_point=${start.lat},${start.lon}&end_point=${destination.lat},${destination.lon}&departure_time=${departureTime}`,
     )
       .then((res) => res.json())
-      .then((data: JourneyPlannerResponse) => {
+      .then(async (data: JourneyPlannerResponse) => {
         for (const leg of data.legs) {
           const name = leg.route?.map((rt) =>
-            `${rt.route_short_name} (${rt.route_long_name})`
+            `${rt.route_short_name}`
           ).join(" - ");
-
+          const busFetchPromise = fetch(
+            `${API_URL}/api/bus/search?routes=${leg.route?.map(rt => rt.route_short_name).join(",")}`
+          )
+            .then(res => res.json())
+            .then(busData => {
+              // Process bus data here
+              console.log('Bus data:', busData);
+              return busData;
+            })
+            .catch(error => {
+              console.error('Error fetching bus data:', error);
+              return null;
+            });
+          
+          
           const short = leg.route?.map((rt) => `${rt.route_short_name}`).join(
             " - ",
           );
-
+          
           if (name == null || name.length == 0) continue;
           if (short == null || short.length == 0) continue;
 
