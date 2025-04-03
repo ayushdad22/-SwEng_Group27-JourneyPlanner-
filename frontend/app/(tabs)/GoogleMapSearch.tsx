@@ -1,14 +1,96 @@
-import React from "react";
-import { useEffect } from "react";
-import { Platform, StyleSheet, View } from "react-native";
-import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import React, { useEffect, useState } from "react";
+import {
+  FlatList,
+  Platform,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
+  Text,
+} from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
+import { useDebounce } from "use-debounce";
+
 import API_URL from "@/constants/API_URL";
 
 // Update the interface to include the onSearchStateChange prop
 export interface GooglePlacesInputProps {
   onPlaceSelected: (lat: number, lng: number, placeName?: string) => void;
   onSearchStateChange?: (isSearching: boolean) => void;
+}
+
+type Prediction = {
+  description: string;
+  place_id: string;
+};
+
+type Location = {
+  lat: number;
+  lng: number;
+};
+
+async function autocompletePlace(input: string): Promise<Prediction[]> {
+  const res = await fetch(
+    `${API_URL}/api/places/autocomplete`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        input,
+      }),
+    },
+  );
+
+  if (res.ok != true) {
+    console.error(`Failed to autocomplete place: ${await res.text()}`);
+
+    return [];
+  }
+
+
+  return await res.json();
+}
+
+function ClickablePrediction({ prediction, onPlaceSelected }: { prediction: Prediction, onPlaceSelected: (lat: number, lng: number, placeName?: string) => void }) {
+  const selectThisPrediction = () => {
+    fetchPlaceLatLon(prediction.place_id)
+      .then(coords => {
+        onPlaceSelected(coords.lat, coords.lng, prediction.description);
+      })
+  };
+
+  return <TouchableOpacity style={styles.row} onPress={selectThisPrediction}>
+    <Text style={styles.description}>{prediction.description}</Text>
+    <View style={styles.separator} />
+  </TouchableOpacity>
+}
+
+async function fetchPlaceLatLon(place_id: string): Promise<Location> {
+  const res = await fetch(
+    `${API_URL}/api/places/get_lat_lon`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        place_id,
+      }),
+    },
+  );
+
+  if (res.ok != true) {
+    console.error(`Failed to autocomplete place: ${await res.text()}`);
+
+    return {
+      lat: 0,
+      lng: 0
+    };
+  }
+
+  return await res.json();
 }
 
 // Add logic to detect when search is active
@@ -24,50 +106,18 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = (
     if (onSearchStateChange) onSearchStateChange(false);
   };
 
-  // Add hover styles for web platform
-  useEffect(() => {
-    if (Platform.OS === "web") {
-      // Create a style element if it doesn't exist
-      if (!document.getElementById("google-places-hover-style")) {
-        const style = document.createElement("style");
-        style.id = "google-places-hover-style";
-        style.innerHTML = `
-          .pac-container {
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            border: none;
-            margin-top: 5px;
-            padding: 8px 0;
-          }
-          .pac-item {
-            padding: 8px 16px;
-            cursor: pointer;
-            position: relative;
-            border-top: none;
-          }
-          .pac-item:hover {
-            background-color: #f0f0f0;
-          }
-          .pac-item-selected {
-            background-color: #f0f0f0;
-          }
-          .pac-icon {
-            margin-top: 3px;
-          }
-          .pac-item-query {
-            font-size: 14px;
-            padding-right: 5px;
-          }
-          .pac-matched {
-            font-weight: bold;
-          }
-        `;
-        document.head.appendChild(style);
-      }
-    }
-  }, []);
+  const [inputValue, setInputValue] = useState("");
+  const [searchText] = useDebounce(inputValue, 100);
 
-  // Add these props to the GooglePlacesAutocomplete component
+  const [predictions, setPredictions] = useState<Prediction[]>([]);
+
+  useEffect(() => {
+    autocompletePlace(searchText)
+      .then((autocompleteResults) => {
+        setPredictions(autocompleteResults)
+      });
+  }, [searchText]);
+
   return (
     <View style={styles.searchWrapper}>
       <FontAwesome
@@ -76,51 +126,22 @@ const GooglePlacesInput: React.FC<GooglePlacesInputProps> = (
         color="black"
         style={styles.searchIcon}
       />
-      <GooglePlacesAutocomplete
-        placeholder="Search"
-        fetchDetails={true}
-        onPress={(data, details = null) => {
-          if (details?.geometry?.location) {
-            const { lat, lng } = details.geometry.location;
-            onPlaceSelected(
-              lat,
-              lng,
-              data.description || details.formatted_address,
-            );
-            if (onSearchStateChange) onSearchStateChange(false);
-          }
+
+      <TextInput
+        onChangeText={(text) => {
+          setInputValue(text);
         }}
-        onFail={() => {
-          if (onSearchStateChange) onSearchStateChange(false);
-        }}
-        textInputProps={{
-          onFocus: handleFocus,
-          onBlur: handleBlur,
-          // Add a small delay to prevent flickering when selecting an item
-          onEndEditing: () =>
-            setTimeout(() => {
-              if (onSearchStateChange) onSearchStateChange(false);
-            }, 200),
-        }}
-        query={{
-          key: "AIzaSyDPZcm0tLo91Fqt4LOzvofdy8HKYvygyfU",
-          language: "en",
-        }}
-        requestUrl={{
-          useOnPlatform: "web",
-          url: `${API_URL}/api/maps`,
-        }}
-        enablePoweredByContainer={false}
-        styles={{
-          container: styles.placesContainer,
-          textInputContainer: styles.textInputContainer,
-          textInput: styles.textInput,
-          listView: styles.listView,
-          description: styles.description,
-          row: styles.row,
-          separator: styles.separator,
-          poweredContainer: styles.poweredContainer,
-        }}
+        placeholder="Search..."
+        style={styles.textInput}
+      />
+
+      <FlatList
+        style={styles.placesContainer}
+        data={predictions}
+        keyExtractor={(item: Prediction, _) => item.place_id}
+        renderItem={({ item }) => (
+          <ClickablePrediction prediction={item} onPlaceSelected={onPlaceSelected} />
+        )}
       />
     </View>
   );
@@ -147,6 +168,12 @@ const styles = StyleSheet.create({
       },
     }),
     position: "relative",
+    backgroundColor: "#fff",
+    paddingLeft: 40,
+    paddingRight: 16,
+    paddingVertical: 8,
+    borderTopWidth: 0,
+    borderBottomWidth: 0,
   },
   searchIcon: {
     position: "absolute",
@@ -156,14 +183,6 @@ const styles = StyleSheet.create({
   },
   placesContainer: {
     flex: 0,
-  },
-  textInputContainer: {
-    backgroundColor: "#fff",
-    paddingLeft: 40,
-    paddingRight: 16,
-    paddingVertical: 8,
-    borderTopWidth: 0,
-    borderBottomWidth: 0,
   },
   textInput: {
     height: 40,
@@ -210,6 +229,8 @@ const styles = StyleSheet.create({
   separator: {
     height: 1,
     backgroundColor: "#f0f0f0",
+    marginTop: 2,
+    marginBottom: 2
   },
   poweredContainer: {
     display: "none",

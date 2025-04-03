@@ -446,6 +446,7 @@ const Route: React.FC = () => {
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
     console.log("Selected coordinates:", lat, lng);
+
     const start = new Coord(lat, lng);
     setSearchCoord(start);
     setSearchedLocation(placeName || `${lat}, ${lng}`);
