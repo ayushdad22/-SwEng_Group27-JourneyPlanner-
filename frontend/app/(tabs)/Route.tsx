@@ -58,6 +58,19 @@ class Coord {
 
 // Define interfaces for the journey planner API response
 // Define a Stop interface
+interface JourneyInstruction {
+  type: string
+  icon: string
+  startTime: string
+  endTime: string
+  startLocation: string
+  endLocation: string
+  duration: string
+  distance?: string
+  routeName?: string
+  stopCount?: number
+  stopId?: string
+}
 interface Stop {
   id: string;
   name: string;
@@ -462,6 +475,73 @@ const Route: React.FC = () => {
         console.error('Error fetching live bus data:', error);
       });
   };
+   // Add a new state to store journey instructions
+   const [journeyInstructions, setJourneyInstructions] = useState<JourneyInstruction[]>([]);
+
+   // Add this function to generate journey instructions from the API response
+   const generateJourneyInstructions = (data: JourneyPlannerResponse) => {
+     const instructions: JourneyInstruction[] = [];
+     
+     data.legs.forEach((leg, index) => {
+       const startTime = new Date(leg.departure_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+       const endTime = new Date(leg.arrival_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+       const duration = Math.round(leg.duration_seconds / 60);
+       const distance = leg.type === 'walk' ? Math.round(leg.distance_meters) : undefined;
+       
+       // Determine start and end locations
+       let startLocation = '';
+       let endLocation = '';
+       
+       if (index === 0) {
+         // First leg starts at the search location
+         startLocation = searchedLocation;
+       } else {
+         // Other legs start at the end of the previous leg
+         startLocation = instructions[index - 1].endLocation;
+       }
+       
+       if (leg.stops && leg.stops.length > 0) {
+         // For transit legs, use the last stop name
+         endLocation = leg.stops[leg.stops.length - 1].stop_name;
+       } else if (index === data.legs.length - 1) {
+         // Last leg ends at the destination
+         endLocation = "Destination";
+       } else {
+         // Default end location
+         endLocation = "Next stop";
+       }
+       
+       // Create the instruction
+       const instruction: JourneyInstruction = {
+         type: leg.type,
+         icon: leg.type === 'walk' ? 'walking' : 'bus',
+         startTime,
+         endTime,
+         startLocation,
+         endLocation,
+         duration: `About ${duration} min`,
+         distance: distance ? `${distance} m` : undefined,
+         stopId: leg.stops && leg.stops.length > 0 ? `${leg.stops[0].stop_name}` : undefined,
+       };
+       
+       // Add route information for transit legs
+       if (leg.type !== 'walk' && leg.route && leg.route.length > 0) {
+         instruction.routeName = leg.route[0].route_short_name;
+         instruction.stopCount = leg.stops ? leg.stops.length : 0;
+         
+         // Set the correct icon based on route type
+         if (instruction.routeName === 'DART') {
+           instruction.icon = 'subway';
+         } else if (instruction.routeName.includes('Luas') || instruction.routeName.includes('Red') || instruction.routeName.includes('Green')) {
+           instruction.icon = 'train';
+         }
+       }
+       
+       instructions.push(instruction);
+     });
+     
+     return instructions;
+   };
 
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
@@ -613,6 +693,8 @@ const Route: React.FC = () => {
 
           mapRef.current.fitBounds(bounds);
         }
+        const journeyInstructions = generateJourneyInstructions(data);
+      setJourneyInstructions(journeyInstructions);
       })
       .catch((error) => console.error("Error fetching route:", error));
 
@@ -652,6 +734,7 @@ const Route: React.FC = () => {
     setClickedButton(null);
     setInstructionMarkers([]);
     setStopMarkers([]);
+    setJourneyInstructions([])
   };
 
   // Add a function to handle swapping locations

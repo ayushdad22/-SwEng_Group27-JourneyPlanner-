@@ -1880,7 +1880,7 @@
     "@expo/cli/qrcode-terminal" = {
       out_path = "@expo/cli/node_modules/qrcode-terminal";
       binaries = {
-        "qrcode-terminal" = "../@expo/cli/node_modules/qrcode-terminal/./bin/qrcode-terminal.js";
+        "qrcode-terminal" = "../@expo/cli/node_modules/qrcode-terminal/bin/qrcode-terminal.js";
       };
       pkg = fetchurl {
         name = "qrcode-terminal@0.11.0";
@@ -5905,6 +5905,16 @@
         hash = "sha256-f3YlVky3sn6RDh46e+5+W71LTCtiyhyU6AdAe/Ih8Es=";
       };
     };
+    "@types/object-hash" = {
+      out_path = "@types/object-hash";
+      binaries = {
+      };
+      pkg = fetchurl {
+        name = "@types/object-hash@3.0.6";
+        url = "https://registry.npmjs.org/@types/object-hash/-/object-hash-3.0.6.tgz";
+        hash = "sha256-5wDmesysUbNcfiJ3mVpTLWCreaP2kxbqvnPbA6u2eXY=";
+      };
+    };
     "@types/prop-types" = {
       out_path = "@types/prop-types";
       binaries = {
@@ -8140,7 +8150,7 @@
     "default-gateway/execa/cross-spawn/which" = {
       out_path = "default-gateway/node_modules/execa/node_modules/cross-spawn/node_modules/which";
       binaries = {
-        "which" = "../default-gateway/node_modules/execa/node_modules/cross-spawn/node_modules/which/./bin/which";
+        "which" = "../default-gateway/node_modules/execa/node_modules/cross-spawn/node_modules/which/bin/which";
       };
       pkg = fetchurl {
         name = "which@1.3.1";
@@ -8262,7 +8272,7 @@
     "detect-libc" = {
       out_path = "detect-libc";
       binaries = {
-        "detect-libc" = "../detect-libc/./bin/detect-libc.js";
+        "detect-libc" = "../detect-libc/bin/detect-libc.js";
       };
       pkg = fetchurl {
         name = "detect-libc@1.0.3";
@@ -8921,8 +8931,8 @@
     "esprima" = {
       out_path = "esprima";
       binaries = {
-        "esparse" = "../esprima/./bin/esparse.js";
-        "esvalidate" = "../esprima/./bin/esvalidate.js";
+        "esparse" = "../esprima/bin/esparse.js";
+        "esvalidate" = "../esprima/bin/esvalidate.js";
       };
       pkg = fetchurl {
         name = "esprima@4.0.1";
@@ -13914,7 +13924,7 @@
     "rc" = {
       out_path = "rc";
       binaries = {
-        "rc" = "../rc/./cli.js";
+        "rc" = "../rc/cli.js";
       };
       pkg = fetchurl {
         name = "rc@1.2.8";
@@ -15817,7 +15827,7 @@
     "temp/rimraf" = {
       out_path = "temp/node_modules/rimraf";
       binaries = {
-        "rimraf" = "../temp/node_modules/rimraf/./bin.js";
+        "rimraf" = "../temp/node_modules/rimraf/bin.js";
       };
       pkg = fetchurl {
         name = "rimraf@2.6.3";
@@ -16641,7 +16651,7 @@
     "which" = {
       out_path = "which";
       binaries = {
-        "node-which" = "../which/./bin/node-which";
+        "node-which" = "../which/bin/node-which";
       };
       pkg = fetchurl {
         name = "which@2.0.2";
@@ -16914,52 +16924,50 @@
   };
 
   # Build the node modules directory
-  nodeModules =
-    runCommand "node-modules" {
-      nativeBuildInputs = [
-        libarchive
-        makeWrapper
-      ];
-    } ''
-      mkdir -p $out/node_modules/.bin
+  nodeModules = runCommand "node-modules" {
+    nativeBuildInputs = [ 
+      libarchive 
+      makeWrapper
+    ];
+  } ''
+    mkdir -p $out/node_modules/.bin
 
-      # Extract a given package to it's destination
-      extract() {
-        local pkg=$1
-        local dest=$2
+    # Extract a given package to it's destination
+    extract() {
+      local pkg=$1
+      local dest=$2
+      
+      mkdir -p "$dest"
+      bsdtar --extract \
+        --file "$pkg" \
+        --directory "$dest" \
+        --strip-components=1 \
+        --no-same-owner \
+        --no-same-permissions
 
-        mkdir -p "$dest"
-        bsdtar --extract \
-          --file "$pkg" \
-          --directory "$dest" \
-          --strip-components=1 \
-          --no-same-owner \
-          --no-same-permissions
+      chmod -R a+X "$dest"
+    }
 
-        chmod -R a+X "$dest"
-      }
+    # Process each package
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: pkg: ''
+      echo "Installing package ${name}..."
 
-      # Process each package
-      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: pkg: ''
-          echo "Installing package ${name}..."
+      mkdir -p "$out/node_modules/${pkg.out_path}"
+      extract "${pkg.pkg}" "$out/node_modules/${pkg.out_path}"
+      
+      # Handle binaries if they exist
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (binName: binPath: ''
+        ln -sf "${binPath}" "$out/node_modules/.bin/${binName}"
+      '') pkg.binaries)}
+    '') packages)}
 
-          mkdir -p "$out/node_modules/${pkg.out_path}"
-          extract "${pkg.pkg}" "$out/node_modules/${pkg.out_path}"
+    # Force bun instead of node for script execution
+    makeWrapper ${bun}/bin/bun $out/bin/node
+    export PATH="$out/bin:$PATH"
 
-          # Handle binaries if they exist
-          ${lib.concatStringsSep "\n" (lib.mapAttrsToList (binName: binPath: ''
-              ln -sf "${binPath}" "$out/node_modules/.bin/${binName}"
-            '')
-            pkg.binaries)}
-        '')
-        packages)}
+    patchShebangs $out/node_modules
+  '';
 
-      # Force bun instead of node for script execution
-      makeWrapper ${bun}/bin/bun $out/bin/node
-      export PATH="$out/bin:$PATH"
-
-      patchShebangs $out/node_modules
-    '';
 in {
   inherit nodeModules packages;
 }
