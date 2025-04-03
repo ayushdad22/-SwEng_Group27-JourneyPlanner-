@@ -368,7 +368,7 @@ const Route: React.FC = () => {
       allCoords.forEach((coord, idx) => {
         const distance = Math.sqrt(
           Math.pow(coord.lat - stopCoord.lat, 2) +
-          Math.pow(coord.lon - stopCoord.lon, 2),
+            Math.pow(coord.lon - stopCoord.lon, 2),
         );
         if (distance < minDistance) {
           minDistance = distance;
@@ -491,13 +491,13 @@ const Route: React.FC = () => {
             timeConfig,
           );
 
-          setHistoryItems((prev) => [...prev, {
+          setHistoryItems((prev) => [{
             id: historyItems.length,
             title: name,
             title_short: short,
             timeRange: `${departure} - ${arrival}`,
             duration: `${Math.round(leg.duration_seconds / 60)} min`,
-          }]);
+          }, ...prev.slice(0, 4)]);
         }
 
         // Process the journey planner response
@@ -1105,8 +1105,9 @@ const Route: React.FC = () => {
                 position={marker.position.intoLatLng()}
                 // @ts-ignore
                 icon={getInstructionMarkerIcon(marker)}
-                title={`${marker.instruction}${marker.streetName ? ` onto ${marker.streetName}` : ""
-                  }`}
+                title={`${marker.instruction}${
+                  marker.streetName ? ` onto ${marker.streetName}` : ""
+                }`}
               />
             ))}
 
@@ -1212,7 +1213,7 @@ const Route: React.FC = () => {
               key={`dart-${index}`}
               path={route.map((c) => c.intoLatLng())}
               options={createPath("solid", "#3df56e", 6)}
-            //34A853
+              //34A853
             />
           ))}
 
@@ -1250,8 +1251,9 @@ const Route: React.FC = () => {
               position={marker.position.intoLatLng()}
               // @ts-ignore
               icon={getInstructionMarkerIcon(marker)}
-              title={`${marker.instruction}${marker.streetName ? ` onto ${marker.streetName}` : ""
-                }`}
+              title={`${marker.instruction}${
+                marker.streetName ? ` onto ${marker.streetName}` : ""
+              }`}
             />
           ))}
 
