@@ -1,6 +1,7 @@
 import os
+import requests
 import httpx
-from fastapi import FastAPI, status, Response, Request
+from fastapi import FastAPI, status, Response, Request, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -529,6 +530,38 @@ async def database():
     # process_trips_to_db()
     # calculate_direction()
     return 0
+
+
+class Bus(BaseModel):
+    name: str
+    lat: float
+    lon: float
+    timestamp: str
+
+
+@app.get("/bus/search")
+async def search_buses(route: str) -> list[Bus]:
+    """
+    # Bus Search
+
+    Returns all realtime busses for a given `route` i.e. all instances of the `E1` currently active
+    """
+    data = await GTFSRClient().get_vehicles()
+
+    route_name = await get_route_info_by_id(route)
+
+    return [
+        Bus.model_validate(
+            {
+                "name": route_name,
+                "lat": entity.vehicle.position.latitude,
+                "lon": entity.vehicle.position.longitude,
+                "timestamp": entity.vehicle.timestamp,
+            }
+        )
+        for entity in data.entity
+        if route_name.route_long_name.upper() == route.upper()
+    ]
 
 
 app.add_middleware(
