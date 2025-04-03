@@ -4,8 +4,16 @@ from fastapi import FastAPI, status, Response, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
 from starlette.background import BackgroundTask
 from google.protobuf.json_format import MessageToJson
+
+from .places import (
+    mkPlacesAutocompleteRequest,
+    Prediction,
+    mkPlacesLatLonRequest,
+    Location,
+)
 
 from .spa import SPAStaticFiles
 from collections import defaultdict
@@ -438,25 +446,38 @@ async def get_route_updates(
     return route_updates
 
 
-@api.api_route("/maps/{path:path}")
-async def proxy_google_maps(path: str, request: Request):
+class PlaceAutocompleteRequest(BaseModel):
+    input: str
+
+
+class PlaceLatLonRequest(BaseModel):
+    place_id: str
+
+
+@api.post("/places/autocomplete")
+async def autocomplete_places(req: PlaceAutocompleteRequest) -> list[Prediction]:
     """
-    Pass through route to the google maps api
+    Get a list of google places predictions for a given string
     """
-    query_string = str(request.url.query)
+    res = await mkPlacesAutocompleteRequest(req.input)
 
-    url = f"https://maps.googleapis.com/maps/api/{path}"
+    if res.status != "OK":
+        return []
 
-    if query_string:
-        url += f"?{query_string}"
+    return res.predictions
 
-    async with httpx.AsyncClient() as client:
-        req = client.build_request("GET", url)
-        r = await client.send(req, stream=True)
 
-        return StreamingResponse(
-            r.aiter_raw(), background=BackgroundTask(r.aclose), headers=r.headers
-        )
+@api.post("/places/get_lat_lon")
+async def get_lat_lon_places(req: PlaceLatLonRequest) -> Location:
+    """
+    Get the lat lon values for a given google places place_id
+    """
+    res = await mkPlacesLatLonRequest(req.place_id)
+
+    if res.status != "OK":
+        return Location.model_validate({"lat": 0.0, "lng": 0.0})
+
+    return res.result.geometry.location
 
 
 @api.get("/route_start_times/{route_short_name}")
