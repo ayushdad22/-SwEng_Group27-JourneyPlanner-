@@ -448,6 +448,20 @@ const Route: React.FC = () => {
       await AsyncStorage.setItem("route-history", JSON.stringify(historyItems));
     })();
   }, [historyItems]);
+  const [liveBuses, setLiveBuses] = useState<Bus[]>([]);
+
+  // Add a function to fetch live bus data
+  const fetchLiveBusData = (routeId: string) => {
+    fetch(`${API_URL}/api/bus/search?route=${routeId}`)
+      .then(res => res.json())
+      .then((busData: Bus[]) => {
+        console.log('Live bus data:', busData);
+        setLiveBuses(prev => [...prev, ...busData]);
+      })
+      .catch(error => {
+        console.error('Error fetching live bus data:', error);
+      });
+  };
 
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
@@ -470,26 +484,12 @@ const Route: React.FC = () => {
       `${API_URL}/api/journey_planner?start_point=${start.lat},${start.lon}&end_point=${destination.lat},${destination.lon}&departure_time=${departureTime}`,
     )
       .then((res) => res.json())
-      .then(async (data: JourneyPlannerResponse) => {
+      .then((data: JourneyPlannerResponse) => {
         for (const leg of data.legs) {
           const name = leg.route?.map((rt) =>
             `${rt.route_short_name}`
           ).join(" - ");
-          const busFetchPromise = fetch(
-            `${API_URL}/api/bus/search?routes=${leg.route?.map(rt => rt.route_short_name).join(",")}`
-          )
-            .then(res => res.json())
-            .then(busData => {
-              // Process bus data here
-              console.log('Bus data:', busData);
-              return busData;
-            })
-            .catch(error => {
-              console.error('Error fetching bus data:', error);
-              return null;
-            });
-          
-          
+      
           const short = leg.route?.map((rt) => `${rt.route_short_name}`).join(
             " - ",
           );
@@ -552,7 +552,7 @@ const Route: React.FC = () => {
                 routeShortName.includes("Green")
               ) {
                 luasSegments.push(coordObjects);
-              } else if (/^\d+[A-Za-z]?$/.test(routeShortName)) {
+              } else if (/^[A-Za-z]\d+$/.test(routeShortName)) {
                 // If route name is a number (possibly followed by a letter), it's likely a bus
                 busSegments.push(coordObjects);
               } else {
@@ -580,6 +580,16 @@ const Route: React.FC = () => {
                 }
               });
             }
+          }
+        });
+
+        data.legs.forEach(leg => {
+          if (leg.route && leg.route.length > 0) {
+            leg.route.forEach(route => {
+              if (route.route_short_name) {
+                fetchLiveBusData(route.route_short_name);
+              }
+            });
           }
         });
 
@@ -827,7 +837,20 @@ const Route: React.FC = () => {
     }
     return null;
   };
-
+  const createBusMarkerIcon = () =>{
+    if (typeof window !== "undefined" && window.google) {
+      return {
+        path: "M8 1a7 7 0 0 0-7 7v3.5c0 1.4.6 2.7 1.7 3.6V17a1 1 0 0 0 1 1h1.1a1 1 0 0 0 1-1v-1h5.4v1a1 1 0 0 0 1 1H13a1 1 0 0 0 1-1v-1.9c1-.9 1.7-2.2 1.7-3.6V8a7 7 0 0 0-7-7zm-5 8a5 5 0 0 1 10 0v3H3V9zm2.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z",
+        fillColor: "#FBBC05", // Yellow color for buses
+        fillOpacity: 1,
+        strokeWeight: 1,
+        strokeColor: "#000000",
+        scale: 1.5,
+        anchor: new window.google.maps.Point(8, 8),
+      };
+    }
+    return null;
+  }
   // Add a new state to track when the user is actively searching
   const [isSearching, setIsSearching] = useState(false);
 
@@ -1285,6 +1308,16 @@ const Route: React.FC = () => {
               // @ts-ignore
               icon={createStopMarkerIcon()}
               title={`${marker.name} (${marker.time})`}
+            />
+          ))}
+          {/* Render Live Bus markers */}
+          {liveBuses.map((bus, index) => (
+            <Marker
+               key={`bus-${index}`}
+              position={{ lat: bus.lat, lng: bus.lon }}
+              // @ts-ignore
+              icon={createBusMarkerIcon()}
+              title={`${bus.name} - Last updated: ${new Date(bus.timestamp * 1000).toLocaleTimeString()}`}
             />
           ))}
         </GoogleMap>
