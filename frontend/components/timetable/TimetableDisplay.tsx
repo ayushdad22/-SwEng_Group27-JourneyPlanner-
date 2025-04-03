@@ -11,6 +11,7 @@ import { TouchableOpacity } from 'react-native';
 import { RouteDisplay } from './RouteDisplay';
 import { addRecent, isFav, toggleFav } from '@/app/(tabs)/timetable';
 import { getRoute, Timetable } from '@/tools/RouteAPI';
+import { Text } from 'tamagui';
 
 export function TimetableDisplay({
   routeNo,
@@ -46,7 +47,6 @@ export function TimetableDisplay({
       const timetable = await getRoute(routeNo as string, direction);
       if (timetable instanceof Error) throw Error('Error with api');
       setTimetable(timetable);
-      console.log(timetable);
       setIndex(findClosest(timetable, new Date()));
       const routeObj = {
         name: routeNo as string,
@@ -55,7 +55,7 @@ export function TimetableDisplay({
         end: timetable.destination,
         id: timetable.id,
       };
-      addRecent(routeObj as Route);
+      if (!isFav) addRecent(routeObj as Route);
     } catch (e) {
       console.log(e);
       setRouteNo(null);
@@ -81,7 +81,7 @@ export function TimetableDisplay({
         paddingHorizontal: 10,
         paddingTop: 10,
         flexDirection: 'column',
-        gap: 10,
+        gap: 5,
       }}>
       <ThemedView style={styles.topBar}>
         <ThemedView className='flex-row gap-2'>
@@ -106,16 +106,18 @@ export function TimetableDisplay({
         <ThemedView
           className='flex-row gap-2'
           style={{ justifyContent: 'space-between' }}>
-          <ThemedView className='flex-row gap-2'>
+          <ThemedView
+            className='flex-row gap-2'
+            style={{ justifyContent: 'flex-start' }}>
             <ThemedView>
-              <ThemedText style={styles.title}>{routeNo}</ThemedText>
+              <Text style={styles.title}>{routeNo?.trim()}</Text>
             </ThemedView>
+            <Separator vertical={true} />
             <ThemedView>
               <ThemedText style={styles.title}>{timetable.name}</ThemedText>
             </ThemedView>
           </ThemedView>
-          <ThemedView className='flex-row gap-2 justify-end'>
-            {/* <MaterialCommunityIcons onPress={() => { }} name="clock-outline" size={32} color={color} /> */}
+          <ThemedView>
             <MaterialCommunityIcons
               onPress={() => {
                 setDirection(direction === 0 ? 1 : 0);
@@ -137,9 +139,14 @@ export function TimetableDisplay({
           <RouteDisplay trip={timetable.trips[index]} />
         )}
       </ScrollView>
+      <Separator />
       <ThemedView
         className='flex-row'
-        style={{ width: '100%', justifyContent: 'space-between' }}>
+        style={{
+          width: '100%',
+          justifyContent: 'space-between',
+          paddingBottom: 5,
+        }}>
         <MaterialCommunityIcons
           onPress={() => changeTimetable('pp', timetable, index, setIndex)}
           name='chevron-double-left'
@@ -149,6 +156,12 @@ export function TimetableDisplay({
         <MaterialCommunityIcons
           onPress={() => changeTimetable('p', timetable, index, setIndex)}
           name='chevron-left'
+          size={32}
+          color={color}
+        />
+        <MaterialCommunityIcons
+          onPress={() => changeTimetable('n', timetable, index, setIndex)}
+          name='clock-outline'
           size={32}
           color={color}
         />
@@ -184,7 +197,7 @@ const findClosest = (timetable: Timetable, time: Date): number => {
 };
 
 const changeTimetable = (
-  direction: 'pp' | 'p' | 'f' | 'ff',
+  direction: 'pp' | 'p' | 'n' | 'f' | 'ff',
   timetable: Timetable,
   index: number,
   setIndex: Function
@@ -203,6 +216,9 @@ const changeTimetable = (
       break;
     case 'ff':
       setIndex(timetable.trips.length - 1);
+      break;
+    case 'n':
+      setIndex(findClosest(timetable, new Date()));
       break;
   }
 };
@@ -228,7 +244,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    minWidth: 50,
   },
   topBar: {
     flexDirection: 'row',

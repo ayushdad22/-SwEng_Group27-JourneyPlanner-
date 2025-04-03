@@ -41,20 +41,18 @@ export function StopDisplay({
       await getAndSetStop();
     })();
   }, []);
-
   const getAndSetStop = async () => {
     try {
       const stopInfo = await getStop(stop);
       if (stopInfo instanceof Error) throw Error('Error with api');
       setStopInfo(stopInfo);
-      console.log('stopDisplay')
-      console.log(stopInfo);
       const routeObj = {
         name: stop.id as string,
         type: 'stop',
         start: stop.name,
         end: '',
         id: stop.id,
+        road: stop.road,
       };
       addRecent(routeObj as Route);
     } catch (e) {
@@ -71,6 +69,7 @@ export function StopDisplay({
       start: stop.name,
       end: '',
       id: stop.id,
+      road: stop.road,
     };
     setFav(await toggleFav(routeObj as Route));
   }
@@ -113,7 +112,7 @@ export function StopDisplay({
               <ThemedText style={styles.title}>{stopInfo.id}</ThemedText>
             </ThemedView>
             <ThemedView>
-              <ThemedText style={styles.title}>{stopInfo.name}</ThemedText>
+              <ThemedText style={styles.title}>{stop.name}</ThemedText>
             </ThemedView>
           </ThemedView>
           <ThemedView className='flex-row gap-2 justify-end'></ThemedView>
@@ -128,20 +127,44 @@ export function StopDisplay({
         ) : (
           <View className='flex-col gap-2'>
             {stopInfo.routes.map((route, index) => {
+              let transportIcon = '';
+              let color = '';
+              if (route.name === 'DART' || route.name === 'Commuter') {
+                transportIcon = 'train';
+                color = '#3df56e';
+              } else if (route.name === 'Green' || route.name === 'Red') {
+                transportIcon = 'tram';
+                color = '#74CA76';
+              } else {
+                transportIcon = 'bus-stop';
+                color = '#9C27B0';
+              }
               return (
                 <View key={index}>
                   {index == 0 ? <></> : <Separator />}
-                  <View style={styles.routeWrapper}>
-                    <TouchableOpacity
-                      style={styles.routeName}
-                      onPress={() => {
-                        setRouteNo(route.id);
-                      }}>
-                      <ThemedText style={styles.title}>{route.id}</ThemedText>
+                  <TouchableOpacity
+                    style={styles.routeContainer}
+                    onPress={() => {
+                      setRouteNo(route.id);
+                    }}>
+                    <View style={styles.iconAndId}>
+                      <MaterialCommunityIcons
+                        name={transportIcon as any}
+                        size={28}
+                        color={color}
+                      />
                       <Separator vertical={true}></Separator>
+                      <ThemedText style={styles.title}>{route.id}</ThemedText>
+                    </View>
+                    <Separator vertical={true}></Separator>
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexGrow: 1,
+                      }}>
                       <ThemedText>{route.name}</ThemedText>
-                    </TouchableOpacity>
-                    <View>
                       <SizableText
                         style={{
                           flexGrow: 1,
@@ -152,7 +175,7 @@ export function StopDisplay({
                         {route.scheduled_time.toLocaleTimeString().slice(0, 5)}
                       </SizableText>
                     </View>
-                  </View>
+                  </TouchableOpacity>
                 </View>
               );
             })}
@@ -164,6 +187,37 @@ export function StopDisplay({
 }
 
 const styles = StyleSheet.create({
+  routeContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    minHeight: 50,
+    gap: 5,
+  },
+  iconAndId: {
+    flexDirection: 'row',
+    alignContent: 'center',
+    alignItems: 'center',
+    gap: 5,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    minWidth: 50
+  },
+  name: {
+    flex: 1,
+    flexDirection: 'column',
+    textAlign: 'right',
+    gap: 1,
+    alignContent: 'center',
+    justifyContent: 'space-evenly',
+  },
+  icon: {
+    paddingLeft: 10,
+    alignContent: 'center',
+    alignItems: 'center',
+  },
   routeWrapper: {
     flex: 1,
     flexDirection: 'row',
@@ -180,11 +234,6 @@ const styles = StyleSheet.create({
   favourite: {
     flexGrow: 0,
     marginTop: 8,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    minWidth: 50,
   },
   topBar: {
     flexDirection: 'row',
@@ -248,8 +297,6 @@ const formatResponse = (
         scheduled_time: timeObj,
       };
     });
-    console.log('format response')
-    console.log(ret);
     return ret;
   } catch (e) {
     console.log(data);
@@ -262,11 +309,6 @@ export const getStop = async (
   time?: Date
 ): Promise<StopInfo | Error> => {
   if (!time) time = new Date();
-  console.log(
-    `http://127.0.0.1:8000/api/stops/${stop.id}?stop_code=${
-      stop.id
-    }&current_time=${time.toISOString()}`
-  );
   const res = await fetch(
     `http://127.0.0.1:8000/api/stops/${stop.id}?stop_code=${
       stop.id

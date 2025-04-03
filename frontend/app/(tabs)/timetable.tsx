@@ -1,7 +1,7 @@
 import { ThemedView } from '@/components/ThemedView';
 import { BoxOfRoutes, Route } from '@/components/timetable/BoxOfRoutes';
 import { TextInput, TouchableOpacity } from 'react-native';
-import { Separator, View } from 'tamagui';
+import { Separator, View, ScrollView } from 'tamagui';
 import React, { useEffect } from 'react';
 import { useState } from 'react';
 import { useColorScheme } from '@/hooks/useColorScheme';
@@ -15,6 +15,7 @@ import { ThemedText } from '@/components/ThemedText';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StyleSheet } from 'react-native';
 import { StopDisplay } from '@/components/timetable/StopDisplay';
+import { Text } from 'tamagui';
 const routeOptions = {
   threshold: 0.3,
   limit: 5,
@@ -92,7 +93,7 @@ export default function TimeTable() {
   };
 
   return (
-    <SafeAreaView className='flex-1'>
+    <SafeAreaView className='flex-1' style={{ backgroundColor: 'white' }}>
       <>
         {routeNo ? (
           <TimetableDisplay routeNo={routeNo} setRouteNo={setRouteNo} />
@@ -105,8 +106,8 @@ export default function TimeTable() {
                 setRouteNo={setRouteNo}
               />
             ) : (
-              <ThemedView className='flex-col p-2'>
-                <ThemedView className='flex'>
+              <ThemedView className='flex-col pt-2 px-2 h-full'>
+                <ThemedView className=''>
                   <ThemedView className='flex-row gap-2'>
                     <TextInput
                       className='grow shadow h-10 rounded-full p-4'
@@ -121,100 +122,104 @@ export default function TimeTable() {
                   <Separator className='mt-2' />
                 </ThemedView>
                 {search !== '' ? (
-                  <ThemedView>
+                  <ThemedView
+                    style={{ flex: 1, flexDirection: 'column', gap: 5 }}>
                     {searchResults.length === 0 ? (
                       <ThemedText>No results found</ThemedText>
                     ) : (
                       <></>
                     )}
                     {searchResults.map((result, i) => {
-                      if (result.type === 'stop') {
-                        return (
-                          <ThemedView style={styles.routeWrapper} key={i}>
-                            <TouchableOpacity
-                              onPress={() => {
-                                setStop(result);
-                              }}
-                              style={styles.routeName}>
-                              <View
-                                style={{
-                                  flex: 1,
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <View
-                                  style={{
-                                    flexDirection: 'row',
-                                    justifyContent: 'flex-start',
-                                    alignContent: 'baseline',
-                                    gap: 10,
-                                  }}>
-                                  <ThemedText style={styles.title}>
-                                    {result.id}
-                                  </ThemedText>
-                                  <Separator vertical={true}></Separator>
-                                  <ThemedText>{result.name}</ThemedText>
-                                  <ThemedText
-                                    style={{
-                                      fontSize: 14,
-                                      fontWeight: 300,
-                                      marginTop: 1,
-                                    }}>
-                                    {result.road == result.name
-                                      ? ''
-                                      : result.road}
-                                  </ThemedText>
-                                </View>
-                                <MaterialCommunityIcons
-                                  style={{ marginTop: 10 }}
-                                  name='arrow-right'
-                                  size={18}
-                                  color={color}
-                                />
-                              </View>
-                            </TouchableOpacity>
-                          </ThemedView>
-                        );
-                      } else
-                        return (
-                          <ThemedView style={styles.routeWrapper} key={i}>
-                            <TouchableOpacity
-                              onPress={() => {
+                      let transportIcon = '';
+                      let color = '';
+                      if (
+                        result.name === 'DART' ||
+                        result.name === 'Commuter'
+                      ) {
+                        transportIcon = 'train';
+                        color = '#3df56e';
+                      } else if (
+                        result.name === 'Green' ||
+                        result.name === 'Red'
+                      ) {
+                        transportIcon = 'tram';
+                        color = '#74CA76';
+                      } else if (result.type === 'route') {
+                        transportIcon = 'bus';
+                        color = '#FBBC05';
+                      } else {
+                        transportIcon = 'bus-stop';
+                        color = '#9C27B0';
+                      }
+                      let noOrType: string;
+                      let location: string;
+                      let road: string = '';
+                      if (result.type == 'stop') {
+                        noOrType = result.id;
+                        location = result.name;
+                        road =
+                          result.road !== result.name &&
+                          result.road !== undefined
+                            ? result.road
+                            : '';
+                      } else {
+                        noOrType = result.name;
+                        location = result.id;
+                      }
+                      return (
+                        <View key={i}>
+                          {i == 0 ? <></> : <Separator />}
+                          <TouchableOpacity
+                            style={styles.routeContainer}
+                            onPress={() => {
+                              if (result.type == 'route') {
                                 setRouteNo(result.name);
-                              }}
-                              style={styles.routeName}>
-                              <View
-                                style={{
-                                  flex: 1,
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <View
+                              } else {
+                                console.log(result);
+                                setStop(result);
+                              }
+                            }}>
+                            <View style={styles.iconAndId}>
+                              <MaterialCommunityIcons
+                                name={transportIcon as any}
+                                size={28}
+                                color={color}
+                              />
+                              <Separator vertical={true}></Separator>
+                              <ThemedText style={styles.title}>
+                                {noOrType}
+                              </ThemedText>
+                            </View>
+                            <View style={styles.name}>
+                              <ThemedText style={{ textAlign: 'right' }}>
+                                {location}
+                              </ThemedText>
+                              {road ? (
+                                <ThemedText
                                   style={{
-                                    flexDirection: 'row',
-                                    justifyContent: 'flex-start',
-                                    gap: 10,
+                                    color: 'grey',
+                                    fontSize: 12,
+                                    textAlign: 'right',
                                   }}>
-                                  <ThemedText style={styles.title}>
-                                    {result.name}
-                                  </ThemedText>
-                                  <Separator vertical={true}></Separator>
-                                  <ThemedText>{result.id}</ThemedText>
-                                </View>
-                                <MaterialCommunityIcons
-                                  style={{ marginTop: 10 }}
-                                  name='arrow-right'
-                                  size={18}
-                                  color={color}
-                                />
-                              </View>
-                            </TouchableOpacity>
-                          </ThemedView>
-                        );
+                                  {road}
+                                </ThemedText>
+                              ) : (
+                                <></>
+                              )}
+                            </View>
+                            <MaterialCommunityIcons
+                              style={styles.icon}
+                              name='arrow-right'
+                              size={18}
+                              color={color}
+                            />
+                          </TouchableOpacity>
+                        </View>
+                      );
                     })}
                   </ThemedView>
                 ) : (
-                  <ThemedView style={{ gap: 2 }}>
+                  <ScrollView showsVerticalScrollIndicator={false}>
                     <BoxOfRoutes
                       setRouteNo={setRouteNo}
                       routes={favourites}
@@ -230,7 +235,7 @@ export default function TimeTable() {
                       setUpdate={setUpdate}
                       hideFavourites={true}
                       setStop={setStop}></BoxOfRoutes>
-                  </ThemedView>
+                  </ScrollView>
                 )}
               </ThemedView>
             )}
@@ -242,26 +247,34 @@ export default function TimeTable() {
 }
 
 const styles = StyleSheet.create({
-  routeWrapper: {
+  routeContainer: {
     flex: 1,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
+    minHeight: 50,
+  },
+  iconAndId: {
+    flexDirection: 'row',
+    alignContent: 'center',
     alignItems: 'center',
-  },
-  routeName: {
-    flexGrow: 1,
-    flex: 1,
-    flexDirection: 'row',
-    padding: 10,
-    gap: 10,
-  },
-  favourite: {
-    flexGrow: 0,
+    gap: 5,
   },
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    minWidth: 90,
+  },
+  name: {
+    flex: 1,
+    flexDirection: 'column',
+    textAlign: 'right',
+    gap: 1,
+    alignContent: 'center',
+    justifyContent: 'space-evenly',
+  },
+  icon: {
+    paddingLeft: 10,
+    alignContent: 'center',
+    alignItems: 'center',
   },
 });
 
