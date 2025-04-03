@@ -20,35 +20,37 @@ const routeOptions = {
   threshold: 0.3,
   limit: 5,
   includeScore: true,
-  keys: ['route', 'title'],
+  keys: ["route", "title"],
 };
 const stopOptions = {
   threshold: 0.3,
   limit: 5,
   includeScore: true,
-  keys: ['plateCode', 'name', 'road'],
+  keys: ["plateCode", "name", "road"],
 };
 
 const routeSearch = new Fuse(routesData, routeOptions);
 const stopSearch = new Fuse(stopsData, stopOptions);
 
 export default function TimeTable() {
-  const [routeNo, setRouteNo] = useState<null | string>(null);
+  const params = useLocalSearchParams<{ route: string }>();
+
+  const [routeNo, setRouteNo] = useState<null | string>(params.route);
   const [stop, setStop] = useState<null | SearchResult>(null);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [favourites, setFavourites] = useState<Route[]>([]);
   const [recents, setRecents] = useState<Route[]>([]);
   const [update, setUpdate] = useState(false);
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
 
   let color = useColorScheme();
-  color = color == 'light' ? 'light' : 'dark';
+  color = color == "light" ? "light" : "dark";
   useEffect(() => {
     (async () => {
       setUpdate(true);
-      setFavourites(await getStore('favourites'));
-      setRecents(await getStore('recents'));
-      setSearch('');
+      setFavourites(await getStore("favourites"));
+      setRecents(await getStore("recents"));
+      setSearch("");
     })();
   }, [routeNo, update, stop]);
 
@@ -56,11 +58,11 @@ export default function TimeTable() {
     try {
       // const res = await fetch('http://127.0.0.1:8000/api/routes/' + search)
       setRouteNo(search);
-      setSearch('');
+      setSearch("");
       setSearchResults([]);
     } catch (e) {
       console.error(e);
-      alert('Unable to fetch route data');
+      alert("Unable to fetch route data");
     }
   };
 
@@ -71,7 +73,7 @@ export default function TimeTable() {
         name: r.item.title,
         id: r.item.route,
         score: r.score ? r.score : 0,
-        type: 'route',
+        type: "route",
       } as SearchResult;
     });
 
@@ -82,7 +84,7 @@ export default function TimeTable() {
         id: s.item.plateCode,
         road: s.item.road,
         score: s.score ? s.score : 0,
-        type: 'stop',
+        type: "stop",
       } as SearchResult;
     });
 
@@ -282,7 +284,7 @@ export const addToStore = async (route: Route, storeName: string) => {
   try {
     if (storeName === null) return;
     let storeJSON = await AsyncStorage.getItem(storeName);
-    if (!storeJSON) storeJSON = '[]';
+    if (!storeJSON) storeJSON = "[]";
     let storeObj = JSON.parse(storeJSON);
     if (!Array.isArray(storeObj)) storeObj = [];
     storeObj.push(route);
@@ -295,11 +297,11 @@ export const addToStore = async (route: Route, storeName: string) => {
 
 export const addRecent = async (route: Route) => {
   try {
-    let recents = await getStore('recents');
+    let recents = await getStore("recents");
     recents = recents.filter((r) => r.id !== route.id);
     recents.unshift(route);
     if (recents.length > 5) recents.pop();
-    await AsyncStorage.setItem('recents', JSON.stringify(recents));
+    await AsyncStorage.setItem("recents", JSON.stringify(recents));
   } catch (e) {
     console.error(e);
   }
@@ -336,17 +338,17 @@ export const getStore = async (storeName: string) => {
 
 export const isFav = async (routeNo: string | null) => {
   if (routeNo === null) return false;
-  let favs = await getStore('favourites');
+  let favs = await getStore("favourites");
   return favs.some((r) => r.name === routeNo);
 };
 
 export const toggleFav = async (route: Route) => {
   let fav = await isFav(route.name);
   if (fav) {
-    removeFromStore(route, 'favourites');
+    removeFromStore(route, "favourites");
     return false;
   } else {
-    addToStore(route, 'favourites');
+    addToStore(route, "favourites");
     return true;
   }
 };
@@ -356,5 +358,5 @@ export type SearchResult = {
   id: string;
   road?: string;
   score: number;
-  type: 'route' | 'stop';
+  type: "route" | "stop";
 };

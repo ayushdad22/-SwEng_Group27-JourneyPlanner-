@@ -24,6 +24,20 @@ import {
 import History, { type HistoryItem } from "./History"; // History panel component
 import RouteInput from "./RouteInput";
 import API_URL from "../../constants/API_URL.ts";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+// Coordinates for Trinity College Dublin.
+const trinityCollege = { lat: 53.343793, lng: -6.254572 };
+// Default center for the map.
+const defaultCenter = { lat: 53.35014, lng: -6.266155 };
+// Map container style.
+const containerStyle = { width: "100%", height: "100%" };
+
+declare global {
+  interface Window {
+    google: any;
+  }
+}
 
 class Coord {
   lat: number;
@@ -42,19 +56,6 @@ class Coord {
   }
 }
 
-// Coordinates for Trinity College Dublin.
-const trinityCollege = new Coord(53.343793, -6.254572);
-// Default center for the map.
-const defaultCenter = { lat: 53.35014, lng: -6.266155 };
-// Map container style.
-const containerStyle = { width: "100%", height: "100%" };
-
-declare global {
-  interface Window {
-    google: any;
-  }
-}
-
 // Define interfaces for the journey planner API response
 // Define a Stop interface
 interface Stop {
@@ -66,6 +67,12 @@ interface Stop {
   departure_time?: string;
 }
 
+interface Bus {
+  name: string;
+  lat: number;
+  lon: number;
+  timestamp: number;
+}
 // Update the JourneyPlannerLeg interface to include the proper stops type
 interface JourneyPlannerLeg {
   type: string;
@@ -367,7 +374,7 @@ const Route: React.FC = () => {
       allCoords.forEach((coord, idx) => {
         const distance = Math.sqrt(
           Math.pow(coord.lat - stopCoord.lat, 2) +
-          Math.pow(coord.lon - stopCoord.lon, 2),
+            Math.pow(coord.lon - stopCoord.lon, 2),
         );
         if (distance < minDistance) {
           minDistance = distance;
@@ -420,20 +427,54 @@ const Route: React.FC = () => {
     Array<Array<Coord>>
   >([]);
 
+  const [historyItems, setHistoryItems] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const history = JSON.parse(
+          await AsyncStorage.getItem("route-history") || "[]",
+        );
+
+        setHistoryItems(history);
+      } catch (e) {
+        await AsyncStorage.setItem("route-history", "[]");
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      await AsyncStorage.setItem("route-history", JSON.stringify(historyItems));
+    })();
+  }, [historyItems]);
+  const [liveBuses, setLiveBuses] = useState<Bus[]>([]);
+
+  // Add a function to fetch live bus data
+  const fetchLiveBusData = (routeId: string) => {
+    fetch(`${API_URL}/api/bus/search?route=${routeId}`)
+      .then(res => res.json())
+      .then((busData: Bus[]) => {
+        console.log('Live bus data:', busData);
+        setLiveBuses(prev => [...prev, ...busData]);
+      })
+      .catch(error => {
+        console.error('Error fetching live bus data:', error);
+      });
+  };
+
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
     console.log("Selected coordinates:", lat, lng);
+
     const start = new Coord(lat, lng);
     setSearchCoord(start);
     setSearchedLocation(placeName || `${lat}, ${lng}`);
     setHasSearched(true);
 
-    console.log(`searchCoord: ${searchCoord}`);
-
     // Use currentLocation if available, otherwise fall back to trinityCollege
-    const destination = currentLocation || trinityCollege;
-    console.log(`destination: ${destination}`);
-    console.table(`destination: ${destination}`);
+    const destination = currentLocation ||
+      new Coord(trinityCollege.lat, trinityCollege.lng);
 
     // Format the current date for the departure_time parameter
     const departureTime = formatDate(new Date());
@@ -444,6 +485,41 @@ const Route: React.FC = () => {
     )
       .then((res) => res.json())
       .then((data: JourneyPlannerResponse) => {
+        for (const leg of data.legs) {
+          const name = leg.route?.map((rt) =>
+            `${rt.route_short_name}`
+          ).join(" - ");
+      
+          const short = leg.route?.map((rt) => `${rt.route_short_name}`).join(
+            " - ",
+          );
+          
+          if (name == null || name.length == 0) continue;
+          if (short == null || short.length == 0) continue;
+
+          const timeConfig: Intl.DateTimeFormatOptions = {
+            hour: "2-digit",
+            minute: "2-digit",
+          };
+
+          const arrival = new Date(leg.arrival_time).toLocaleTimeString(
+            "en-GB",
+            timeConfig,
+          );
+          const departure = new Date(leg.departure_time).toLocaleTimeString(
+            "en-GB",
+            timeConfig,
+          );
+
+          setHistoryItems((prev) => [{
+            id: historyItems.length,
+            title: name,
+            title_short: short,
+            timeRange: `${departure} - ${arrival}`,
+            duration: `${Math.round(leg.duration_seconds / 60)} min`,
+          }, ...prev.slice(0, 4)]);
+        }
+
         // Process the journey planner response
         const walkingSegments: Array<Array<Coord>> = [];
         const dartSegments: Array<Array<Coord>> = [];
@@ -476,7 +552,7 @@ const Route: React.FC = () => {
                 routeShortName.includes("Green")
               ) {
                 luasSegments.push(coordObjects);
-              } else if (/^\d+[A-Za-z]?$/.test(routeShortName)) {
+              } else if (/^[A-Za-z]\d+$/.test(routeShortName)) {
                 // If route name is a number (possibly followed by a letter), it's likely a bus
                 busSegments.push(coordObjects);
               } else {
@@ -504,6 +580,16 @@ const Route: React.FC = () => {
                 }
               });
             }
+          }
+        });
+
+        data.legs.forEach(leg => {
+          if (leg.route && leg.route.length > 0) {
+            leg.route.forEach(route => {
+              if (route.route_short_name) {
+                fetchLiveBusData(route.route_short_name);
+              }
+            });
           }
         });
 
@@ -735,24 +821,6 @@ const Route: React.FC = () => {
     }
   }, []);
 
-  // Sample History Items for demonstration.
-  const historyItems: HistoryItem[] = [
-    { id: 1, title: "Bus 25B", timeRange: "14:10 - 14:42", duration: "32 min" },
-    { id: 2, title: "Bus 16", timeRange: "12:30 - 13:02", duration: "32 min" },
-    {
-      id: 3,
-      title: "Train DART",
-      timeRange: "13:05 - 13:35",
-      duration: "30 min",
-    },
-    {
-      id: 4,
-      title: "Luas Red",
-      timeRange: "11:15 - 11:45",
-      duration: "30 min",
-    },
-  ];
-
   // Map type change handler
   const handleMapTypeChange = (type: string) => {
     setMapType(type);
@@ -769,7 +837,20 @@ const Route: React.FC = () => {
     }
     return null;
   };
-
+  const createBusMarkerIcon = () =>{
+    if (typeof window !== "undefined" && window.google) {
+      return {
+        path: "M8 1a7 7 0 0 0-7 7v3.5c0 1.4.6 2.7 1.7 3.6V17a1 1 0 0 0 1 1h1.1a1 1 0 0 0 1-1v-1h5.4v1a1 1 0 0 0 1 1H13a1 1 0 0 0 1-1v-1.9c1-.9 1.7-2.2 1.7-3.6V8a7 7 0 0 0-7-7zm-5 8a5 5 0 0 1 10 0v3H3V9zm2.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z",
+        fillColor: "#FBBC05", // Yellow color for buses
+        fillOpacity: 1,
+        strokeWeight: 1,
+        strokeColor: "#000000",
+        scale: 1.5,
+        anchor: new window.google.maps.Point(8, 8),
+      };
+    }
+    return null;
+  }
   // Add a new state to track when the user is actively searching
   const [isSearching, setIsSearching] = useState(false);
 
@@ -978,8 +1059,6 @@ const Route: React.FC = () => {
 
   // --- Render for Desktop ---
   if (isDesktop) {
-    const location = currentLocation || trinityCollege;
-
     return (
       <SafeAreaView style={styles.container}>
         <StatusBar style="dark" />
@@ -1009,9 +1088,9 @@ const Route: React.FC = () => {
                 )}
               />
             )}
-            {location && (
+            {currentLocation && (
               <Marker
-                position={location.intoLatLng()}
+                position={currentLocation.intoLatLng()}
                 // @ts-ignore
                 icon={createCircleMarker("#4285F4", 1.2)}
               />
@@ -1022,7 +1101,7 @@ const Route: React.FC = () => {
               <Polyline
                 key={`walking-${index}`}
                 path={route.map((c) => c.intoLatLng())}
-                options={createPath("dotted", "#0F55FA", 6)}
+                options={createPath("dotted", "#FC6FDB", 6)}
               />
             ))}
 
@@ -1031,7 +1110,7 @@ const Route: React.FC = () => {
               <Polyline
                 key={`dart-${index}`}
                 path={route.map((c) => c.intoLatLng())}
-                options={createPath("solid", "#34A853", 6)}
+                options={createPath("solid", "#3df56e", 6)}
               />
             ))}
 
@@ -1040,7 +1119,7 @@ const Route: React.FC = () => {
               <Polyline
                 key={`luas-${index}`}
                 path={route.map((c) => c.intoLatLng())}
-                options={createPath("solid", "#4285F4", 6)}
+                options={createPath("solid", "#74CA76", 6)}
               />
             ))}
 
@@ -1069,8 +1148,9 @@ const Route: React.FC = () => {
                 position={marker.position.intoLatLng()}
                 // @ts-ignore
                 icon={getInstructionMarkerIcon(marker)}
-                title={`${marker.instruction}${marker.streetName ? ` onto ${marker.streetName}` : ""
-                  }`}
+                title={`${marker.instruction}${
+                  marker.streetName ? ` onto ${marker.streetName}` : ""
+                }`}
               />
             ))}
 
@@ -1166,7 +1246,7 @@ const Route: React.FC = () => {
             <Polyline
               key={`walking-${index}`}
               path={route.map((c) => c.intoLatLng())}
-              options={createPath("dotted", "#0F55FA", 6)}
+              options={createPath("dotted", "#FC6FDB", 6)}
             />
           ))}
 
@@ -1175,7 +1255,8 @@ const Route: React.FC = () => {
             <Polyline
               key={`dart-${index}`}
               path={route.map((c) => c.intoLatLng())}
-              options={createPath("solid", "#34A853", 6)}
+              options={createPath("solid", "#3df56e", 6)}
+              //34A853
             />
           ))}
 
@@ -1184,7 +1265,7 @@ const Route: React.FC = () => {
             <Polyline
               key={`luas-${index}`}
               path={route.map((c) => c.intoLatLng())}
-              options={createPath("solid", "#4285F4", 6)}
+              options={createPath("solid", "#74CA76", 6)}
             />
           ))}
 
@@ -1213,8 +1294,9 @@ const Route: React.FC = () => {
               position={marker.position.intoLatLng()}
               // @ts-ignore
               icon={getInstructionMarkerIcon(marker)}
-              title={`${marker.instruction}${marker.streetName ? ` onto ${marker.streetName}` : ""
-                }`}
+              title={`${marker.instruction}${
+                marker.streetName ? ` onto ${marker.streetName}` : ""
+              }`}
             />
           ))}
 
@@ -1226,6 +1308,16 @@ const Route: React.FC = () => {
               // @ts-ignore
               icon={createStopMarkerIcon()}
               title={`${marker.name} (${marker.time})`}
+            />
+          ))}
+          {/* Render Live Bus markers */}
+          {liveBuses.map((bus, index) => (
+            <Marker
+               key={`bus-${index}`}
+              position={{ lat: bus.lat, lng: bus.lon }}
+              // @ts-ignore
+              icon={createBusMarkerIcon()}
+              title={`${bus.name} - Last updated: ${new Date(bus.timestamp * 1000).toLocaleTimeString()}`}
             />
           ))}
         </GoogleMap>
