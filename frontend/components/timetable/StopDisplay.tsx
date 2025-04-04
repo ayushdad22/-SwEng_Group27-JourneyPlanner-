@@ -164,7 +164,12 @@ export function StopDisplay({
                         alignItems: 'center',
                         flexGrow: 1,
                       }}>
-                      <ThemedText>{route.name}</ThemedText>
+                      <ThemedText style={{
+                          color: 'grey',
+                          fontSize: 12,
+                          textAlign: 'right',
+                          overflowX: 'hidden'
+                        }}>{route.name}</ThemedText>
                       <SizableText
                         style={{
                           flexGrow: 1,
