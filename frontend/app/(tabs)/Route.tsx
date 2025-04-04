@@ -951,6 +951,82 @@ const Route: React.FC = () => {
     }
     return null;
   };
+  
+  // Create a new component for displaying journey instructions
+  const JourneyInstructions: React.FC<{ instructions: JourneyInstruction[] }> = ({ instructions }) => {
+    if (instructions.length === 0) {
+      return null;
+    }
+    
+    return (
+      <View style={styles.journeyInstructionsContainer}>
+        {instructions.map((instruction, index) => (
+          <View key={index} style={styles.instructionItem}>
+            {/* Time */}
+            <View style={styles.instructionTimeColumn}>
+              <Text style={styles.instructionTime}>{instruction.startTime}</Text>
+              {index < instructions.length - 1 && (
+                <View style={[
+                  styles.instructionTimeLine, 
+                  { backgroundColor: instruction.type === 'walk' ? '#4285F4' : instruction.routeName === 'DART' ? '#34A853' : '#FBBC05' }
+                ]} />
+              )}
+            </View>
+            
+            {/* Icon */}
+            <View style={styles.instructionIconColumn}>
+              <View style={styles.instructionIconCircle}>
+                <Icon 
+                  name={instruction.icon as any} 
+                  type="font-awesome" 
+                  size={14} 
+                  color="#FFFFFF" 
+                />
+              </View>
+            </View>
+            
+            {/* Content */}
+            <View style={styles.instructionContentColumn}>
+              <Text style={styles.instructionLocation}>{instruction.startLocation}</Text>
+              
+              <View style={styles.instructionDetails}>
+                {instruction.type === 'walk' ? (
+                  <>
+                    <Text style={styles.instructionType}>Walk</Text>
+                    <Icon name="chevron-down" type="font-awesome" size={12} color="#5f6368" style={styles.instructionExpandIcon} />
+                    <Text style={styles.instructionSubtext}>{instruction.duration}, {instruction.distance}</Text>
+                  </>
+                ) : (
+                  <>
+                    {instruction.routeName && (
+                      <View style={[
+                        styles.routeNameBadge, 
+                        { backgroundColor: instruction.routeName === 'DART' ? '#34A853' : '#FBBC05' }
+                      ]}>
+                        <Text style={styles.routeNameText}>{instruction.routeName}</Text>
+                      </View>
+                    )}
+                    <Text style={styles.instructionType}>{instruction.endLocation}</Text>
+                    <Icon name="chevron-down" type="font-awesome" size={12} color="#5f6368" style={styles.instructionExpandIcon} />
+                    <Text style={styles.instructionSubtext}>
+                      {instruction.duration} ({instruction.stopCount} stops) · Stop ID: {instruction.stopId}
+                    </Text>
+                  </>
+                )}
+              </View>
+              
+              {index === instructions.length - 1 && (
+                <>
+                  <View style={styles.instructionSeparator} />
+                  <Text style={styles.instructionLocation}>{instruction.endLocation}</Text>
+                </>
+              )}
+            </View>
+          </View>
+        ))}
+      </View>
+    );
+  };
 
   // Modify the renderTransportButtons function to handle different positioning
   const renderTransportButtons = (isDesktopView: boolean) => {
@@ -1428,8 +1504,22 @@ const Route: React.FC = () => {
             />
           )}
         {!hasSearched && renderTransportButtons(false)}
+        {/* Add journey instructions below search bar when route is displayed */}
+        {hasSearched && journeyInstructions.length > 0 && (
+          <JourneyInstructions instructions={journeyInstructions} />
+        )}
       </View>
       <View style={styles.overlayContainer} pointerEvents="none">
+      {hasSearched && journeyInstructions.length > 0 ? (
+        // Show journey instructions when route is displayed
+        <View style={styles.mobileJourneyInstructions} pointerEvents="auto">
+          <View style={styles.dragHandleContainer}>
+            <View style={styles.dragHandle} />
+          </View>
+          <JourneyInstructions instructions={journeyInstructions} />
+        </View>
+      ) : (
+        // Show history panel when no route is displayed
         <Animated.View
           style={[styles.historyPanel, { height: panelHeight }]}
           pointerEvents="auto"
@@ -1440,11 +1530,11 @@ const Route: React.FC = () => {
             onPress={() => {
               // Toggle between positions on tap
               if (panelPosition === PanelPosition.COLLAPSED) {
-                setPanelPosition(PanelPosition.MIDDLE);
+                setPanelPosition(PanelPosition.MIDDLE)
               } else if (panelPosition === PanelPosition.MIDDLE) {
-                setPanelPosition(PanelPosition.EXPANDED);
+                setPanelPosition(PanelPosition.EXPANDED)
               } else {
-                setPanelPosition(PanelPosition.MIDDLE);
+                setPanelPosition(PanelPosition.MIDDLE)
               }
             }}
             activeOpacity={0.7}
@@ -1453,7 +1543,8 @@ const Route: React.FC = () => {
           </TouchableOpacity>
           <History items={historyItems} />
         </Animated.View>
-      </View>
+      )}
+    </View>
     </SafeAreaView>
   );
 };
@@ -1619,6 +1710,120 @@ const styles = StyleSheet.create({
     marginTop: 8,
     fontFamily: "Arial, sans-serif",
     textAlign: "center",
+  },
+  journeyInstructionsContainer: {
+    backgroundColor: 'white',
+    borderRadius: 8,
+    padding: 16,
+    marginTop: 16,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 3,
+      },
+      web: {
+        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+      },
+    }),
+  },
+  instructionItem: {
+    flexDirection: 'row',
+    marginBottom: 8,
+  },
+  instructionTimeColumn: {
+    width: 60,
+    alignItems: 'center',
+    position: 'relative',
+  },
+  instructionTime: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#202124',
+  },
+  instructionTimeLine: {
+    position: 'absolute',
+    top: 24,
+    bottom: -8,
+    width: 2,
+  },
+  instructionIconColumn: {
+    width: 30,
+    alignItems: 'center',
+    marginRight: 10,
+  },
+  instructionIconCircle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#5f6368',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  instructionContentColumn: {
+    flex: 1,
+  },
+  instructionLocation: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#202124',
+    marginBottom: 4,
+  },
+  instructionDetails: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    marginBottom: 8,
+  },
+  instructionType: {
+    fontSize: 14,
+    color: '#5f6368',
+    marginRight: 4,
+  },
+  instructionExpandIcon: {
+    marginRight: 4,
+  },
+  instructionSubtext: {
+    fontSize: 14,
+    color: '#5f6368',
+  },
+  instructionSeparator: {
+    height: 1,
+    backgroundColor: '#e8eaed',
+    marginVertical: 8,
+  },
+  routeNameBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginRight: 8,
+  },
+  routeNameText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    fontSize: 14,
+  },
+  desktopJourneyInstructions: {
+    width: '35%',
+    marginLeft: 20,
+  },
+  mobileJourneyInstructions: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    maxHeight: '60%',
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+    padding: 16,
+    backgroundColor: 'white',
+    borderTopWidth: 1,
+    borderColor: '#ddd',
+    overflow: 'hidden',
   },
 });
 
