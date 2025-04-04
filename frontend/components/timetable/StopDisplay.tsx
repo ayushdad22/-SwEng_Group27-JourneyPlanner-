@@ -313,14 +313,17 @@ const formatResponse = (
   }
 };
 
+
+
 export const getStop = async (
   stop: SearchResult,
   time?: Date
 ): Promise<StopInfo | Error> => {
   if (!time) time = new Date();
+  console.log(`${API_URL}/api/stops/${stop.id}?stop_code=${stop.id
+    }&current_time=${time.toISOString()}`)
   const res = await fetch(
-    `http://${API_URL}/api/stops/${stop.id}?stop_code=${
-      stop.id
+    `${API_URL}/api/stops/${stop.id}?stop_code=${stop.id
     }&current_time=${time.toISOString()}`
   );
   const r = await res.json();

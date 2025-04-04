@@ -3,7 +3,7 @@ import API_URL from '@/constants/API_URL'
 export const getRoute = async (routeNo: string, direction?: number, time?: Date): Promise<Timetable | Error> => {
     if (!direction) direction = 0;
     if (!time) time = new Date()
-    const res = await fetch(`http://${API_URL}/api/routes/${routeNo}?direction_id=${direction}&current_time=${time.toISOString()}`
+    const res = await fetch(`${API_URL}/api/routes/${routeNo}?direction_id=${direction}&current_time=${time.toISOString()}`
     );
     const r = await res.json();
     try {
