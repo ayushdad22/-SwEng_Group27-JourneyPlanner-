@@ -16,6 +16,8 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StyleSheet } from 'react-native';
 import { StopDisplay } from '@/components/timetable/StopDisplay';
 import { Text } from 'tamagui';
+import { useLocalSearchParams } from "expo-router";
+
 const routeOptions = {
   threshold: 0.3,
   limit: 5,
