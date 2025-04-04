@@ -1323,6 +1323,16 @@ const Route: React.FC = () => {
                 title={`${marker.name} (${marker.time})`}
               />
             ))}
+            {/* Render Live Bus markers */}
+          {liveBuses.map((bus, index) => (
+            <Marker
+               key={`bus-${index}`}
+              position={{ lat: bus.lat, lng: bus.lon }}
+              // @ts-ignore
+              icon={createBusMarkerIcon()}
+              title={`${bus.name} - Last updated: ${new Date(bus.timestamp * 1000).toLocaleTimeString()}`}
+            />
+          ))}
           </GoogleMap>
         </LoadScript>
         {/* Map Type Toggle */}
