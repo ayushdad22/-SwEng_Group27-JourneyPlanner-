@@ -16,8 +16,6 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StyleSheet } from 'react-native';
 import { StopDisplay } from '@/components/timetable/StopDisplay';
 import { Text } from 'tamagui';
-import { useLocalSearchParams } from "expo-router";
-
 const routeOptions = {
   threshold: 0.3,
   limit: 5,
@@ -58,6 +56,7 @@ export default function TimeTable() {
 
   const makeSearch = async () => {
     try {
+      // const res = await fetch('http://127.0.0.1:8000/api/routes/' + search)
       setRouteNo(search);
       setSearch("");
       setSearchResults([]);

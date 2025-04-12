@@ -58,19 +58,6 @@ class Coord {
 
 // Define interfaces for the journey planner API response
 // Define a Stop interface
-interface JourneyInstruction {
-  type: string
-  icon: string
-  startTime: string
-  endTime: string
-  startLocation: string
-  endLocation: string
-  duration: string
-  distance?: string
-  routeName?: string
-  stopCount?: number
-  stopId?: string
-}
 interface Stop {
   id: string;
   name: string;
@@ -475,73 +462,6 @@ const Route: React.FC = () => {
         console.error('Error fetching live bus data:', error);
       });
   };
-   // Add a new state to store journey instructions
-   const [journeyInstructions, setJourneyInstructions] = useState<JourneyInstruction[]>([]);
-
-   // Add this function to generate journey instructions from the API response
-   const generateJourneyInstructions = (data: JourneyPlannerResponse) => {
-     const instructions: JourneyInstruction[] = [];
-     
-     data.legs.forEach((leg, index) => {
-       const startTime = new Date(leg.departure_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-       const endTime = new Date(leg.arrival_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-       const duration = Math.round(leg.duration_seconds / 60);
-       const distance = leg.type === 'walk' ? Math.round(leg.distance_meters) : undefined;
-       
-       // Determine start and end locations
-       let startLocation = '';
-       let endLocation = '';
-       
-       if (index === 0) {
-         // First leg starts at the search location
-         startLocation = searchedLocation;
-       } else {
-         // Other legs start at the end of the previous leg
-         startLocation = instructions[index - 1].endLocation;
-       }
-       
-       if (leg.stops && leg.stops.length > 0) {
-         // For transit legs, use the last stop name
-         endLocation = leg.stops[leg.stops.length - 1].stop_name;
-       } else if (index === data.legs.length - 1) {
-         // Last leg ends at the destination
-         endLocation = "Destination";
-       } else {
-         // Default end location
-         endLocation = "Next stop";
-       }
-       
-       // Create the instruction
-       const instruction: JourneyInstruction = {
-         type: leg.type,
-         icon: leg.type === 'walk' ? 'walking' : 'bus',
-         startTime,
-         endTime,
-         startLocation,
-         endLocation,
-         duration: `About ${duration} min`,
-         distance: distance ? `${distance} m` : undefined,
-         stopId: leg.stops && leg.stops.length > 0 ? `${leg.stops[0].stop_name}` : undefined,
-       };
-       
-       // Add route information for transit legs
-       if (leg.type !== 'walk' && leg.route && leg.route.length > 0) {
-         instruction.routeName = leg.route[0].route_short_name;
-         instruction.stopCount = leg.stops ? leg.stops.length : 0;
-         
-         // Set the correct icon based on route type
-         if (instruction.routeName === 'DART') {
-           instruction.icon = 'subway';
-         } else if (instruction.routeName.includes('Luas') || instruction.routeName.includes('Red') || instruction.routeName.includes('Green')) {
-           instruction.icon = 'train';
-         }
-       }
-       
-       instructions.push(instruction);
-     });
-     
-     return instructions;
-   };
 
   // Modify the handlePlaceSelected function to use journey_planner instead of find_path
   const handlePlaceSelected = (lat: number, lng: number, placeName = "") => {
@@ -693,8 +613,6 @@ const Route: React.FC = () => {
 
           mapRef.current.fitBounds(bounds);
         }
-        const journeyInstructions = generateJourneyInstructions(data);
-      setJourneyInstructions(journeyInstructions);
       })
       .catch((error) => console.error("Error fetching route:", error));
 
@@ -734,7 +652,6 @@ const Route: React.FC = () => {
     setClickedButton(null);
     setInstructionMarkers([]);
     setStopMarkers([]);
-    setJourneyInstructions([])
   };
 
   // Add a function to handle swapping locations
@@ -950,82 +867,6 @@ const Route: React.FC = () => {
       };
     }
     return null;
-  };
-  
-  // Create a new component for displaying journey instructions
-  const JourneyInstructions: React.FC<{ instructions: JourneyInstruction[] }> = ({ instructions }) => {
-    if (instructions.length === 0) {
-      return null;
-    }
-    
-    return (
-      <View style={styles.journeyInstructionsContainer}>
-        {instructions.map((instruction, index) => (
-          <View key={index} style={styles.instructionItem}>
-            {/* Time */}
-            <View style={styles.instructionTimeColumn}>
-              <Text style={styles.instructionTime}>{instruction.startTime}</Text>
-              {index < instructions.length - 1 && (
-                <View style={[
-                  styles.instructionTimeLine, 
-                  { backgroundColor: instruction.type === 'walk' ? '#4285F4' : instruction.routeName === 'DART' ? '#34A853' : '#FBBC05' }
-                ]} />
-              )}
-            </View>
-            
-            {/* Icon */}
-            <View style={styles.instructionIconColumn}>
-              <View style={styles.instructionIconCircle}>
-                <Icon 
-                  name={instruction.icon as any} 
-                  type="font-awesome" 
-                  size={14} 
-                  color="#FFFFFF" 
-                />
-              </View>
-            </View>
-            
-            {/* Content */}
-            <View style={styles.instructionContentColumn}>
-              <Text style={styles.instructionLocation}>{instruction.startLocation}</Text>
-              
-              <View style={styles.instructionDetails}>
-                {instruction.type === 'walk' ? (
-                  <>
-                    <Text style={styles.instructionType}>Walk</Text>
-                    <Icon name="chevron-down" type="font-awesome" size={12} color="#5f6368" style={styles.instructionExpandIcon} />
-                    <Text style={styles.instructionSubtext}>{instruction.duration}, {instruction.distance}</Text>
-                  </>
-                ) : (
-                  <>
-                    {instruction.routeName && (
-                      <View style={[
-                        styles.routeNameBadge, 
-                        { backgroundColor: instruction.routeName === 'DART' ? '#34A853' : '#FBBC05' }
-                      ]}>
-                        <Text style={styles.routeNameText}>{instruction.routeName}</Text>
-                      </View>
-                    )}
-                    <Text style={styles.instructionType}>{instruction.endLocation}</Text>
-                    <Icon name="chevron-down" type="font-awesome" size={12} color="#5f6368" style={styles.instructionExpandIcon} />
-                    <Text style={styles.instructionSubtext}>
-                      {instruction.duration} ({instruction.stopCount} stops) · Stop ID: {instruction.stopId}
-                    </Text>
-                  </>
-                )}
-              </View>
-              
-              {index === instructions.length - 1 && (
-                <>
-                  <View style={styles.instructionSeparator} />
-                  <Text style={styles.instructionLocation}>{instruction.endLocation}</Text>
-                </>
-              )}
-            </View>
-          </View>
-        ))}
-      </View>
-    );
   };
 
   // Modify the renderTransportButtons function to handle different positioning
@@ -1323,16 +1164,6 @@ const Route: React.FC = () => {
                 title={`${marker.name} (${marker.time})`}
               />
             ))}
-            {/* Render Live Bus markers */}
-          {liveBuses.map((bus, index) => (
-            <Marker
-               key={`bus-${index}`}
-              position={{ lat: bus.lat, lng: bus.lon }}
-              // @ts-ignore
-              icon={createBusMarkerIcon()}
-              title={`${bus.name} - Last updated: ${new Date(bus.timestamp * 1000).toLocaleTimeString()}`}
-            />
-          ))}
           </GoogleMap>
         </LoadScript>
         {/* Map Type Toggle */}
@@ -1514,22 +1345,8 @@ const Route: React.FC = () => {
             />
           )}
         {!hasSearched && renderTransportButtons(false)}
-        {/* Add journey instructions below search bar when route is displayed */}
-        {hasSearched && journeyInstructions.length > 0 && (
-          <JourneyInstructions instructions={journeyInstructions} />
-        )}
       </View>
       <View style={styles.overlayContainer} pointerEvents="none">
-      {hasSearched && journeyInstructions.length > 0 ? (
-        // Show journey instructions when route is displayed
-        <View style={styles.mobileJourneyInstructions} pointerEvents="auto">
-          <View style={styles.dragHandleContainer}>
-            <View style={styles.dragHandle} />
-          </View>
-          <JourneyInstructions instructions={journeyInstructions} />
-        </View>
-      ) : (
-        // Show history panel when no route is displayed
         <Animated.View
           style={[styles.historyPanel, { height: panelHeight }]}
           pointerEvents="auto"
@@ -1540,11 +1357,11 @@ const Route: React.FC = () => {
             onPress={() => {
               // Toggle between positions on tap
               if (panelPosition === PanelPosition.COLLAPSED) {
-                setPanelPosition(PanelPosition.MIDDLE)
+                setPanelPosition(PanelPosition.MIDDLE);
               } else if (panelPosition === PanelPosition.MIDDLE) {
-                setPanelPosition(PanelPosition.EXPANDED)
+                setPanelPosition(PanelPosition.EXPANDED);
               } else {
-                setPanelPosition(PanelPosition.MIDDLE)
+                setPanelPosition(PanelPosition.MIDDLE);
               }
             }}
             activeOpacity={0.7}
@@ -1553,8 +1370,7 @@ const Route: React.FC = () => {
           </TouchableOpacity>
           <History items={historyItems} />
         </Animated.View>
-      )}
-    </View>
+      </View>
     </SafeAreaView>
   );
 };
@@ -1720,120 +1536,6 @@ const styles = StyleSheet.create({
     marginTop: 8,
     fontFamily: "Arial, sans-serif",
     textAlign: "center",
-  },
-  journeyInstructionsContainer: {
-    backgroundColor: 'white',
-    borderRadius: 8,
-    padding: 16,
-    marginTop: 16,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-      web: {
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-      },
-    }),
-  },
-  instructionItem: {
-    flexDirection: 'row',
-    marginBottom: 8,
-  },
-  instructionTimeColumn: {
-    width: 60,
-    alignItems: 'center',
-    position: 'relative',
-  },
-  instructionTime: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#202124',
-  },
-  instructionTimeLine: {
-    position: 'absolute',
-    top: 24,
-    bottom: -8,
-    width: 2,
-  },
-  instructionIconColumn: {
-    width: 30,
-    alignItems: 'center',
-    marginRight: 10,
-  },
-  instructionIconCircle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#5f6368',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  instructionContentColumn: {
-    flex: 1,
-  },
-  instructionLocation: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#202124',
-    marginBottom: 4,
-  },
-  instructionDetails: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    marginBottom: 8,
-  },
-  instructionType: {
-    fontSize: 14,
-    color: '#5f6368',
-    marginRight: 4,
-  },
-  instructionExpandIcon: {
-    marginRight: 4,
-  },
-  instructionSubtext: {
-    fontSize: 14,
-    color: '#5f6368',
-  },
-  instructionSeparator: {
-    height: 1,
-    backgroundColor: '#e8eaed',
-    marginVertical: 8,
-  },
-  routeNameBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 4,
-    marginRight: 8,
-  },
-  routeNameText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
-  desktopJourneyInstructions: {
-    width: '35%',
-    marginLeft: 20,
-  },
-  mobileJourneyInstructions: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    maxHeight: '60%',
-    borderTopLeftRadius: 15,
-    borderTopRightRadius: 15,
-    padding: 16,
-    backgroundColor: 'white',
-    borderTopWidth: 1,
-    borderColor: '#ddd',
-    overflow: 'hidden',
   },
 });
 

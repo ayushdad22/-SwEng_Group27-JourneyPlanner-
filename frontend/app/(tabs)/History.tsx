@@ -12,8 +12,6 @@ import {
   View,
 } from "react-native";
 
-import hash from "object-hash";
-
 export interface HistoryItem {
   id: number;
   title: string;
@@ -64,7 +62,7 @@ const HistoryItemComponent = ({
     });
 
   return (
-    <View key={`${item.id}-${hash(item)}`} style={styles.itemContainer}>
+    <View key={item.id} style={styles.itemContainer}>
       {Platform.OS === "web" && (
         <Animated.View
           style={[
@@ -97,7 +95,7 @@ const History: React.FC<HistoryProps> = ({ items }) => (
     <Text style={styles.historyHeader}>History</Text>
     {items.map((item, index) => (
       <HistoryItemComponent
-        key={`${item.id}-${hash(item)}`}
+        key={item.id}
         item={item}
         index={index}
         itemsLength={items.length}

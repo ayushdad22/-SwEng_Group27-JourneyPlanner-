@@ -536,7 +536,7 @@ class Bus(BaseModel):
     name: str
     lat: float
     lon: float
-    timestamp: int
+    timestamp: str
 
 
 @app.get("/bus/search")
@@ -548,19 +548,19 @@ async def search_buses(route: str) -> list[Bus]:
     """
     data = await GTFSRClient().get_vehicles()
 
-    route_info = await Routes().get_route_info_by_name(route)
+    route_name = await get_route_info_by_id(route)
 
     return [
         Bus.model_validate(
             {
-                "name": route,
+                "name": route_name,
                 "lat": entity.vehicle.position.latitude,
                 "lon": entity.vehicle.position.longitude,
                 "timestamp": entity.vehicle.timestamp,
             }
         )
         for entity in data.entity
-        if entity.vehicle.trip.route_id == route_info.route_id
+        if route_name.route_long_name.upper() == route.upper()
     ]
 
 
