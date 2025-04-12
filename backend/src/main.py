@@ -511,7 +511,7 @@ async def find_path(
 @api.get("/journey_planner")
 async def find_path(start_point: str, end_point: str, departure_time: str):
     """
-    # Find Route for Journey Planner via Graphhopper
+    # Find Route for the Journey Planner via Graphhopper
 
     Find the optimal route between two points (walking, transfers etc) using Graphhopper
     """
