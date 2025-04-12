@@ -1,5 +1,4 @@
 import csv
-from functools import lru_cache
 import os
 import sqlite3
 import hashlib
@@ -69,39 +68,28 @@ class Route(BaseModel):
     route_long_name: str
 
 
-@lru_cache
-class Routes:
+async def get_route_info_by_id(route_id: str) -> Route:
     """
-    # Routes getter
+    # Get Route Info by ID
 
-    Singleton that upon construction ensures the routes database is up to date
+    Takes in route number as input and returns corresponding code & start/endpoints
     """
+    cur = _db.cursor()
+    res = cur.execute(
+        "SELECT DISTINCT route_id, route_long_name FROM routes WHERE route_id = ?",
+        (route_id,),
+    )
 
-    def __init__(self):
-        process_routes_to_db()
+    result: tuple[str, str] | None = res.fetchone()
 
-    async def get_route_info_by_name(self, name: str) -> Route:
-        """
-        # Get Route Info by ID
-
-        Takes in route number as input and returns corresponding code & start/endpoints
-        """
-        cur = _db.cursor()
-        res = cur.execute(
-            "SELECT DISTINCT route_id, route_long_name FROM routes WHERE route_short_name = ?",
-            (name,),
-        )
-
-        result: tuple[str, str] | None = res.fetchone()
-        print("res", result)
-        if result:
-            return Route.model_validate(
-                {"route_id": result[0], "route_long_name": result[1]}
-            )
-
+    if result:
         return Route.model_validate(
-            {"route_id": "Not Found", "route_long_name": "Not Found"}
+            {"route_id": result[0], "route_long_name": result[1]}
         )
+
+    return Route.model_validate(
+        {"route_id": "Not Found", "route_long_name": "Not Found"}
+    )
 
 
 # Returns a dict of the route_id and long name corresponding to given route number

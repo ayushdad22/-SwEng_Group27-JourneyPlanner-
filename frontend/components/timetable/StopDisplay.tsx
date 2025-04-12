@@ -14,7 +14,6 @@ import {
   toggleFav,
 } from '@/app/(tabs)/timetable';
 import { Route } from './BoxOfRoutes';
-import API_URL from '@/constants/API_URL';
 
 export function StopDisplay({
   stop,
@@ -165,15 +164,7 @@ export function StopDisplay({
                         alignItems: 'center',
                         flexGrow: 1,
                       }}>
-                      <ThemedText
-                        style={{
-                          color: 'grey',
-                          fontSize: 12,
-                          textAlign: 'right',
-                          overflowX: 'hidden',
-                        }}>
-                        {route.name}
-                      </ThemedText>
+                      <ThemedText>{route.name}</ThemedText>
                       <SizableText
                         style={{
                           flexGrow: 1,
@@ -212,7 +203,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    minWidth: 50,
+    minWidth: 50
   },
   name: {
     flex: 1,
@@ -313,21 +304,17 @@ const formatResponse = (
   }
 };
 
-
-
 export const getStop = async (
   stop: SearchResult,
   time?: Date
 ): Promise<StopInfo | Error> => {
   if (!time) time = new Date();
-  console.log(`${API_URL}/api/stops/${stop.id}?stop_code=${stop.id
-    }&current_time=${time.toISOString()}`)
   const res = await fetch(
-    `${API_URL}/api/stops/${stop.id}?stop_code=${stop.id
+    `http://127.0.0.1:8000/api/stops/${stop.id}?stop_code=${
+      stop.id
     }&current_time=${time.toISOString()}`
   );
   const r = await res.json();
-  console.log(r);
   try {
     const data = formatResponse(r, stop);
     return data;
